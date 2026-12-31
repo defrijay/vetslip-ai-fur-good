@@ -8,8 +8,17 @@ import {
   coverLineApi,
 } from "../apiClient.ts";
 import { type Lang, formatTimelineEntry, t } from "../i18n.ts";
-import { ArrowLeftIcon, CloseIcon, SerratedEdge, ShareIcon, StaplePin } from "../icons.tsx";
-import { renderReceiptCardPng } from "../receiptCard.ts";
+import {
+  ArrowLeftIcon,
+  BillCategoryIcon,
+  CloseIcon,
+  DuitNowQrIcon,
+  FpxBankIcon,
+  ReceiptDocIcon,
+  SerratedEdge,
+  ShareIcon,
+  ShieldCheckIcon,
+} from "../icons.tsx";
 
 interface Props {
   lang: Lang;
@@ -73,6 +82,7 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
         paymentMethod: payMethod,
         idempotencyKey,
       });
+      const { renderReceiptCardPng } = await import("../receiptCard.ts");
       const pngUrl = renderReceiptCardPng({
         receiptId: res.pledge.id,
         appealId: appeal.id,
@@ -163,7 +173,7 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
             {shareMsg && <div class="notice-box teal" role="status">{shareMsg}</div>}
           </div>
         </div>
-        <SerratedEdge fill="#F6C9CF" />
+        <SerratedEdge fill="#FDF1F3" />
       </section>
     );
   }
@@ -171,23 +181,25 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
   return (
     <div>
       <div class="row-between" style="margin-bottom:12px;">
-        <button type="button" class="btn-desk-outline" onClick={onBack}>
+        <button type="button" class="btn-canvas-back" onClick={onBack}>
           <ArrowLeftIcon /> {t(lang, "backToListings")}
         </button>
-        <span class="slip-id" style="color:var(--paper-muted);">#{appeal.id}</span>
+        <span class="slip-id">#{appeal.id}</span>
       </div>
 
       <div class="detail-desktop-grid">
         <div class="detail-photo-col">
           {appeal.pet_thumbnail_url && (
-            <div class="stapled-photo-frame">
-              <StaplePin />
+            <div class="clinic-photo-card">
               <img src={appeal.pet_thumbnail_url} alt={`${appeal.pet_name} rescue photo`} />
               <div class="photo-caption-strip">
-                <p style="margin:0 0 4px;">
+                <p style="margin:0;">
                   {appeal.payout_mode === "clinic_direct" ? t(lang, "payoutClinic") : t(lang, "payoutShelter")}
                 </p>
-                <p style="margin:0;">{t(lang, "indexNoteNoMatch")}</p>
+                <div class="index-strip">
+                  <ShieldCheckIcon />
+                  <span>{t(lang, "indexNoteNoMatch")}</span>
+                </div>
               </div>
             </div>
           )}
@@ -253,6 +265,7 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
                 {lines.map((line) => (
                   <div class="ledger-line" key={line.id}>
                     <div class="leader-row">
+                      <BillCategoryIcon label={line.label} covered={line.status === "covered"} />
                       <span class="leader-label">{line.label}</span>
                       <span class="leader-dots" aria-hidden="true" />
                       <span class="money-mono">{formatRM(line.amount_sen)}</span>
@@ -307,7 +320,7 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
               {shareMsg && <div class="notice-box teal" role="status">{shareMsg}</div>}
 
               {proofs.length > 0 && (
-                <div style="margin-top:18px; border-top:2px solid var(--ink); padding-top:12px;">
+                <div style="margin-top:18px; border-top:1px solid var(--border-subtle); padding-top:14px;">
                   <h2>{t(lang, "proofSectionHeading")}</h2>
                   {coveredLabels.length > 0 && (
                     <p class="field-hint" style="margin:4px 0 6px; color:var(--ink);">
@@ -336,7 +349,7 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
                 </div>
               )}
 
-              <div style="margin-top:18px; border-top:1px dashed var(--ink-rule-strong); padding-top:12px;">
+              <div style="margin-top:18px; border-top:1px dashed var(--border-strong); padding-top:14px;">
                 <h2>{t(lang, "evidenceHeading")}</h2>
                 <ul class="timeline">
                   {events.map((ev) => (
@@ -356,8 +369,11 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
 
               {(appeal.status === "partly_covered" || appeal.status === "fully_covered") && (
                 <div class="rescuer-divider-box">
-                  <strong style="display:block; font-size:0.9rem;">{t(lang, "rescuerSectionTitle")}</strong>
-                  <p class="field-hint" style="color:var(--ink); margin:2px 0 8px;">
+                  <div class="rescuer-head">
+                    <ReceiptDocIcon />
+                    <strong>{t(lang, "rescuerSectionTitle")}</strong>
+                  </div>
+                  <p class="field-hint" style="color:var(--ink-primary); margin:4px 0 10px;">
                     {t(lang, "rescuerSectionHint")}
                   </p>
                   <button type="button" class="btn-teal btn-block" onClick={onOpenProof}>
@@ -367,7 +383,7 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
               )}
             </div>
           </div>
-          <SerratedEdge fill="#FBFCF8" />
+          <SerratedEdge fill="#FFFFFF" />
         </article>
       </div>
 
@@ -386,7 +402,8 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
                 <CloseIcon />
               </button>
             </div>
-            <div class="leader-row" style="border-bottom:1.5px solid var(--ink); padding-bottom:10px; margin-bottom:12px;">
+            <div class="leader-row" style="border-bottom:1px solid var(--border-subtle); padding-bottom:12px; margin-bottom:12px;">
+              <BillCategoryIcon label={selectedLine.label} />
               <span class="leader-label">{appeal.pet_name}: {selectedLine.label}</span>
               <span class="leader-dots" aria-hidden="true" />
               <span class="money-mono">{formatRM(selectedLine.amount_sen)}</span>
@@ -411,6 +428,7 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
                   checked={payMethod === "duitnow_qr_sim"}
                   onChange={() => setPayMethod("duitnow_qr_sim")}
                 />
+                <DuitNowQrIcon />
                 <span>{t(lang, "duitnowOption")}</span>
               </label>
               <label class="radio-row">
@@ -420,6 +438,7 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
                   checked={payMethod === "fpx_sim"}
                   onChange={() => setPayMethod("fpx_sim")}
                 />
+                <FpxBankIcon />
                 <span>{t(lang, "fpxOption")}</span>
               </label>
               <p class="field-hint">{t(lang, "feeFootnote")}</p>

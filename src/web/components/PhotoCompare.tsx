@@ -57,7 +57,13 @@ export function PhotoCompare({ lang, leftUrl, rightUrl, leftLabel, rightLabel }:
                 style={`clip-path: inset(0 ${100 - splitPct}% 0 0);`}
               />
             )}
-            <div class="slider-divider" style={`left: ${splitPct}%`} aria-hidden="true" />
+            <div class="slider-divider" style={`left: ${splitPct}%`} aria-hidden="true">
+              <span class="slider-handle">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 7l-5 5 5 5M15 7l5 5-5 5" />
+                </svg>
+              </span>
+            </div>
           </div>
           <input
             type="range"

@@ -1,7 +1,7 @@
 import { useState } from "preact/hooks";
 import { type ReviewFlagDto, resolveFlagApi } from "../apiClient.ts";
 import { type Lang, formatStageLabel, t } from "../i18n.ts";
-import { SerratedEdge } from "../icons.tsx";
+import { EmptyReviewIllustration, SerratedEdge } from "../icons.tsx";
 import { PhotoCompare } from "./PhotoCompare.tsx";
 
 interface Props {
@@ -40,12 +40,15 @@ export function ReviewQueueView({ lang, flags, onRefresh }: Props) {
       {errMsg && <div class="notice-box amber" role="alert">{errMsg}</div>}
 
       {flags.length === 0 ? (
-        <div class="notice-box">{t(lang, "reviewEmpty")}</div>
+        <div class="empty-state-card">
+          <EmptyReviewIllustration />
+          <p style="margin:0; font-weight:600;">{t(lang, "reviewEmpty")}</p>
+        </div>
       ) : (
         <div class="stack-sm" style="gap:16px;">
           {flags.map((f) => (
             <article class="slip-wrap" key={f.id}>
-              <div class="vetslip-sheet" style="border-top-color:var(--amber);">
+              <div class="vetslip-sheet" style="border-top-color:var(--amber-accent);">
                 <div class="vetslip-sheet-inner">
                   <div class="row-between" style="margin-bottom:6px;">
                     <h2>{f.pet_name}</h2>
@@ -74,7 +77,7 @@ export function ReviewQueueView({ lang, flags, onRefresh }: Props) {
                   </details>
 
                   {f.rescuer_note && (
-                    <div class="notice-box" style="background:var(--carbon-yellow);">
+                    <div class="notice-box" style="background:var(--carbon-parchment); border-color:var(--carbon-parchment-border);">
                       <strong>{t(lang, "rescuerNoteLabel")}</strong> {f.rescuer_note}
                     </div>
                   )}
@@ -136,7 +139,7 @@ export function ReviewQueueView({ lang, flags, onRefresh }: Props) {
                   )}
                 </div>
               </div>
-              <SerratedEdge fill="#FBFCF8" />
+              <SerratedEdge fill="#FFFFFF" />
             </article>
           ))}
         </div>

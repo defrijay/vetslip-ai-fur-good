@@ -4,7 +4,7 @@ Last updated: 2026-12-31
 
 ## Status
 
-- **Current phase:** Phase 7 complete — **"Buku resit klinik yang hidup"** 3-ply carbon-copy redesign live on Cloudflare Workers + D1 APAC (`https://vetslip-ai-fur-good.vetslip.workers.dev`), verified at both **`390×844` mobile** and **`1280×800` desktop**, initial donor transfer **`58.06 KB`** (including self-hosted `Bricolage Grotesque 700` + `IBM Plex Mono 600` subset), **19/19 Vitest tests passed**, pushed to GitHub.
+- **Current phase:** Phase 8 complete — **v3 "Modern Editorial Vet Clinic"** UI polish live on Cloudflare Workers + D1 APAC (`https://vetslip-ai-fur-good.vetslip.workers.dev`, Version `e25a5cef-3e98-4943-b3a5-5245cd5fee4d`), verified at both **`390×844` mobile** (EN & BM, `0` overflow) and **`1280×800` desktop**, initial donor transfer **`55.22 KB`** (including self-hosted fonts; lazy-split secondary views + `receiptCard` + `imagePipeline`), **19/19 Vitest tests passed**, pushed to GitHub.
 - **Gate status:** Only user-owned final submission actions remain: real phone pass, optional 3–5 friend usability sessions, record ≤2:45 YouTube walkthrough (`docs/video_script.md`), and submit Kaggle Writeup before **25 Feb 2027**.
 
 ## Verified Official Rules and Competition Facts
@@ -283,6 +283,23 @@ Rubric weights: DS & Modeling (30%), Impact & Viability (30%), Functionality & U
     - **`390×844` mobile:** entire first slip visible above fold (`y=299..725`), 0 horizontal overflow (EN & BM), both `.woff2` fonts HTTP `200`, `0` console errors, `0` failed HTTP requests, slider + technical details + pink receipt PNG verified.
     - **`1280×800` desktop:** 2-column sticky photo left + white slip right confirmed with 2 cobalt stamps and human timeline.
   - Updated `docs/design_plan.md` synced to final palette/tokens.
+
+## Phase 8 Completed and Verified (2026-12-31)
+
+- **v3 "Modern Editorial Vet Clinic" UI Polish:**
+  - Refined palette (`#F3F5F2` canvas, `#123731` deep forest header, `#FFFFFF` clinic slips, `#11221E` ink, `#526660` secondary, `#DCE3DE` hairlines, `#1A4FD6` cobalt, `#0D7A6D` emerald teal, `#FDF1F3` blush-rose donor receipt, `#FCF8E8` warm parchment rescuer forms, `#FFF6DE`/`#D97706`/`#78350F` amber review notices). Zero gradients, zero neon, zero glassmorphism, zero emojis, zero decorative paw icons.
+  - Added bespoke `1.75 px` rounded-cap SVG icon suite in `src/web/icons.tsx` (`BillCategoryIcon`, `DuitNowQrIcon`, `FpxBankIcon`, `ShieldCheckIcon`, `CompassIcon`, `ReceiptDocIcon`, `CameraFrameIcon`, `HeaderClinicBadge`, `EmptyReviewIllustration`) and circular slider handle in `PhotoCompare`.
+  - Lazy-loaded secondary views (`CreateAppealView`, `ProofUpdateView`, `ReviewQueueView`) and `receiptCard.ts` to cut initial donor transfer to **`55.22 KB`** (`0.39` HTML + `4.42` CSS + `19.25` JS + `31.16` fonts; `4.78 KB` under the `60 KB` target; `0 bytes` ML on donor view).
+  - Synced `src/web/receiptCard.ts` 720×940 Canvas PNG card to the blush-rose + deep forest header + high-contrast amber warning bar palette.
+  - Fixed 1 real CSS specificity bug found during live visual inspection: `.field label { display: block; }` had overridden `.upload-zone` and `.radio-row` flex layouts; tightened to `.field label.upload-zone` and `.field label.radio-row` and re-deployed (Version `e25a5cef-3e98-4943-b3a5-5245cd5fee4d`).
+- **Verified checks:**
+  - `npm run typecheck` (`tsc --noEmit`): exit `0`.
+  - `npm test` (`vitest run`): **5/5 files, 19/19 tests passed**.
+  - Live Cloudflare verification (`https://vetslip-ai-fur-good.vetslip.workers.dev`):
+    - **`390×844` mobile:** `0` console errors, `0` failed requests (`50` checked), `0` horizontal overflow in EN & BM, first slip visible above fold with collapsed Tour bar, upload dropzone vertically centered, payment modal radio icons aligned horizontally, blush-rose PNG receipt, slider handle + technical details, empty review clipboard illustration, human-readable timeline sentences.
+    - **`1280×800` desktop:** 2-column sticky photo card (left) + white clinic slip (right) confirmed.
+    - **`Reset demo`:** verified cleanly restoring seeded 3-appeal state (`Mochi`, `Kopi`, `Oyen` at `RM 25 / RM 220`, `0` open review flags).
+  - Updated `docs/design_plan.md` synced to v3 tokens, icons, and lazy-split donor transfer sizes.
 
 ## Remaining User-Owned Actions
 

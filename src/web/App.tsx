@@ -1,3 +1,4 @@
+import type { ComponentType } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { formatRM } from "../shared/money.ts";
 import {
@@ -10,13 +11,40 @@ import {
   resetDemoApi,
 } from "./apiClient.ts";
 import { AppealDetailView, statusLabelKey } from "./components/AppealDetailView.tsx";
-import { CreateAppealView, type TourSampleRequest } from "./components/CreateAppealView.tsx";
-import { ProofUpdateView } from "./components/ProofUpdateView.tsx";
-import { ReviewQueueView } from "./components/ReviewQueueView.tsx";
+import type { TourSampleRequest } from "./components/CreateAppealView.tsx";
 import { type Lang, t } from "./i18n.ts";
-import { ChevronIcon, InkStampFilterDefs, SerratedEdge, StaplePin } from "./icons.tsx";
+import {
+  ChevronIcon,
+  CompassIcon,
+  HeaderClinicBadge,
+  InkStampFilterDefs,
+  SerratedEdge,
+} from "./icons.tsx";
 
 type RouteView = "list" | "detail" | "create" | "proof" | "review";
+
+type CreateComp = ComponentType<{
+  lang: Lang;
+  offline: boolean;
+  tourSample: TourSampleRequest | null;
+  onCreated: (appealId: string, status: string) => void;
+}>;
+type ProofComp = ComponentType<{
+  lang: Lang;
+  offline: boolean;
+  detail: AppealDetailDto;
+  onCancel: () => void;
+  onSubmitted: (updated: AppealDetailDto) => void;
+}>;
+type ReviewComp = ComponentType<{
+  lang: Lang;
+  flags: ReviewFlagDto[];
+  onRefresh: () => Promise<void>;
+}>;
+
+let cachedCreate: CreateComp | null = null;
+let cachedProof: ProofComp | null = null;
+let cachedReview: ReviewComp | null = null;
 
 export function App() {
   const [lang, setLang] = useState<Lang>("en");
@@ -27,10 +55,12 @@ export function App() {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [offline, setOffline] = useState(!navigator.onLine);
-  // Collapsed by default so the first clinic slip is visible above the fold at 390x844
   const [tourOpen, setTourOpen] = useState(false);
   const [tourStep, setTourStep] = useState<1 | 2 | 3 | 4>(1);
   const [tourSample, setTourSample] = useState<TourSampleRequest | null>(null);
+  const [CreateView, setCreateView] = useState<CreateComp | null>(() => cachedCreate);
+  const [ProofView, setProofView] = useState<ProofComp | null>(() => cachedProof);
+  const [ReviewView, setReviewView] = useState<ReviewComp | null>(() => cachedReview);
 
   useEffect(() => {
     const onOnline = () => setOffline(false);
@@ -42,6 +72,25 @@ export function App() {
       window.removeEventListener("offline", onOffline);
     };
   }, []);
+
+  useEffect(() => {
+    if (view === "create" && !cachedCreate) {
+      void import("./components/CreateAppealView.tsx").then((m) => {
+        cachedCreate = m.CreateAppealView;
+        setCreateView(() => m.CreateAppealView);
+      });
+    } else if (view === "proof" && !cachedProof) {
+      void import("./components/ProofUpdateView.tsx").then((m) => {
+        cachedProof = m.ProofUpdateView;
+        setProofView(() => m.ProofUpdateView);
+      });
+    } else if (view === "review" && !cachedReview) {
+      void import("./components/ReviewQueueView.tsx").then((m) => {
+        cachedReview = m.ReviewQueueView;
+        setReviewView(() => m.ReviewQueueView);
+      });
+    }
+  }, [view]);
 
   async function refreshAll() {
     setErrorMsg(null);
@@ -148,15 +197,13 @@ export function App() {
             <span>VetSlip</span>
           </button>
 
-          <div class="top-actions">
-            <div class="lang-switch" role="group" aria-label="Language">
-              <button type="button" class="lang-btn" aria-pressed={lang === "en"} onClick={() => setLang("en")}>
-                EN
-              </button>
-              <button type="button" class="lang-btn" aria-pressed={lang === "ms"} onClick={() => setLang("ms")}>
-                BM
-              </button>
-            </div>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" aria-pressed={lang === "en"} onClick={() => setLang("en")}>
+              EN
+            </button>
+            <button type="button" class="lang-btn" aria-pressed={lang === "ms"} onClick={() => setLang("ms")}>
+              BM
+            </button>
           </div>
         </div>
 
@@ -207,6 +254,7 @@ export function App() {
               aria-expanded={tourOpen}
               onClick={() => setTourOpen((v) => !v)}
             >
+              <CompassIcon />
               <span>{t(lang, "tourBarLabel", { n: tourStep })}</span>
               <ChevronIcon open={tourOpen} />
             </button>
@@ -241,8 +289,13 @@ export function App() {
 
         {view === "list" && (
           <section>
-            <h1 class="desk-heading">{t(lang, "appealsHeading")}</h1>
-            <p class="desk-lead">{t(lang, "appealsLead")}</p>
+            <div class="desk-head-row">
+              <div>
+                <h1 class="desk-heading">{t(lang, "appealsHeading")}</h1>
+                <p class="desk-lead">{t(lang, "appealsLead")}</p>
+              </div>
+              <HeaderClinicBadge />
+            </div>
 
             {loading ? (
               <div class="notice-box">Loading bills...</div>
@@ -258,7 +311,6 @@ export function App() {
                       <div class="vetslip-sheet">
                         {a.pet_thumbnail_url && (
                           <div class="home-slip-photo-wrap">
-                            <StaplePin />
                             <img
                               src={a.pet_thumbnail_url}
                               alt={`${a.pet_name} rescue photo`}
@@ -282,26 +334,26 @@ export function App() {
                               {t(lang, statusLabelKey(a.status))}
                             </span>
                           </div>
-                          <div class="row-between" style="align-items:baseline; margin-top:4px;">
-                            <h2 style="font-size:1.65rem;">{a.pet_name}</h2>
+                          <div class="row-between" style="align-items:baseline; margin-top:6px;">
+                            <h2 style="font-size:1.6rem;">{a.pet_name}</h2>
                             <span class="money-mono" style="font-size:1rem;">
                               {t(lang, "remainingShort", {
                                 amount: formatRM(remaining, { showZeroDecimals: false }),
                               })}
                             </span>
                           </div>
-                          <p class="field-hint" style="margin:0 0 8px;">
+                          <p class="field-hint" style="margin:2px 0 8px;">
                             {a.location_label} · {t(lang, "openLinesCount", { n: a.open_line_count })}
                           </p>
                           <div class="seg-bar" aria-hidden="true">
                             {pctCovered > 0 && (
-                              <div class="seg-btn covered" style={`flex:${Math.max(1, pctCovered)}; cursor:default;`} />
+                              <div class="seg-btn covered" style={`flex:${Math.max(1, pctCovered)};`} />
                             )}
                             {100 - pctCovered > 0 && (
                               <div class="seg-btn open" style={`flex:${Math.max(1, 100 - pctCovered)}; cursor:default;`} />
                             )}
                           </div>
-                          <div class="leader-row" style="margin-bottom:8px; font-size:0.86rem;">
+                          <div class="leader-row" style="margin-bottom:10px; font-size:0.86rem;">
                             <span class="leader-label">{t(lang, "coveredShort")}</span>
                             <span class="leader-dots" aria-hidden="true" />
                             <span class="money-mono">
@@ -314,7 +366,7 @@ export function App() {
                           </button>
                         </div>
                       </div>
-                      <SerratedEdge fill="#FBFCF8" />
+                      <SerratedEdge fill="#FFFFFF" />
                     </article>
                   );
                 })}
@@ -342,39 +394,49 @@ export function App() {
           />
         )}
 
-        {view === "create" && (
-          <CreateAppealView
-            lang={lang}
-            offline={offline}
-            tourSample={tourSample}
-            onCreated={async (appealId, status) => {
-              await refreshAll();
-              if (status === "flagged" || status === "disputed") {
-                setView("review");
-              } else {
-                await openAppeal(appealId);
-              }
-            }}
-          />
-        )}
+        {view === "create" &&
+          (CreateView ? (
+            <CreateView
+              lang={lang}
+              offline={offline}
+              tourSample={tourSample}
+              onCreated={async (appealId, status) => {
+                await refreshAll();
+                if (status === "flagged" || status === "disputed") {
+                  setView("review");
+                } else {
+                  await openAppeal(appealId);
+                }
+              }}
+            />
+          ) : (
+            <div class="notice-box">Loading form...</div>
+          ))}
 
-        {view === "proof" && activeDetail && (
-          <ProofUpdateView
-            lang={lang}
-            offline={offline}
-            detail={activeDetail}
-            onCancel={() => setView("detail")}
-            onSubmitted={(updated) => {
-              setActiveDetail(updated);
-              setView("detail");
-              void refreshAll();
-            }}
-          />
-        )}
+        {view === "proof" &&
+          activeDetail &&
+          (ProofView ? (
+            <ProofView
+              lang={lang}
+              offline={offline}
+              detail={activeDetail}
+              onCancel={() => setView("detail")}
+              onSubmitted={(updated) => {
+                setActiveDetail(updated);
+                setView("detail");
+                void refreshAll();
+              }}
+            />
+          ) : (
+            <div class="notice-box">Loading proof form...</div>
+          ))}
 
-        {view === "review" && (
-          <ReviewQueueView lang={lang} flags={flags} onRefresh={refreshAll} />
-        )}
+        {view === "review" &&
+          (ReviewView ? (
+            <ReviewView lang={lang} flags={flags} onRefresh={refreshAll} />
+          ) : (
+            <div class="notice-box">Loading review queue...</div>
+          ))}
       </main>
     </div>
   );

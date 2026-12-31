@@ -7,7 +7,7 @@ import {
   submitProofApi,
 } from "../apiClient.ts";
 import { type Lang, t } from "../i18n.ts";
-import { ArrowLeftIcon, CameraIcon, SerratedEdge, UploadIcon } from "../icons.tsx";
+import { ArrowLeftIcon, CameraFrameIcon, CameraIcon, SerratedEdge } from "../icons.tsx";
 
 interface Props {
   lang: Lang;
@@ -114,7 +114,7 @@ export function ProofUpdateView({ lang, offline, detail, onCancel, onSubmitted }
 
   return (
     <div style="max-width:600px; margin:0 auto;">
-      <button type="button" class="btn-desk-outline" style="margin-bottom:12px;" onClick={onCancel}>
+      <button type="button" class="btn-canvas-back" style="margin-bottom:12px;" onClick={onCancel}>
         <ArrowLeftIcon /> {t(lang, "backToBillBtn", { name: appeal.pet_name })}
       </button>
 
@@ -132,8 +132,8 @@ export function ProofUpdateView({ lang, offline, detail, onCancel, onSubmitted }
             {errorMsg && <div class="notice-box amber" role="alert">{errorMsg}</div>}
 
             <div class="field">
-              <label for="receipt-upload" class="upload-zone" style="min-height:92px;">
-                <UploadIcon />
+              <label for="receipt-upload" class="upload-zone" style="min-height:96px;">
+                <CameraFrameIcon />
                 <strong>{t(lang, "proofReceiptField")}</strong>
                 <span>{t(lang, "proofReceiptSub")}</span>
               </label>
@@ -173,8 +173,8 @@ export function ProofUpdateView({ lang, offline, detail, onCancel, onSubmitted }
             </div>
 
             <div class="field">
-              <label for="aftercare-upload" class="upload-zone" style="min-height:92px;">
-                <UploadIcon />
+              <label for="aftercare-upload" class="upload-zone" style="min-height:96px;">
+                <CameraFrameIcon />
                 <strong>{t(lang, "proofAfterCareField")}</strong>
                 <span>{t(lang, "proofAfterCareSub")}</span>
               </label>
@@ -223,7 +223,7 @@ export function ProofUpdateView({ lang, offline, detail, onCancel, onSubmitted }
             </button>
           </div>
         </div>
-        <SerratedEdge fill="#F7E08A" />
+        <SerratedEdge fill="#FCF8E8" />
       </section>
     </div>
   );

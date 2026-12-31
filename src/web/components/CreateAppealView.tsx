@@ -7,7 +7,7 @@ import {
   createAppealApi,
 } from "../apiClient.ts";
 import { type Lang, formatStageLabel, t } from "../i18n.ts";
-import { CameraIcon, CloseIcon, SerratedEdge, UploadIcon } from "../icons.tsx";
+import { CameraFrameIcon, CameraIcon, CloseIcon, SerratedEdge, ShieldCheckIcon } from "../icons.tsx";
 import { PhotoCompare } from "./PhotoCompare.tsx";
 
 const DRAFT_KEY = "vetslip_draft_v1";
@@ -219,7 +219,7 @@ export function CreateAppealView({ lang, offline, tourSample, onCreated }: Props
 
           <div class="field">
             <label for="pet-photo-input" class="upload-zone">
-              <UploadIcon />
+              <CameraFrameIcon />
               <strong>{previewUrl ? t(lang, "uploadReplaceBtn") : t(lang, "uploadZoneTitle")}</strong>
               <span>{t(lang, "uploadZoneSub")}</span>
             </label>
@@ -257,7 +257,10 @@ export function CreateAppealView({ lang, offline, tourSample, onCreated }: Props
 
           {checkResult && checkResult.status === "no_match" && (
             <div class="notice-box teal" role="status">
-              <strong>{t(lang, "checkClearTitle")}</strong>
+              <div style="display:flex; align-items:center; gap:7px;">
+                <ShieldCheckIcon />
+                <strong>{t(lang, "checkClearTitle")}</strong>
+              </div>
               <p style="margin:4px 0 6px;">{t(lang, "checkClearBody", { n: checkResult.indexedCount })}</p>
               <p style="margin:0; font-size:0.8rem;">{checkResult.disclaimer}</p>
             </div>
@@ -477,7 +480,7 @@ export function CreateAppealView({ lang, offline, tourSample, onCreated }: Props
           )}
         </div>
       </div>
-      <SerratedEdge fill="#F7E08A" />
+      <SerratedEdge fill="#FCF8E8" />
     </section>
   );
 }
