@@ -18,13 +18,14 @@ import {
   BillsNavIcon,
   ChevronIcon,
   CompassIcon,
-  HeaderClinicBadge,
   InkStampFilterDefs,
   MapPinIcon,
+  PetCareHeroArt,
   PlusBillNavIcon,
   ResetIcon,
   SerratedEdge,
   ShieldQueueNavIcon,
+  VetSlipLogoMark,
 } from "./icons.tsx";
 
 type RouteView = "list" | "detail" | "create" | "proof" | "review";
@@ -59,7 +60,7 @@ function statusPillClasses(status: string): string {
   if (status === "flagged" || status === "disputed") {
     return "border border-amber-accent/35 bg-amber-bg text-amber-ink";
   }
-  return "border border-cobalt/20 bg-cobalt-tint text-cobalt";
+  return "border border-coral/25 bg-coral-tint text-coral";
 }
 
 export function App() {
@@ -218,12 +219,7 @@ export function App() {
               void refreshAll();
             }}
           >
-            <span
-              class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-white font-mono text-xs font-semibold text-cobalt shadow-sm ring-1 ring-white/40"
-              aria-hidden="true"
-            >
-              VS
-            </span>
+            <VetSlipLogoMark />
             <span>VetSlip</span>
           </button>
 
@@ -328,7 +324,7 @@ export function App() {
               aria-expanded={tourOpen}
               onClick={() => setTourOpen((v) => !v)}
             >
-              <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cobalt-tint text-cobalt">
+              <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-coral-tint text-coral">
                 <CompassIcon />
               </span>
               <span class="truncate">{t(lang, "tourBarLabel", { n: tourStep })}</span>
@@ -354,8 +350,8 @@ export function App() {
                     type="button"
                     class={`min-h-[44px] cursor-pointer rounded-xl border px-2.5 py-1.5 text-left text-xs font-semibold transition ${
                       tourStep === s
-                        ? "border-cobalt bg-cobalt text-white shadow-sm"
-                        : "border-line bg-white text-ink hover:border-cobalt/40"
+                        ? "border-coral bg-coral text-white shadow-sm"
+                        : "border-line bg-white text-ink hover:border-coral/40"
                     }`}
                     onClick={() => runTourAction(s)}
                   >
@@ -366,7 +362,7 @@ export function App() {
               <p class="mb-2.5 text-sm text-ink">{t(lang, `tourStep${tourStep}Desc`)}</p>
               <button
                 type="button"
-                class="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-cobalt px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-cobalt/20 transition hover:bg-cobalt-dark active:scale-[0.99]"
+                class="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-coral px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-coral/20 transition hover:bg-coral-dark active:scale-[0.99]"
                 onClick={() => runTourAction(tourStep)}
               >
                 <span>{t(lang, `tourStep${tourStep}Btn`)}</span>
@@ -393,7 +389,7 @@ export function App() {
                 <h1 class="text-2xl leading-tight">{t(lang, "appealsHeading")}</h1>
                 <p class="mt-0.5 text-sm text-muted">{t(lang, "appealsLead")}</p>
               </div>
-              <HeaderClinicBadge />
+              <PetCareHeroArt />
             </div>
 
             {loading ? (
@@ -415,7 +411,7 @@ export function App() {
                       class="slip-shadow transition-transform duration-150 md:hover:-translate-y-0.5"
                       key={a.id}
                     >
-                      <div class="rounded-t-2xl border border-b-0 border-line border-t-4 border-t-cobalt bg-white">
+                      <div class="rounded-t-2xl border border-b-0 border-line border-t-4 border-t-coral bg-white">
                         {a.pet_thumbnail_url && (
                           <div class="px-3 pt-3">
                             <img
@@ -455,13 +451,13 @@ export function App() {
                           <div class="my-2.5 flex w-full gap-1" aria-hidden="true">
                             {pctCovered > 0 && (
                               <div
-                                class="h-3 min-w-[24px] rounded-full border border-cobalt bg-cobalt"
+                                class="h-3 min-w-[24px] rounded-full border border-coral bg-coral"
                                 style={`flex:${Math.max(1, pctCovered)};`}
                               />
                             )}
                             {100 - pctCovered > 0 && (
                               <div
-                                class="h-3 min-w-[24px] rounded-full border border-cobalt/30 bg-cobalt-tint"
+                                class="h-3 min-w-[24px] rounded-full border border-coral/30 bg-coral-tint"
                                 style={`flex:${Math.max(1, 100 - pctCovered)};`}
                               />
                             )}
@@ -478,7 +474,7 @@ export function App() {
 
                           <button
                             type="button"
-                            class="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-cobalt px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-cobalt/20 transition hover:bg-cobalt-dark active:scale-[0.99]"
+                            class="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-coral px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-coral/20 transition hover:bg-coral-dark active:scale-[0.99]"
                             onClick={() => openAppeal(a.id)}
                           >
                             <span>{t(lang, "viewBillBtn", { name: a.pet_name })}</span>

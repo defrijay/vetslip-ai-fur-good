@@ -7,7 +7,8 @@ import {
   createAppealApi,
 } from "../apiClient.ts";
 import { type Lang, formatStageLabel, t } from "../i18n.ts";
-import { CameraFrameIcon, CameraIcon, CloseIcon, SerratedEdge, ShieldCheckIcon } from "../icons.tsx";
+import { CloseIcon, SerratedEdge, ShieldCheckIcon } from "../icons.tsx";
+import { CameraFrameIcon, CameraIcon } from "../rescuerIcons.tsx";
 import { PhotoCompare } from "./PhotoCompare.tsx";
 
 const DRAFT_KEY = "vetslip_draft_v1";
@@ -219,9 +220,10 @@ export function CreateAppealView({ lang, offline, tourSample, onCreated }: Props
         <div class="mb-3">
           <label
             for="pet-photo-input"
-            class="flex min-h-[124px] w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border-[1.5px] border-dashed border-line-strong bg-white p-4 text-center text-ink shadow-xs transition hover:border-cobalt hover:bg-cobalt-tint/60"
+            class="relative flex min-h-[124px] w-full cursor-pointer flex-col items-center justify-center gap-1.5 overflow-hidden rounded-2xl border-[1.5px] border-dashed border-line-strong bg-white p-4 text-center text-ink shadow-xs transition hover:border-coral hover:bg-coral-tint/60"
           >
-            <span class="text-cobalt">
+            {busy && <span class="scan-beam" aria-hidden="true" />}
+            <span class="text-coral">
               <CameraFrameIcon />
             </span>
             <strong class="text-sm">{previewUrl ? t(lang, "uploadReplaceBtn") : t(lang, "uploadZoneTitle")}</strong>
@@ -240,7 +242,7 @@ export function CreateAppealView({ lang, offline, tourSample, onCreated }: Props
         <div class="mb-3 flex flex-wrap gap-2">
           <button
             type="button"
-            class="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-line-strong bg-white px-3.5 text-xs font-semibold text-ink shadow-xs transition hover:border-cobalt/50 hover:bg-cobalt-tint/40 disabled:opacity-55"
+            class="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-line-strong bg-white px-3.5 text-xs font-semibold text-ink shadow-xs transition hover:border-coral/50 hover:bg-coral-tint/40 disabled:opacity-55"
             disabled={busy}
             onClick={() => runCheckFromDemo("/demo-assets/pets/camaguey_dog.jpg", { species: "dog" })}
           >
@@ -249,7 +251,7 @@ export function CreateAppealView({ lang, offline, tourSample, onCreated }: Props
           </button>
           <button
             type="button"
-            class="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-line-strong bg-white px-3.5 text-xs font-semibold text-ink shadow-xs transition hover:border-cobalt/50 hover:bg-cobalt-tint/40 disabled:opacity-55"
+            class="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-line-strong bg-white px-3.5 text-xs font-semibold text-ink shadow-xs transition hover:border-coral/50 hover:bg-coral-tint/40 disabled:opacity-55"
             disabled={busy}
             onClick={() => runCheckFromDemo("/demo-assets/pets/ginger_cat_1_whatsapp_crop.jpg", { species: "cat" })}
           >
@@ -407,28 +409,28 @@ export function CreateAppealView({ lang, offline, tourSample, onCreated }: Props
           <div class="mb-2.5 flex flex-wrap gap-1.5">
             <button
               type="button"
-              class="min-h-[44px] cursor-pointer rounded-full border border-line-strong bg-white px-3 text-xs font-semibold text-ink shadow-xs hover:border-cobalt/50"
+              class="min-h-[44px] cursor-pointer rounded-full border border-line-strong bg-white px-3 text-xs font-semibold text-ink shadow-xs hover:border-coral/50"
               onClick={() => addPreset("Deworming tablet", "25.00")}
             >
               {t(lang, "presetDeworm")}
             </button>
             <button
               type="button"
-              class="min-h-[44px] cursor-pointer rounded-full border border-line-strong bg-white px-3 text-xs font-semibold text-ink shadow-xs hover:border-cobalt/50"
+              class="min-h-[44px] cursor-pointer rounded-full border border-line-strong bg-white px-3 text-xs font-semibold text-ink shadow-xs hover:border-coral/50"
               onClick={() => addPreset("FVRCP vaccine", "45.00")}
             >
               {t(lang, "presetVaccine")}
             </button>
             <button
               type="button"
-              class="min-h-[44px] cursor-pointer rounded-full border border-line-strong bg-white px-3 text-xs font-semibold text-ink shadow-xs hover:border-cobalt/50"
+              class="min-h-[44px] cursor-pointer rounded-full border border-line-strong bg-white px-3 text-xs font-semibold text-ink shadow-xs hover:border-coral/50"
               onClick={() => addPreset("Neutering (clinic est.)", "150.00")}
             >
               {t(lang, "presetNeuter")}
             </button>
             <button
               type="button"
-              class="min-h-[44px] cursor-pointer rounded-full border border-line-strong bg-white px-3 text-xs font-semibold text-ink shadow-xs hover:border-cobalt/50"
+              class="min-h-[44px] cursor-pointer rounded-full border border-line-strong bg-white px-3 text-xs font-semibold text-ink shadow-xs hover:border-coral/50"
               onClick={() => addPreset("Wound dressing", "60.00")}
             >
               {t(lang, "presetWound")}
@@ -483,7 +485,7 @@ export function CreateAppealView({ lang, offline, tourSample, onCreated }: Props
         </div>
 
         <div
-          class="my-4 rounded-2xl border border-line border-t-[3px] border-t-cobalt bg-white p-3.5 shadow-sm"
+          class="my-4 rounded-2xl border border-line border-t-[3px] border-t-coral bg-white p-3.5 shadow-sm"
           aria-label={t(lang, "livePreviewTitle")}
         >
           <div class="mb-1.5 flex items-center justify-between gap-2">
@@ -516,7 +518,7 @@ export function CreateAppealView({ lang, offline, tourSample, onCreated }: Props
           <label
             class={`mb-2 flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2 text-sm font-medium ${
               draft.payoutMode === "clinic_direct"
-                ? "border-cobalt bg-white shadow-xs"
+                ? "border-coral bg-white shadow-xs"
                 : "border-line bg-white/80"
             }`}
           >
@@ -531,7 +533,7 @@ export function CreateAppealView({ lang, offline, tourSample, onCreated }: Props
           <label
             class={`flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2 text-sm font-medium ${
               draft.payoutMode === "shelter_registered"
-                ? "border-cobalt bg-white shadow-xs"
+                ? "border-coral bg-white shadow-xs"
                 : "border-line bg-white/80"
             }`}
           >
@@ -557,7 +559,7 @@ export function CreateAppealView({ lang, offline, tourSample, onCreated }: Props
         ) : (
           <button
             type="button"
-            class="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl bg-cobalt px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-cobalt/20 transition hover:bg-cobalt-dark disabled:cursor-not-allowed disabled:opacity-55"
+            class="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl bg-coral px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-coral/20 transition hover:bg-coral-dark disabled:cursor-not-allowed disabled:opacity-55"
             disabled={busy || offline || !fingerprint || !validLines || !draft.petName.trim()}
             onClick={handlePublish}
           >
@@ -567,7 +569,7 @@ export function CreateAppealView({ lang, offline, tourSample, onCreated }: Props
           </button>
         )}
       </div>
-      <SerratedEdge fill="#FEFCE8" />
+      <SerratedEdge fill="#FEF9E7" />
     </section>
   );
 }

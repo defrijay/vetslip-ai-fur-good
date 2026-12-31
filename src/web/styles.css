@@ -17,24 +17,24 @@
 }
 
 @theme {
-  --color-canvas: #f4f6f3;
-  --color-forest: #0f352e;
-  --color-forest-dark: #0a241f;
-  --color-ink: #11221e;
-  --color-muted: #526660;
-  --color-line: #dce3de;
-  --color-line-strong: #b9c7bf;
-  --color-cobalt: #1d4ed8;
-  --color-cobalt-dark: #1e40af;
-  --color-cobalt-tint: #eff4ff;
+  --color-canvas: #f7f8f4;
+  --color-forest: #134e4a;
+  --color-forest-dark: #0e3a37;
+  --color-ink: #1b2420;
+  --color-muted: #52635c;
+  --color-line: #e0e5de;
+  --color-line-strong: #c2cbc0;
+  --color-coral: #c8461b;
+  --color-coral-dark: #ae3b15;
+  --color-coral-tint: #fff2ec;
   --color-teal: #0d7a6d;
   --color-teal-tint: #ecfdf5;
   --color-teal-ink: #065f46;
-  --color-rose-paper: #fff1f2;
-  --color-rose-line: #fecdd3;
-  --color-parchment: #fefce8;
-  --color-parchment-line: #fde68a;
-  --color-amber-bg: #fffbeb;
+  --color-peach-paper: #fff3ee;
+  --color-peach-line: #fbcfc0;
+  --color-parchment: #fef9e7;
+  --color-parchment-line: #f6de95;
+  --color-amber-bg: #fff7e0;
   --color-amber-accent: #d97706;
   --color-amber-ink: #78350f;
   --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
@@ -66,15 +66,15 @@
   textarea:focus-visible,
   a:focus-visible,
   summary:focus-visible {
-    outline: 2px solid var(--color-cobalt);
+    outline: 2px solid var(--color-coral);
     outline-offset: 2px;
   }
 }
 
 /* Signature layered drop shadow that follows the serrated SVG paper bottom */
 .slip-shadow {
-  filter: drop-shadow(0 10px 24px rgba(15, 53, 46, 0.08))
-    drop-shadow(0 2px 5px rgba(15, 53, 46, 0.05));
+  filter: drop-shadow(0 10px 24px rgba(19, 78, 74, 0.08))
+    drop-shadow(0 2px 5px rgba(19, 78, 74, 0.05));
 }
 
 .serrated-edge {
@@ -90,15 +90,15 @@
   min-width: 12px;
 }
 
-/* Signature cobalt rubber stamp with subtle SVG grain */
+/* Signature warm coral rubber stamp with subtle SVG grain + bouncy settle */
 .stamp-impression {
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
-  border: 2px solid var(--color-cobalt);
+  border: 2px solid var(--color-coral);
   border-radius: 7px;
-  background: rgba(29, 78, 216, 0.06);
-  color: var(--color-cobalt);
+  background: rgba(200, 70, 27, 0.07);
+  color: var(--color-coral);
   padding: 4px 10px;
   transform: rotate(-3deg);
   font-family: var(--font-mono);
@@ -109,7 +109,7 @@
 }
 
 .stamp-impression.animate {
-  animation: ink-stamp 220ms cubic-bezier(0.18, 0.95, 0.25, 1) forwards;
+  animation: ink-stamp 260ms cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
 }
 
 .print-slip {
@@ -117,13 +117,33 @@
 }
 
 .seg-fill-anim {
-  animation: seg-fill 240ms ease-out forwards;
+  animation: seg-fill 260ms ease-out forwards;
+}
+
+.gentle-bob {
+  animation: gentle-bob 3.2s ease-in-out infinite;
+}
+
+/* Active only while Stage 1 + Stage 2 ONNX inference is actually running (zero fake delay) */
+.scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-teal);
+  box-shadow: 0 0 12px rgba(13, 122, 109, 0.55);
+  animation: scan-sweep 1.25s ease-in-out infinite alternate;
+  pointer-events: none;
 }
 
 @keyframes ink-stamp {
   0% {
-    transform: scale(1.18) rotate(-6deg);
-    opacity: 0.25;
+    transform: scale(1.22) rotate(-7deg);
+    opacity: 0.2;
+  }
+  70% {
+    transform: scale(0.97) rotate(-2.5deg);
+    opacity: 1;
   }
   100% {
     transform: scale(1) rotate(-3deg);
@@ -153,10 +173,33 @@
   }
 }
 
+@keyframes gentle-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes scan-sweep {
+  0% {
+    top: 10%;
+    opacity: 0.7;
+  }
+  100% {
+    top: 86%;
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .stamp-impression.animate,
   .print-slip,
-  .seg-fill-anim {
+  .seg-fill-anim,
+  .gentle-bob,
+  .scan-beam {
     animation: none;
   }
 }
@@ -183,5 +226,5 @@
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: var(--color-cobalt);
+  background: var(--color-coral);
 }

@@ -27,6 +27,88 @@ export function SerratedEdge({ fill = "#FFFFFF" }: { fill?: string }) {
   );
 }
 
+export function VetSlipLogoMark() {
+  return (
+    <span
+      class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-white/40"
+      aria-hidden="true"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M5.5 9.5L4.5 5l4.2 2.2A7.5 7.5 0 0 1 12 6.5c1.2 0 2.3.25 3.3.7L19.5 5l-1 4.5a6.5 6.5 0 0 1 .5 2.5c0 4-3.1 7-7 7s-7-3-7-7c0-.9.18-1.74.5-2.5Z"
+          fill="#FFF2EC"
+          stroke="#134E4A"
+          stroke-width="1.75"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M12 15.6s-3-1.9-3-3.7a1.7 1.7 0 0 1 3-1.05A1.7 1.7 0 0 1 15 11.9c0 1.8-3 3.7-3 3.7Z"
+          fill="#C8461B"
+        />
+      </svg>
+    </span>
+  );
+}
+
+export function PetCareHeroArt() {
+  return (
+    <svg
+      class="gentle-bob shrink-0"
+      width="74"
+      height="50"
+      viewBox="0 0 88 58"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect x="2" y="4" width="84" height="50" rx="14" fill="#FFF2EC" stroke="#FBCFC0" stroke-width="1.2" />
+      {/* Friendly minimalist cat (left) */}
+      <path
+        d="M21 26l-2-8 6 3.5a9 9 0 0 1 6 0L37 18l-2 8a9 9 0 0 1 1.5 5c0 5-4 8.5-8.5 8.5S19.5 36 19.5 31c0-1.9.5-3.6 1.5-5Z"
+        fill="#FFFFFF"
+        stroke="#134E4A"
+        stroke-width="1.75"
+        stroke-linejoin="round"
+      />
+      <circle cx="25" cy="30" r="1.3" fill="#134E4A" />
+      <circle cx="31" cy="30" r="1.3" fill="#134E4A" />
+      <path d="M26.8 33.2c.7.7 1.7.7 2.4 0" stroke="#C8461B" stroke-width="1.6" stroke-linecap="round" />
+      {/* Friendly minimalist puppy (right) */}
+      <path
+        d="M49 25c-2.5 0-4.2 2.2-4.2 5.2v2.3c0 1.4 1.1 2.2 2.4 1.8l1.8-.6V35c0 3 2.7 5.5 6.5 5.5S62 38 62 35v-1.3l1.8.6c1.3.4 2.4-.4 2.4-1.8v-2.3c0-3-1.7-5.2-4.2-5.2-1.2-2.8-3.6-4.5-6.5-4.5s-5.3 1.7-6.5 4.5Z"
+        fill="#FEF9E7"
+        stroke="#134E4A"
+        stroke-width="1.75"
+        stroke-linejoin="round"
+      />
+      <circle cx="53" cy="29.5" r="1.3" fill="#134E4A" />
+      <circle cx="58.5" cy="29.5" r="1.3" fill="#134E4A" />
+      <ellipse cx="55.7" cy="33" rx="2" ry="1.3" fill="#C8461B" />
+      {/* Small clinic care heart */}
+      <path
+        d="M74 20.5s-4-2.5-4-5a2.3 2.3 0 0 1 4-1.4 2.3 2.3 0 0 1 4 1.4c0 2.5-4 5-4 5Z"
+        fill="#C8461B"
+      />
+    </svg>
+  );
+}
+
+export function ThankYouPetBadge() {
+  return (
+    <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <circle cx="18" cy="18" r="17" fill="#FFFFFF" stroke="#FBCFC0" stroke-width="1.5" />
+      <path
+        d="M11.5 16l-1.5-5 4.4 2.3a6.5 6.5 0 0 1 7.2 0L26 11l-1.5 5a7 7 0 0 1 1 3.5c0 4.1-3.3 7-7.5 7s-7.5-2.9-7.5-7c0-1.3.35-2.5 1-3.5Z"
+        fill="#FFF2EC"
+        stroke="#134E4A"
+        stroke-width="1.6"
+        stroke-linejoin="round"
+      />
+      <path d="M14.5 18.5c.6-.7 1.4-.7 2 0M19.5 18.5c.6-.7 1.4-.7 2 0" stroke="#134E4A" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M16.5 22c.8.8 2.2.8 3 0" stroke="#C8461B" stroke-width="1.6" stroke-linecap="round" />
+    </svg>
+  );
+}
+
 export function BillsNavIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -80,28 +162,10 @@ export function DownloadIcon() {
   );
 }
 
-export function CheckCircleIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M8.5 12.2l2.3 2.3 4.7-5" />
-    </svg>
-  );
-}
-
 export function ArrowRightIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
-
-export function CameraIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M4 8h3l2-2.5h6L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9.5A1.5 1.5 0 0 1 4 8Z" />
-      <circle cx="12" cy="13.5" r="3.25" />
     </svg>
   );
 }
@@ -199,16 +263,6 @@ export function FpxBankIcon() {
   );
 }
 
-export function CameraFrameIcon() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3" />
-      <circle cx="12" cy="12" r="3.2" />
-      <path d="M9.5 8.2h5" />
-    </svg>
-  );
-}
-
 export function BillCategoryIcon({ label, covered }: { label: string; covered?: boolean }) {
   const s = label.toLowerCase();
   let body;
@@ -261,7 +315,7 @@ export function BillCategoryIcon({ label, covered }: { label: string; covered?: 
       class={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg shadow-xs ${
         covered
           ? "bg-teal-tint text-teal ring-1 ring-teal/20"
-          : "bg-cobalt-tint text-cobalt ring-1 ring-cobalt/15"
+          : "bg-coral-tint text-coral ring-1 ring-coral/20"
       }`}
       aria-hidden="true"
     >
@@ -272,24 +326,4 @@ export function BillCategoryIcon({ label, covered }: { label: string; covered?: 
   );
 }
 
-export function HeaderClinicBadge() {
-  return (
-    <svg class="hidden shrink-0 sm:block" width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
-      <rect width="42" height="42" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1" />
-      <path d="M13 10h16v21l-2.7-1.8L23.7 31 21 29.2 18.3 31l-2.6-1.8L13 31V10Z" fill="#FFFFFF" stroke="#0F352E" stroke-width="1.6" stroke-linejoin="round" />
-      <path d="M18 17.5h6M21 14.5v6M17 24h8" stroke="#0D7A6D" stroke-width="1.8" stroke-linecap="round" />
-    </svg>
-  );
-}
 
-export function EmptyReviewIllustration() {
-  return (
-    <svg width="60" height="60" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-      <rect x="11" y="9" width="34" height="40" rx="7" fill="#ECFDF5" stroke="#0F352E" stroke-width="1.75" />
-      <rect x="20" y="6" width="16" height="7" rx="2.5" fill="#FFFFFF" stroke="#0F352E" stroke-width="1.75" />
-      <path d="M19 23h18M19 30h12" stroke="#526660" stroke-width="1.75" stroke-linecap="round" />
-      <circle cx="37" cy="39" r="9" fill="#0D7A6D" stroke="#FFFFFF" stroke-width="2" />
-      <path d="M33.5 39.2l2.3 2.3 4.8-5" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
-  );
-}

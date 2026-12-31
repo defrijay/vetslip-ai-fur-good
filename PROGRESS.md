@@ -4,7 +4,7 @@ Last updated: 2026-12-31
 
 ## Status
 
-- **Current phase:** Phase 10 complete — **Live in-browser Stage 2 ONNX Runtime Web (WASM)** (`vetslip_embedder_fp16.onnx`, `2.15 MB`) wired lazily in `src/web/imagePipeline.ts` + 128-d CC0 seed embeddings in Cloudflare D1 (`https://vetslip-ai-fur-good.vetslip.workers.dev`, Version `aa0f6a33-c7b5-4339-9411-f0cb78cf0b13`), **22/22 Vitest tests passed**, initial donor transfer **`59.24 KB`** (`0 bytes` ML on donor view), `docs/writeup.md` synced, pushed to GitHub.
+- **Current phase:** Phase 11 complete — **Warm Modern Pet-Care Clinic** visual refresh (*Botanical Pine Teal `#134E4A` + Warm Sunset Coral `#C8461B`*, bespoke pet vectors `VetSlipLogoMark`, `PetCareHeroArt`, `ThankYouPetBadge`, sleeping-cat `EmptyReviewIllustration`, bouncy stamp & real ONNX `scan-beam`) live on Cloudflare Workers + D1 APAC (`https://vetslip-ai-fur-good.vetslip.workers.dev`, Version `d5becb94-6319-47e3-973e-a1e98a658cbc`), **22/22 Vitest tests passed**, initial donor transfer **`59.65 KB`** (`<= 60 KB`, `0 bytes` ML on donor view), pushed to GitHub.
 - **Gate status:** Only user-owned final submission actions remain: real phone pass, optional 3–5 friend usability sessions, record ≤2:45 YouTube walkthrough (`docs/video_script.md`), and submit Kaggle Writeup before **25 Feb 2027**.
 
 ## Verified Official Rules and Competition Facts
@@ -325,6 +325,14 @@ Rubric weights: DS & Modeling (30%), Impact & Viability (30%), Functionality & U
   - Live Cloudflare verification (`https://vetslip-ai-fur-good.vetslip.workers.dev`, Version `aa0f6a33-c7b5-4339-9411-f0cb78cf0b13`):
     - Donor Home (`390×844`): **`0`** `.onnx`/`.wasm` network requests (`59.24 KB` initial transfer), `New appeal` nav button fits cleanly with zero truncation, `0` console errors.
     - Rescuer upload (`ginger_cat_1_flipped.jpg`): `GET /ort/ort-wasm-simd-threaded.wasm` (`200`) + `GET /models/vetslip_embedder_fp16.onnx` (`200`), computed live browser **`cosine=0.87`** against `VS-2026-0104`, `0` console errors, `0` failed requests.
+
+## Phase 11 Completed and Verified (2027-01-01)
+
+- **Warm Modern Pet-Care Clinic Refresh:**
+  - Replaced stiff generic blue with **Botanical Pine Teal `#134E4A`** header + **Warm Sunset Coral `#C8461B`** primary actions/stamps + **Warm Sage Mist `#F7F8F4`** canvas + **Warm Peach `#FFF3EE`** donor copy (web + PNG) + **Soft Honey `#FEF9E7`** rescuer forms.
+  - Added bespoke lightweight flat-vector pet art (`VetSlipLogoMark`, `PetCareHeroArt`, `ThankYouPetBadge`, sleeping-cat `EmptyReviewIllustration`) and split rescuer/moderator icons into lazy `src/web/rescuerIcons.tsx` (`0.69 KB` gzip) to keep initial donor transfer at **`59.65 KB`** (`<= 60 KB`, `0 bytes` ML on donor view).
+  - Added purposeful CSS micro-animations (`ink-stamp` bouncy thump, `gentle-bob` hero float, and real `scan-beam` active only during live ONNX inference, all respecting `prefers-reduced-motion`).
+  - Live Cloudflare verification (`Version d5becb94-6319-47e3-973e-a1e98a658cbc`): `0` console errors, `0` failed requests (`32` checked), `0` horizontal overflow at `390×844`, `1280×800` desktop 2-column verified, `Reset demo` verified cleanly.
 
 ## Remaining User-Owned Actions
 

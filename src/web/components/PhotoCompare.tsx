@@ -74,7 +74,7 @@ export function PhotoCompare({ lang, leftUrl, rightUrl, leftLabel, rightLabel }:
               style={`left: ${splitPct}%`}
               aria-hidden="true"
             >
-              <span class="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-cobalt bg-white text-cobalt shadow-md">
+              <span class="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-coral bg-white text-coral shadow-md">
                 <svg
                   width="14"
                   height="14"
@@ -96,7 +96,7 @@ export function PhotoCompare({ lang, leftUrl, rightUrl, leftLabel, rightLabel }:
             max={100}
             value={splitPct}
             aria-label={`${leftLabel} vs ${rightLabel}`}
-            class="mt-1 min-h-[44px] w-full accent-cobalt"
+            class="mt-1 min-h-[44px] w-full accent-coral"
             onInput={(e) => setSplitPct(Number((e.currentTarget as HTMLInputElement).value))}
           />
           <div class="flex items-center justify-between text-xs font-semibold">

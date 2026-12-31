@@ -1,7 +1,8 @@
 import { useState } from "preact/hooks";
 import { type ReviewFlagDto, resolveFlagApi } from "../apiClient.ts";
 import { type Lang, formatStageLabel, t } from "../i18n.ts";
-import { CheckCircleIcon, EmptyReviewIllustration, SerratedEdge } from "../icons.tsx";
+import { SerratedEdge } from "../icons.tsx";
+import { CheckCircleIcon, EmptyReviewIllustration } from "../rescuerIcons.tsx";
 import { PhotoCompare } from "./PhotoCompare.tsx";
 
 interface Props {

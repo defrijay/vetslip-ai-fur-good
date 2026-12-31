@@ -20,6 +20,7 @@ import {
   SerratedEdge,
   ShareIcon,
   ShieldCheckIcon,
+  ThankYouPetBadge,
 } from "../icons.tsx";
 
 interface Props {
@@ -59,7 +60,7 @@ function statusPillClasses(status: string): string {
   if (status === "flagged" || status === "disputed") {
     return "border border-amber-accent/35 bg-amber-bg text-amber-ink";
   }
-  return "border border-cobalt/20 bg-cobalt-tint text-cobalt";
+  return "border border-coral/25 bg-coral-tint text-coral";
 }
 
 export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onOpenProof }: Props) {
@@ -159,22 +160,25 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
         class="slip-shadow mx-auto max-w-[480px]"
         aria-label={t(lang, "receiptTitle")}
       >
-        <div class="print-slip rounded-t-2xl border border-b-0 border-rose-line border-t-[3px] border-t-dashed border-t-[#FDA4AF] bg-rose-paper p-5">
+        <div class="print-slip rounded-t-2xl border border-b-0 border-peach-line border-t-[3px] border-t-dashed border-t-[#F5B8A3] bg-peach-paper p-5">
           <div class="flex items-center justify-between gap-2">
-            <h1 class="text-2xl">{t(lang, "receiptTitle")}</h1>
+            <div class="flex items-center gap-2.5">
+              <ThankYouPetBadge />
+              <h1 class="text-2xl">{t(lang, "receiptTitle")}</h1>
+            </div>
             <span class="font-mono text-xs text-muted">#{r.id}</span>
           </div>
-          <p class="mt-1 mb-3 text-xs font-bold text-ink">{t(lang, "receiptSubTag")}</p>
+          <p class="mt-1.5 mb-3 text-xs font-bold text-ink">{t(lang, "receiptSubTag")}</p>
           <img
             src={receipt.pngUrl}
             alt={`${t(lang, "receiptTitle")} ${r.id}`}
-            class="my-3 block w-full rounded-xl border border-rose-line shadow-sm"
+            class="my-3 block w-full rounded-xl border border-peach-line shadow-sm"
           />
           <p class="mb-3.5 text-sm text-ink">{t(lang, "receiptNextStep")}</p>
           <div class="flex flex-col gap-2">
             <button
               type="button"
-              class="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-cobalt px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-cobalt/20 transition hover:bg-cobalt-dark"
+              class="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-coral px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-coral/20 transition hover:bg-coral-dark"
               onClick={() => shareReceiptNative(receipt.pngUrl, fileName, waText)}
             >
               <ShareIcon />
@@ -206,7 +210,7 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
             </div>
           )}
         </div>
-        <SerratedEdge fill="#FFF1F2" />
+        <SerratedEdge fill="#FFF3EE" />
       </section>
     );
   }
@@ -250,7 +254,7 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
         </div>
 
         <article class="slip-shadow">
-          <div class="rounded-t-2xl border border-b-0 border-line border-t-4 border-t-cobalt bg-white p-5">
+          <div class="rounded-t-2xl border border-b-0 border-line border-t-4 border-t-coral bg-white p-5">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <span class="font-mono text-xs text-muted">#{appeal.id}</span>
@@ -283,8 +287,8 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
                   type="button"
                   class={`h-3 min-w-[24px] rounded-full border transition ${
                     line.status === "covered"
-                      ? "cursor-default border-cobalt bg-cobalt opacity-100"
-                      : "cursor-pointer border-cobalt/35 bg-cobalt-tint hover:border-cobalt hover:bg-[#DCE7FF] disabled:cursor-not-allowed disabled:opacity-55"
+                      ? "cursor-default border-coral bg-coral opacity-100"
+                      : "cursor-pointer border-coral/35 bg-coral-tint hover:border-coral hover:bg-[#FFE3D6] disabled:cursor-not-allowed disabled:opacity-55"
                   } ${freshStampId === line.id ? "seg-fill-anim" : ""}`}
                   style={`flex: ${Math.max(1, line.amount_sen)};`}
                   title={`${line.label}: ${formatRM(line.amount_sen, { showZeroDecimals: false })}`}
@@ -339,7 +343,7 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
                     <div class="mt-2.5">
                       <button
                         type="button"
-                        class="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl bg-cobalt px-4 py-2 text-sm font-bold text-white shadow-sm shadow-cobalt/20 transition hover:bg-cobalt-dark active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-55"
+                        class="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl bg-coral px-4 py-2 text-sm font-bold text-white shadow-sm shadow-coral/20 transition hover:bg-coral-dark active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-55"
                         disabled={offline}
                         aria-label={t(lang, "coverItemAria", {
                           item: line.label,
@@ -478,7 +482,7 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
           aria-modal="true"
           aria-label={t(lang, "coverSheetTitle")}
         >
-          <div class="max-h-[92vh] w-full max-w-[480px] overflow-y-auto rounded-t-2xl border-t-4 border-t-cobalt bg-white p-5 shadow-2xl sm:rounded-2xl">
+          <div class="max-h-[92vh] w-full max-w-[480px] overflow-y-auto rounded-t-2xl border-t-4 border-t-coral bg-white p-5 shadow-2xl sm:rounded-2xl">
             <div class="mb-3 flex items-center justify-between gap-2">
               <h2 class="text-xl">{t(lang, "coverSheetTitle")}</h2>
               <button
@@ -522,7 +526,7 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
               <label
                 class={`mb-2 flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2 text-sm font-medium transition ${
                   payMethod === "duitnow_qr_sim"
-                    ? "border-cobalt bg-cobalt-tint/60 text-ink shadow-xs"
+                    ? "border-coral bg-coral-tint/70 text-ink shadow-xs"
                     : "border-line bg-white text-ink hover:border-line-strong"
                 }`}
               >
@@ -532,7 +536,7 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
                   checked={payMethod === "duitnow_qr_sim"}
                   onChange={() => setPayMethod("duitnow_qr_sim")}
                 />
-                <span class="shrink-0 text-cobalt">
+                <span class="shrink-0 text-coral">
                   <DuitNowQrIcon />
                 </span>
                 <span>{t(lang, "duitnowOption")}</span>
@@ -541,7 +545,7 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
               <label
                 class={`mb-2 flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2 text-sm font-medium transition ${
                   payMethod === "fpx_sim"
-                    ? "border-cobalt bg-cobalt-tint/60 text-ink shadow-xs"
+                    ? "border-coral bg-coral-tint/70 text-ink shadow-xs"
                     : "border-line bg-white text-ink hover:border-line-strong"
                 }`}
               >
@@ -551,7 +555,7 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
                   checked={payMethod === "fpx_sim"}
                   onChange={() => setPayMethod("fpx_sim")}
                 />
-                <span class="shrink-0 text-cobalt">
+                <span class="shrink-0 text-coral">
                   <FpxBankIcon />
                 </span>
                 <span>{t(lang, "fpxOption")}</span>
@@ -562,7 +566,7 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
 
             <button
               type="button"
-              class="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl bg-cobalt px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-cobalt/25 transition hover:bg-cobalt-dark disabled:cursor-not-allowed disabled:opacity-55"
+              class="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl bg-coral px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-coral/25 transition hover:bg-coral-dark disabled:cursor-not-allowed disabled:opacity-55"
               disabled={submitting || offline}
               onClick={confirmCover}
             >

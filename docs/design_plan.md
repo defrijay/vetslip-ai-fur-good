@@ -1,6 +1,6 @@
 # Visual Design Plan — VetSlip ("Modern Editorial Vet Clinic")
 
-Date: 2026-12-31 (v4 Tailwind CSS v4 + Layered Shadows & Nav Icons)
+Date: 2027-01-01 (v5 Warm Modern Pet-Care Clinic — Tailwind CSS v4 + Bespoke Pet Vectors)
 Owner: UX and visual designer
 
 ## Concept
@@ -28,13 +28,14 @@ A calm, airy Malaysian veterinary clinic billing surface designed for fast donor
 | `--carbon-parchment` | `#FCF8E8` | Rescuer forms & proof box (`--carbon-parchment-border: #E6D7A3`) |
 | `--amber-surface` | `#FFF6DE` | Review banners & close confirmation (`--amber-accent: #D97706`, `--amber-ink: #78350F`) |
 
-## Typography & Donor Payload (Tailwind CSS v4 + Self-Hosted SIL OFL 1.1 — **`59.21 KB`** Initial Transfer)
+## Typography & Donor Payload (Tailwind CSS v4 + Self-Hosted SIL OFL 1.1 — **`59.65 KB`** Initial Transfer)
 
 - `Bricolage Grotesque` (`700`, Latin `.woff2`, `22.38 KB`) — headings and pet names.
 - `IBM Plex Mono` (`600`, digits/RM/ASCII subset `.woff2`, `8.78 KB`) — RM amounts and slip IDs (`tabular-nums`).
-- Styling engine: **Tailwind CSS v4 (`@tailwindcss/vite`, MIT)** with `@theme` design tokens and automatic Vite purging (`6.80 KB` gzip CSS).
-- Initial donor transfer: `0.38 KB` HTML + `6.80 KB` Tailwind CSS + `20.87 KB` entry JS + `31.16 KB` woff2 fonts = **`59.21 KB`** (under the `60 KB` target; `0 bytes` ML on donor view).
-- Lazy-loaded on demand: `PhotoCompare` (`1.02 KB`), `ReviewQueueView` (`1.45 KB`), `receiptCard` (`1.48 KB`), `ProofUpdateView` (`1.93 KB`), `imagePipeline` (`2.07 KB`), `CreateAppealView` (`3.88 KB`).
+- Palette: Botanical Pine Teal header (`#134E4A`), Warm Sage Mist canvas (`#F7F8F4`), Warm Sunset Coral primary CTA & stamp (`#C8461B`, tint `#FFF2EC`), Warm Peach donor receipt (`#FFF3EE`), Soft Honey rescuer forms (`#FEF9E7`), Clinic Emerald (`#0D7A6D`), Soft Amber (`#FFF7E0` / `#D97706`).
+- Bespoke minimalist flat-vector pet art: `VetSlipLogoMark` (cat-heart squircle), `PetCareHeroArt` (sitting cat & puppy with gentle float), `ThankYouPetBadge` (happy cat on Donor Copy), and sleeping-cat `EmptyReviewIllustration` (lazy-loaded in `rescuerIcons.tsx`).
+- Purposeful micro-animations (CSS-only, `prefers-reduced-motion` safe): bouncy coral ink stamp thump, printer receipt slide-in, segmented pill fill, subtle hero vector float, and real optical `scan-beam` active strictly while Stage 1 + Stage 2 ONNX inference runs.
+- Initial donor transfer: `0.38 KB` HTML + `6.94 KB` Tailwind CSS + `21.17 KB` entry JS + `31.16 KB` woff2 fonts = **`59.65 KB`** (`<= 60 KB` target; `0 bytes` ML on donor view).
 
 ## Bespoke Iconography & Micro-Illustrations (`src/web/icons.tsx`)
 

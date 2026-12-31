@@ -7,7 +7,8 @@ import {
   submitProofApi,
 } from "../apiClient.ts";
 import { type Lang, t } from "../i18n.ts";
-import { ArrowLeftIcon, CameraFrameIcon, CameraIcon, SerratedEdge } from "../icons.tsx";
+import { ArrowLeftIcon, SerratedEdge } from "../icons.tsx";
+import { CameraFrameIcon, CameraIcon } from "../rescuerIcons.tsx";
 
 interface Props {
   lang: Lang;
@@ -145,9 +146,10 @@ export function ProofUpdateView({ lang, offline, detail, onCancel, onSubmitted }
           <div class="mb-4">
             <label
               for="receipt-upload"
-              class="flex min-h-[104px] w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border-[1.5px] border-dashed border-line-strong bg-white p-3.5 text-center text-ink shadow-xs transition hover:border-cobalt hover:bg-cobalt-tint/60"
+              class="relative flex min-h-[104px] w-full cursor-pointer flex-col items-center justify-center gap-1.5 overflow-hidden rounded-2xl border-[1.5px] border-dashed border-line-strong bg-white p-3.5 text-center text-ink shadow-xs transition hover:border-coral hover:bg-coral-tint/60"
             >
-              <span class="text-cobalt">
+              {busy && <span class="scan-beam" aria-hidden="true" />}
+              <span class="text-coral">
                 <CameraFrameIcon />
               </span>
               <strong class="text-sm">{t(lang, "proofReceiptField")}</strong>
@@ -164,7 +166,7 @@ export function ProofUpdateView({ lang, offline, detail, onCancel, onSubmitted }
             <div class="mt-2 flex flex-wrap gap-2">
               <button
                 type="button"
-                class="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-line-strong bg-white px-3.5 text-xs font-semibold text-ink shadow-xs hover:border-cobalt/50"
+                class="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-line-strong bg-white px-3.5 text-xs font-semibold text-ink shadow-xs hover:border-coral/50"
                 disabled={busy}
                 onClick={() => processReceiptFromUrl("/demo-assets/receipts/receipt_01_sentosa.jpg")}
               >
@@ -197,9 +199,10 @@ export function ProofUpdateView({ lang, offline, detail, onCancel, onSubmitted }
           <div class="mb-4">
             <label
               for="aftercare-upload"
-              class="flex min-h-[104px] w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border-[1.5px] border-dashed border-line-strong bg-white p-3.5 text-center text-ink shadow-xs transition hover:border-cobalt hover:bg-cobalt-tint/60"
+              class="relative flex min-h-[104px] w-full cursor-pointer flex-col items-center justify-center gap-1.5 overflow-hidden rounded-2xl border-[1.5px] border-dashed border-line-strong bg-white p-3.5 text-center text-ink shadow-xs transition hover:border-coral hover:bg-coral-tint/60"
             >
-              <span class="text-cobalt">
+              {busy && <span class="scan-beam" aria-hidden="true" />}
+              <span class="text-coral">
                 <CameraFrameIcon />
               </span>
               <strong class="text-sm">{t(lang, "proofAfterCareField")}</strong>
@@ -216,7 +219,7 @@ export function ProofUpdateView({ lang, offline, detail, onCancel, onSubmitted }
             <div class="mt-2 flex flex-wrap gap-2">
               <button
                 type="button"
-                class="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-line-strong bg-white px-3.5 text-xs font-semibold text-ink shadow-xs hover:border-cobalt/50"
+                class="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-line-strong bg-white px-3.5 text-xs font-semibold text-ink shadow-xs hover:border-coral/50"
                 disabled={busy}
                 onClick={() => processAfterFromUrl("/demo-assets/pets/ginger_cat_2.jpg")}
               >
@@ -257,7 +260,7 @@ export function ProofUpdateView({ lang, offline, detail, onCancel, onSubmitted }
             {t(lang, "proofPublishBtn")}
           </button>
         </div>
-        <SerratedEdge fill="#FEFCE8" />
+        <SerratedEdge fill="#FEF9E7" />
       </section>
     </div>
   );
