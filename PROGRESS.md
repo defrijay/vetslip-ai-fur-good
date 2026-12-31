@@ -4,8 +4,8 @@ Last updated: 2026-12-31
 
 ## Status
 
-- **Current phase:** Phase 6 complete — **LIVE ON CLOUDFLARE WORKERS + APAC D1** (`https://vetslip-ai-fur-good.vetslip.workers.dev`), verified end-to-end at **390×844** (**0 console errors**, **0 HTTP 4xx/5xx**), Phase 4 mobile UX fixes confirmed visually, GitHub repo live (`https://github.com/defrijay/vetslip-ai-fur-good`), Kaggle GPU `COMPLETE` (`metrics.json` integrated into `docs/writeup.md`, 1,309 words).
-- **Gate status:** Only user-owned final submission items remain: (optional) 3–5 friend usability sessions, record ≤2:45 YouTube walkthrough (`docs/video_script.md`), paste YouTube URL + cover image + screenshots into Kaggle Writeup, and click **Submit** before **25 Feb 2027**.
+- **Current phase:** Phase 7 complete — **"Buku resit klinik yang hidup"** 3-ply carbon-copy redesign live on Cloudflare Workers + D1 APAC (`https://vetslip-ai-fur-good.vetslip.workers.dev`), verified at both **`390×844` mobile** and **`1280×800` desktop**, initial donor transfer **`58.06 KB`** (including self-hosted `Bricolage Grotesque 700` + `IBM Plex Mono 600` subset), **19/19 Vitest tests passed**, pushed to GitHub.
+- **Gate status:** Only user-owned final submission actions remain: real phone pass, optional 3–5 friend usability sessions, record ≤2:45 YouTube walkthrough (`docs/video_script.md`), and submit Kaggle Writeup before **25 Feb 2027**.
 
 ## Verified Official Rules and Competition Facts
 
@@ -268,6 +268,21 @@ Rubric weights: DS & Modeling (30%), Impact & Viability (30%), Functionality & U
   - `Reset demo`: cleanly restored 3 seeded appeals (`Oyen` back to `RM 25.00 / RM 220.00`).
   - Console errors: **0** · HTTP 4xx/5xx responses: **0 / 25**.
 - **GitHub & Docs:** Live URL recorded in `docs/writeup.md` (`1,309` words) and `README.md`; pushed to `https://github.com/defrijay/vetslip-ai-fur-good`.
+
+## Phase 7 Completed and Verified (2026-12-31)
+
+- **"Buku resit klinik yang hidup" Redesign (3-Ply Carbon-Copy Receipt Book):**
+  - Strict 8-color CSS palette (`#17463F` desk, `#FBFCF8` public slip, `#14201D` ink, `#1D43B8` cobalt, `#F6C9CF` pink donor receipt, `#F7E08A` yellow rescuer forms, `#F2B33D` amber review, `#0B6E63` teal proof).
+  - Self-hosted SIL OFL 1.1 fonts: `Bricolage Grotesque 700` (`22.38 KB`) + `IBM Plex Mono 600` subset (`8.78 KB`).
+  - Exact initial donor transfer: `0.38 KB` HTML + `3.81 KB` CSS + `22.71 KB` JS + `31.16 KB` fonts = **`58.06 KB`** (under `60 KB` budget, `0` bytes ML on donor view; `imagePipeline` lazy chunk `2.07 KB` gzip).
+  - Signature components: proportional clickable segmented progress bar, dotted leader rows (`FVRCP` casing preserved, short `Cover RM 45` CTA), `-4 deg` SVG-grain cobalt rubber stamp (`220 ms`), stapled pet photo (`-0.8 deg`), pink carbon receipt (web + Canvas PNG, larger amber warning bar, Web Share API), yellow carbon rescuer forms with custom upload dropzone + live slip preview, `PhotoCompare` (side-by-side + slider toggle), collapsible `Technical details`, `"Moderator view (demo)"` with 2-tap close confirmation, human-readable timeline sentences, separate rescuer section, collapsed-by-default Judge Tour bar, and desktop `>= 1024 px` 2-column sticky photo + slip layout.
+- **Verified checks:**
+  - `tsc --noEmit`: exit `0`.
+  - `vitest run`: **5/5 files, 19/19 tests passed**.
+  - Live Cloudflare verification (`https://vetslip-ai-fur-good.vetslip.workers.dev`):
+    - **`390×844` mobile:** entire first slip visible above fold (`y=299..725`), 0 horizontal overflow (EN & BM), both `.woff2` fonts HTTP `200`, `0` console errors, `0` failed HTTP requests, slider + technical details + pink receipt PNG verified.
+    - **`1280×800` desktop:** 2-column sticky photo left + white slip right confirmed with 2 cobalt stamps and human timeline.
+  - Updated `docs/design_plan.md` synced to final palette/tokens.
 
 ## Remaining User-Owned Actions
 

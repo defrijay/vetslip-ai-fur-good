@@ -1,6 +1,7 @@
 /**
- * Renders a shareable 720x960 PNG VetSlip Receipt Card using HTML Canvas.
- * Keeps zero external dependencies and matches the ledger + cobalt stamp visual system.
+ * Renders a shareable 720x960 PNG pink carbon donor copy receipt card.
+ * Strict 8-color clinic receipt book palette:
+ *   Desk #17463F | Carbon Pink #F6C9CF | Ink #14201D | Cobalt #1D43B8 | Amber #F2B33D
  */
 
 import { formatRM } from "../shared/money.ts";
@@ -18,23 +19,23 @@ export interface ReceiptCardInput {
 
 export function renderReceiptCardPng(input: ReceiptCardInput): string {
   const w = 720;
-  const h = 920;
+  const h = 940;
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas unavailable.");
 
-  // Outer neutral surface
-  ctx.fillStyle = "#E8EAE3";
+  // Clinic desk green backdrop
+  ctx.fillStyle = "#17463F";
   ctx.fillRect(0, 0, w, h);
 
-  // Paper slip with serrated bottom
-  const sx = 48;
-  const sy = 56;
-  const sw = w - 96;
-  const sh = h - 130;
-  ctx.fillStyle = "#F7F8F5";
+  // Pink carbon donor copy slip with serrated bottom
+  const sx = 44;
+  const sy = 48;
+  const sw = w - 88;
+  const sh = h - 118;
+  ctx.fillStyle = "#F6C9CF";
   ctx.beginPath();
   ctx.moveTo(sx, sy);
   ctx.lineTo(sx + sw, sy);
@@ -49,95 +50,116 @@ export function renderReceiptCardPng(input: ReceiptCardInput): string {
   ctx.closePath();
   ctx.fill();
 
-  // Top cobalt band
-  ctx.fillStyle = "#1B4D89";
-  ctx.fillRect(sx, sy, sw, 10);
+  // Perforated tear line at top
+  ctx.strokeStyle = "rgba(20,32,29,0.55)";
+  ctx.lineWidth = 2.5;
+  ctx.setLineDash([8, 6]);
+  ctx.beginPath();
+  ctx.moveTo(sx + 16, sy + 18);
+  ctx.lineTo(sx + sw - 16, sy + 18);
+  ctx.stroke();
+  ctx.setLineDash([]);
 
-  // Header
-  ctx.fillStyle = "#182226";
-  ctx.font = "700 34px system-ui, -apple-system, sans-serif";
-  ctx.fillText("VetSlip Receipt", sx + 40, sy + 72);
+  // Title & receipt ID
+  ctx.fillStyle = "#14201D";
+  ctx.font = "700 36px system-ui, -apple-system, sans-serif";
+  ctx.fillText("VetSlip Donor Copy", sx + 38, sy + 82);
 
-  ctx.fillStyle = "#4E5D64";
-  ctx.font = "600 18px ui-monospace, Menlo, monospace";
-  ctx.fillText(`#${input.receiptId}`, sx + 40, sy + 106);
+  ctx.fillStyle = "rgba(20,32,29,0.72)";
+  ctx.font = "600 20px ui-monospace, Menlo, monospace";
+  ctx.fillText(`#${input.receiptId}`, sx + 38, sy + 116);
 
-  // Disclaimer pill
-  ctx.fillStyle = "#FEF3C7";
-  ctx.fillRect(sx + 40, sy + 132, sw - 80, 42);
-  ctx.strokeStyle = "#B45309";
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(sx + 40, sy + 132, sw - 80, 42);
-  ctx.fillStyle = "#78350F";
-  ctx.font = "600 15px system-ui, -apple-system, sans-serif";
-  ctx.fillText("PROTOTYPE — SIMULATED PAYMENT (NOT AN OFFICIAL TAX RECEIPT)", sx + 56, sy + 158);
+  // Larger high-contrast simulation warning bar (readable on WhatsApp compression)
+  ctx.fillStyle = "#F2B33D";
+  ctx.fillRect(sx + 38, sy + 140, sw - 76, 56);
+  ctx.strokeStyle = "#14201D";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(sx + 38, sy + 140, sw - 76, 56);
+  ctx.fillStyle = "#14201D";
+  ctx.font = "700 20px system-ui, -apple-system, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("SIMULATED PAYMENT · NOT A TAX RECEIPT", sx + sw / 2, sy + 175);
+  ctx.textAlign = "left";
 
-  // Hairline divider
-  const drawRule = (y: number, thick = 1) => {
-    ctx.strokeStyle = thick > 1 ? "#182226" : "#CBD2CC";
-    ctx.lineWidth = thick;
+  // Dotted leader row helper
+  const drawLeaderRow = (label: string, val: string, y: number, monoVal = false) => {
+    ctx.fillStyle = "#14201D";
+    ctx.font = "600 20px system-ui, -apple-system, sans-serif";
+    ctx.fillText(label, sx + 38, y);
+    const labelW = ctx.measureText(label).width;
+
+    ctx.font = monoVal
+      ? "600 22px ui-monospace, Menlo, monospace"
+      : "700 21px system-ui, -apple-system, sans-serif";
+    const valW = ctx.measureText(val).width;
+
+    ctx.strokeStyle = "rgba(20,32,29,0.45)";
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([2, 5]);
     ctx.beginPath();
-    ctx.moveTo(sx + 40, y);
-    ctx.lineTo(sx + sw - 40, y);
+    ctx.moveTo(sx + 38 + labelW + 10, y - 5);
+    ctx.lineTo(sx + sw - 38 - valW - 10, y - 5);
     ctx.stroke();
-  };
+    ctx.setLineDash([]);
 
-  drawRule(sy + 206);
-
-  const row = (label: string, val: string, y: number, mono = false) => {
-    ctx.fillStyle = "#4E5D64";
-    ctx.font = "600 18px system-ui, -apple-system, sans-serif";
-    ctx.fillText(label, sx + 40, y);
-    ctx.fillStyle = "#182226";
-    ctx.font = mono
-      ? "700 22px ui-monospace, Menlo, monospace"
-      : "600 22px system-ui, -apple-system, sans-serif";
     ctx.textAlign = "right";
-    ctx.fillText(val, sx + sw - 40, y);
+    ctx.fillText(val, sx + sw - 38, y);
     ctx.textAlign = "left";
   };
 
-  row("Pet", input.petName, sy + 258);
-  row("Appeal ID", input.appealId, sy + 306, true);
-  row("Procedure", input.itemLabel.slice(0, 24), sy + 354);
-  row("Method", input.paymentMethod === "duitnow_qr_sim" ? "DuitNow QR (sim)" : "FPX bank (sim)", sy + 402);
+  drawLeaderRow("Pet", input.petName, sy + 256);
+  drawLeaderRow("Slip ID", input.appealId, sy + 306, true);
+  drawLeaderRow("Item", input.itemLabel.slice(0, 22), sy + 356);
+  drawLeaderRow("Method", input.paymentMethod === "duitnow_qr_sim" ? "DuitNow QR (sim)" : "FPX bank (sim)", sy + 406);
 
-  drawRule(sy + 440, 2);
-  row("AMOUNT COVERED", formatRM(input.amountSen), sy + 496, true);
-  drawRule(sy + 528);
+  // Total rule
+  ctx.strokeStyle = "#14201D";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(sx + 38, sy + 440);
+  ctx.lineTo(sx + sw - 38, sy + 440);
+  ctx.stroke();
 
-  // Cobalt ink stamp rotated -4 deg
+  ctx.fillStyle = "#14201D";
+  ctx.font = "700 22px system-ui, -apple-system, sans-serif";
+  ctx.fillText("AMOUNT COVERED", sx + 38, sy + 492);
+  ctx.textAlign = "right";
+  ctx.font = "600 32px ui-monospace, Menlo, monospace";
+  ctx.fillText(formatRM(input.amountSen), sx + sw - 38, sy + 494);
+  ctx.textAlign = "left";
+
+  // Angled cobalt rubber stamp (-4 deg)
   ctx.save();
-  ctx.translate(sx + sw / 2, sy + 632);
+  ctx.translate(sx + sw / 2, sy + 622);
   ctx.rotate((-4 * Math.PI) / 180);
-  ctx.strokeStyle = "#1B4D89";
-  ctx.lineWidth = 4;
-  ctx.strokeRect(-190, -56, 380, 112);
-  ctx.strokeStyle = "rgba(27,77,137,0.45)";
+  ctx.strokeStyle = "#1D43B8";
+  ctx.lineWidth = 4.5;
+  ctx.strokeRect(-200, -58, 400, 116);
+  ctx.strokeStyle = "rgba(29,67,184,0.5)";
   ctx.lineWidth = 1.5;
-  ctx.strokeRect(-182, -48, 364, 96);
+  ctx.strokeRect(-190, -48, 380, 96);
 
   ctx.textAlign = "center";
-  ctx.fillStyle = "#1B4D89";
-  ctx.font = "700 26px ui-monospace, Menlo, monospace";
+  ctx.fillStyle = "#1D43B8";
+  ctx.font = "700 28px ui-monospace, Menlo, monospace";
   ctx.fillText("COVERED (SIMULATED)", 0, -14);
-  ctx.font = "600 19px system-ui, -apple-system, sans-serif";
+  ctx.font = "700 21px system-ui, -apple-system, sans-serif";
   ctx.fillText(`By: ${input.donorName || "Anonymous"}`, 0, 18);
   const dt = new Date(input.timestampIso).toLocaleString("en-MY", {
     dateStyle: "medium",
     timeStyle: "short",
   });
-  ctx.font = "500 15px ui-monospace, Menlo, monospace";
+  ctx.font = "600 16px ui-monospace, Menlo, monospace";
   ctx.fillText(dt, 0, 42);
   ctx.restore();
 
   // Footer
-  ctx.fillStyle = "#4E5D64";
-  ctx.font = "400 16px system-ui, -apple-system, sans-serif";
-  ctx.fillText("Next update: clinic receipt and after-care photo when posted.", sx + 40, sy + 742);
-  ctx.fillStyle = "#182226";
-  ctx.font = "600 14px ui-monospace, Menlo, monospace";
-  ctx.fillText("PetFinder.my AI Fur Good · VetSlip Contest Entry", sx + 40, sy + 772);
+  ctx.fillStyle = "rgba(20,32,29,0.78)";
+  ctx.font = "600 17px system-ui, -apple-system, sans-serif";
+  ctx.fillText("Clinic receipt and after-care photo appear on the same bill.", sx + 38, sy + 748);
+  ctx.fillStyle = "#14201D";
+  ctx.font = "600 15px ui-monospace, Menlo, monospace";
+  ctx.fillText("PetFinder.my AI Fur Good · VetSlip Contest Entry", sx + 38, sy + 778);
 
   return canvas.toDataURL("image/png");
 }

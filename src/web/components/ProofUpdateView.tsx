@@ -7,7 +7,7 @@ import {
   submitProofApi,
 } from "../apiClient.ts";
 import { type Lang, t } from "../i18n.ts";
-import { ArrowLeftIcon, CameraIcon } from "../icons.tsx";
+import { ArrowLeftIcon, CameraIcon, SerratedEdge, UploadIcon } from "../icons.tsx";
 
 interface Props {
   lang: Lang;
@@ -113,94 +113,118 @@ export function ProofUpdateView({ lang, offline, detail, onCancel, onSubmitted }
   }
 
   return (
-    <section class="vetslip-sheet" aria-label={t(lang, "proofHeading")}>
-      <div class="vetslip-sheet-inner">
-        <button type="button" class="btn-secondary" style="margin-bottom:10px;" onClick={onCancel}>
-          <ArrowLeftIcon /> {t(lang, "backToBillBtn", { name: appeal.pet_name })}
-        </button>
-        <h1>{t(lang, "proofHeading")}</h1>
-        <p class="lead">
-          {appeal.pet_name} · #{appeal.id}
-        </p>
+    <div style="max-width:600px; margin:0 auto;">
+      <button type="button" class="btn-desk-outline" style="margin-bottom:12px;" onClick={onCancel}>
+        <ArrowLeftIcon /> {t(lang, "backToBillBtn", { name: appeal.pet_name })}
+      </button>
 
-        {errorMsg && <div class="notice-box amber" role="alert">{errorMsg}</div>}
-
-        <div class="field">
-          <label for="receipt-upload">{t(lang, "proofReceiptField")}</label>
-          <input
-            id="receipt-upload"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            disabled={busy}
-            onChange={(e) => handleFile(e, "receipt")}
-          />
-          <div class="preset-row" style="margin-top:8px;">
-            <button
-              type="button"
-              class="preset-chip"
-              disabled={busy}
-              onClick={() => processReceiptFromUrl("/demo-assets/receipts/receipt_01_sentosa.jpg")}
-            >
-              <CameraIcon /> Demo receipt slip
-            </button>
-          </div>
-          {receiptPreview && (
-            <img src={receiptPreview} alt="Receipt preview" class="receipt-preview-img" style="max-height:220px; object-fit:contain; background:var(--bg-desk);" />
-          )}
-          {receiptCheck && (
-            <div class={`notice-box ${receiptCheck.status === "similar_found" ? "amber" : "teal"}`}>
-              {receiptCheck.status === "similar_found"
-                ? t(lang, "proofReceiptMatchWarn", { id: receiptCheck.bestMatchAppealId ?? "-" })
-                : t(lang, "proofReceiptClear")}
+      <section class="slip-wrap" aria-label={t(lang, "proofHeading")}>
+        <div class="vetslip-sheet yellow-copy">
+          <div class="vetslip-sheet-inner">
+            <div class="row-between">
+              <h1>{t(lang, "proofHeading")}</h1>
+              <span class="slip-id" style="color:var(--ink);">{t(lang, "proofCopyTag")}</span>
             </div>
-          )}
-        </div>
+            <p class="field-hint" style="color:var(--ink); margin:4px 0 12px;">
+              {appeal.pet_name} · #{appeal.id}
+            </p>
 
-        <div class="field">
-          <label for="aftercare-upload">{t(lang, "proofAfterCareField")}</label>
-          <input
-            id="aftercare-upload"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            disabled={busy}
-            onChange={(e) => handleFile(e, "after")}
-          />
-          <div class="preset-row" style="margin-top:8px;">
+            {errorMsg && <div class="notice-box amber" role="alert">{errorMsg}</div>}
+
+            <div class="field">
+              <label for="receipt-upload" class="upload-zone" style="min-height:92px;">
+                <UploadIcon />
+                <strong>{t(lang, "proofReceiptField")}</strong>
+                <span>{t(lang, "proofReceiptSub")}</span>
+              </label>
+              <input
+                id="receipt-upload"
+                class="sr-only-input"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                disabled={busy}
+                onChange={(e) => handleFile(e, "receipt")}
+              />
+              <div class="preset-row" style="margin-top:8px;">
+                <button
+                  type="button"
+                  class="preset-chip"
+                  disabled={busy}
+                  onClick={() => processReceiptFromUrl("/demo-assets/receipts/receipt_01_sentosa.jpg")}
+                >
+                  <CameraIcon /> Demo receipt slip
+                </button>
+              </div>
+              {receiptPreview && (
+                <img
+                  src={receiptPreview}
+                  alt="Receipt preview"
+                  class="receipt-preview-img"
+                  style="max-height:220px; object-fit:contain; background:var(--paper-white);"
+                />
+              )}
+              {receiptCheck && (
+                <div class={`notice-box ${receiptCheck.status === "similar_found" ? "amber" : "teal"}`}>
+                  {receiptCheck.status === "similar_found"
+                    ? t(lang, "proofReceiptMatchWarn", { id: receiptCheck.bestMatchAppealId ?? "-" })
+                    : t(lang, "proofReceiptClear")}
+                </div>
+              )}
+            </div>
+
+            <div class="field">
+              <label for="aftercare-upload" class="upload-zone" style="min-height:92px;">
+                <UploadIcon />
+                <strong>{t(lang, "proofAfterCareField")}</strong>
+                <span>{t(lang, "proofAfterCareSub")}</span>
+              </label>
+              <input
+                id="aftercare-upload"
+                class="sr-only-input"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                disabled={busy}
+                onChange={(e) => handleFile(e, "after")}
+              />
+              <div class="preset-row" style="margin-top:8px;">
+                <button
+                  type="button"
+                  class="preset-chip"
+                  disabled={busy}
+                  onClick={() => processAfterFromUrl("/demo-assets/pets/ginger_cat_2.jpg")}
+                >
+                  <CameraIcon /> Demo after-care photo (Oyen angle 2)
+                </button>
+              </div>
+              {afterPreview && (
+                <img src={afterPreview} alt="After-care preview" class="receipt-preview-img" style="max-height:220px; object-fit:cover;" />
+              )}
+            </div>
+
+            <div class="field">
+              <label for="clinic-note">{t(lang, "proofClinicNoteField")}</label>
+              <textarea
+                id="clinic-note"
+                rows={2}
+                maxLength={300}
+                value={clinicNote}
+                placeholder="Treated at Klinik Haiwan Sentosa (DEMO)."
+                onInput={(e) => setClinicNote((e.currentTarget as HTMLTextAreaElement).value)}
+              />
+            </div>
+
             <button
               type="button"
-              class="preset-chip"
-              disabled={busy}
-              onClick={() => processAfterFromUrl("/demo-assets/pets/ginger_cat_2.jpg")}
+              class="btn-teal btn-block"
+              disabled={busy || offline || !receiptFp}
+              onClick={handleSubmit}
             >
-              <CameraIcon /> Demo after-care photo (Oyen angle 2)
+              {t(lang, "proofPublishBtn")}
             </button>
           </div>
-          {afterPreview && (
-            <img src={afterPreview} alt="After-care preview" class="receipt-preview-img" style="max-height:220px; object-fit:cover;" />
-          )}
         </div>
-
-        <div class="field">
-          <label for="clinic-note">{t(lang, "proofClinicNoteField")}</label>
-          <textarea
-            id="clinic-note"
-            rows={2}
-            maxLength={300}
-            value={clinicNote}
-            placeholder="Treated at Klinik Haiwan Sentosa (DEMO)."
-            onInput={(e) => setClinicNote((e.currentTarget as HTMLTextAreaElement).value)}
-          />
-        </div>
-
-        <button
-          type="button"
-          class="btn-teal btn-block"
-          disabled={busy || offline || !receiptFp}
-          onClick={handleSubmit}
-        >
-          {t(lang, "proofPublishBtn")}
-        </button>
-      </div>
-    </section>
+        <SerratedEdge fill="#F7E08A" />
+      </section>
+    </div>
   );
 }

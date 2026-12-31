@@ -34,6 +34,9 @@ public/models/
 ml/kaggle_output/*fp32*.onnx
 ml/kaggle_output/*int8*.onnx
 
+# Local personal review PDF (not part of public English repo)
+vetslip_review_lengkap.pdf
+
 # OS / Editor
 .DS_Store
 Thumbs.db

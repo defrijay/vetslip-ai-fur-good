@@ -7,8 +7,8 @@ import {
   type CoverLineResponse,
   coverLineApi,
 } from "../apiClient.ts";
-import { type Lang, t } from "../i18n.ts";
-import { ArrowLeftIcon, CloseIcon, SerratedEdge, ShareIcon } from "../icons.tsx";
+import { type Lang, formatTimelineEntry, t } from "../i18n.ts";
+import { ArrowLeftIcon, CloseIcon, SerratedEdge, ShareIcon, StaplePin } from "../icons.tsx";
 import { renderReceiptCardPng } from "../receiptCard.ts";
 
 interface Props {
@@ -56,8 +56,9 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
   } | null>(null);
   const [freshStampId, setFreshStampId] = useState<string | null>(null);
 
-  const pct = appeal.total_sen > 0 ? Math.min(100, Math.round((appeal.covered_sen / appeal.total_sen) * 100)) : 0;
   const acceptPledge = canAcceptPledge(appeal.status);
+  const remainingSen = Math.max(0, appeal.total_sen - appeal.covered_sen);
+  const coveredLabels = lines.filter((l) => l.status === "covered").map((l) => l.label);
 
   async function confirmCover() {
     if (!selectedLine) return;
@@ -111,212 +112,269 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
     }
   }
 
+  async function shareReceiptNative(pngDataUrl: string, fileName: string, text: string) {
+    try {
+      const blob = await (await fetch(pngDataUrl)).blob();
+      const file = new File([blob], fileName, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ title: `VetSlip ${appeal.pet_name}`, text, files: [file] });
+        return;
+      }
+    } catch {
+      // Fallback below
+    }
+    await copyShareText(text);
+  }
+
   const appealUrl = `${window.location.origin}/#appeal=${encodeURIComponent(appeal.id)}`;
 
   if (receipt) {
     const r = receipt.res.pledge;
     const waText = `Covered ${receipt.itemLabel} (${formatRM(r.amount_sen)}) for ${appeal.pet_name} on VetSlip (simulated demo): ${appealUrl}`;
+    const fileName = `vetslip-${r.id}.png`;
     return (
-      <section class="vetslip-sheet" aria-label={t(lang, "receiptTitle")}>
-        <div class="vetslip-sheet-inner">
-          <div class="row-between">
-            <h1>{t(lang, "receiptTitle")}</h1>
-            <span class="appeal-id">#{r.id}</span>
+      <section class="slip-wrap" style="max-width:480px; margin:0 auto;" aria-label={t(lang, "receiptTitle")}>
+        <div class="vetslip-sheet pink-copy">
+          <div class="vetslip-sheet-inner">
+            <div class="row-between">
+              <h1>{t(lang, "receiptTitle")}</h1>
+              <span class="slip-id">#{r.id}</span>
+            </div>
+            <p class="field-hint" style="margin:2px 0 8px; font-weight:700; color:var(--ink);">
+              {t(lang, "receiptSubTag")}
+            </p>
+            <img src={receipt.pngUrl} alt={`${t(lang, "receiptTitle")} ${r.id}`} class="receipt-preview-img" />
+            <p style="font-size:0.9rem; margin:0 0 12px;">{t(lang, "receiptNextStep")}</p>
+            <div class="stack-sm">
+              <button
+                type="button"
+                class="btn-primary btn-block"
+                onClick={() => shareReceiptNative(receipt.pngUrl, fileName, waText)}
+              >
+                <ShareIcon /> {t(lang, "shareReceiptBtn")}
+              </button>
+              <a href={receipt.pngUrl} download={fileName} class="btn-secondary btn-block" style="text-decoration:none;">
+                {t(lang, "downloadPngBtn")}
+              </a>
+              <button type="button" class="btn-secondary btn-block" onClick={() => setReceipt(null)}>
+                {t(lang, "backToBillBtn", { name: appeal.pet_name })}
+              </button>
+            </div>
+            {shareMsg && <div class="notice-box teal" role="status">{shareMsg}</div>}
           </div>
-          <img
-            src={receipt.pngUrl}
-            alt={`${t(lang, "receiptTitle")} ${r.id}`}
-            class="receipt-preview-img"
-          />
-          <p class="lead" style="margin-bottom:12px;">{t(lang, "receiptNextStep")}</p>
-          <div class="stack-sm">
-            <button type="button" class="btn-primary btn-block" onClick={() => copyShareText(waText)}>
-              <ShareIcon /> {t(lang, "copyWhatsappBtn")}
-            </button>
-            <a
-              href={receipt.pngUrl}
-              download={`vetslip-${r.id}.png`}
-              class="btn-secondary btn-block"
-              style="text-decoration:none;"
-            >
-              {t(lang, "downloadPngBtn")}
-            </a>
-            <button
-              type="button"
-              class="btn-secondary btn-block"
-              onClick={() => setReceipt(null)}
-            >
-              {t(lang, "backToBillBtn", { name: appeal.pet_name })}
-            </button>
-          </div>
-          {shareMsg && <div class="notice-box teal" role="status">{shareMsg}</div>}
         </div>
-        <SerratedEdge />
+        <SerratedEdge fill="#F6C9CF" />
       </section>
     );
   }
 
   return (
     <div>
-      <div class="row-between" style="margin-bottom:10px;">
-        <button type="button" class="btn-secondary" onClick={onBack}>
+      <div class="row-between" style="margin-bottom:12px;">
+        <button type="button" class="btn-desk-outline" onClick={onBack}>
           <ArrowLeftIcon /> {t(lang, "backToListings")}
         </button>
-        <span class="appeal-id">#{appeal.id}</span>
+        <span class="slip-id" style="color:var(--paper-muted);">#{appeal.id}</span>
       </div>
 
-      <article class="vetslip-sheet">
-        {appeal.pet_thumbnail_url && (
-          <img
-            src={appeal.pet_thumbnail_url}
-            alt={`${appeal.pet_name} rescue photo`}
-            class="hero-photo"
-          />
-        )}
-        <div class="vetslip-sheet-inner">
-          <div class="row-between" style="align-items:flex-start;">
-            <div>
-              <h1>{appeal.pet_name}</h1>
-              <p class="field-hint" style="margin-top:2px;">
-                {appeal.location_label} · {appeal.species}
-              </p>
+      <div class="detail-desktop-grid">
+        <div class="detail-photo-col">
+          {appeal.pet_thumbnail_url && (
+            <div class="stapled-photo-frame">
+              <StaplePin />
+              <img src={appeal.pet_thumbnail_url} alt={`${appeal.pet_name} rescue photo`} />
+              <div class="photo-caption-strip">
+                <p style="margin:0 0 4px;">
+                  {appeal.payout_mode === "clinic_direct" ? t(lang, "payoutClinic") : t(lang, "payoutShelter")}
+                </p>
+                <p style="margin:0;">{t(lang, "indexNoteNoMatch")}</p>
+              </div>
             </div>
-            <span
-              class={`status-tag ${
-                appeal.status === "proof_submitted"
-                  ? "proof"
-                  : appeal.status === "flagged" || appeal.status === "disputed"
-                    ? "amber"
-                    : "open"
-              }`}
-            >
-              {t(lang, statusLabelKey(appeal.status))}
-            </span>
-          </div>
+          )}
+        </div>
 
-          <p class="field-hint" style="margin-top:8px;">
-            {appeal.payout_mode === "clinic_direct" ? t(lang, "payoutClinic") : t(lang, "payoutShelter")}
-          </p>
-          <p class="field-hint">{t(lang, "indexNoteNoMatch")}</p>
-
-          <div class="progress-track" aria-hidden="true">
-            <div class="progress-fill" style={`width:${pct}%`} />
-          </div>
-          <div class="row-between" style="font-size:0.9rem;">
-            <span>{t(lang, "coveredOf")}</span>
-            <span class="money-mono">
-              {formatRM(appeal.covered_sen)} / {formatRM(appeal.total_sen)}
-            </span>
-          </div>
-
-          {errorMsg && <div class="notice-box amber" role="alert">{errorMsg}</div>}
-
-          <div class="ledger-table" aria-label={t(lang, "billHeading")}>
-            {lines.map((line) => (
-              <div class="ledger-line" key={line.id}>
-                <div class="ledger-line-top">
-                  <span class="ledger-line-label">{line.label}</span>
-                  <span class="money-mono">{formatRM(line.amount_sen)}</span>
+        <article class="slip-wrap">
+          <div class="vetslip-sheet">
+            <div class="vetslip-sheet-inner">
+              <div class="row-between" style="align-items:flex-start;">
+                <div>
+                  <span class="slip-id">#{appeal.id}</span>
+                  <h1 class="pet-name-hero">{appeal.pet_name}</h1>
+                  <p class="field-hint" style="margin:0;">
+                    {appeal.location_label} · {appeal.species}
+                  </p>
                 </div>
-                {line.status === "covered" ? (
-                  <div class={`stamp-impression ${freshStampId === line.id ? "animate" : ""}`}>
-                    <strong>{t(lang, "coveredStampLabel")}</strong>
-                    <span>{t(lang, "coveredBy", { name: line.donor_display_name || "Anonymous" })}</span>
-                  </div>
-                ) : acceptPledge ? (
+                <span
+                  class={`status-tag ${
+                    appeal.status === "proof_submitted"
+                      ? "proof"
+                      : appeal.status === "flagged" || appeal.status === "disputed"
+                        ? "amber"
+                        : "open"
+                  }`}
+                >
+                  {t(lang, statusLabelKey(appeal.status))}
+                </span>
+              </div>
+
+              <div class="remaining-block">
+                <span class="remaining-label">{t(lang, "remainingLabel")}</span>
+                <span class="remaining-value">{formatRM(remainingSen, { showZeroDecimals: false })}</span>
+              </div>
+
+              <div class="seg-bar" role="group" aria-label={t(lang, "billHeading")}>
+                {lines.map((line) => (
                   <button
+                    key={line.id}
                     type="button"
-                    class="btn-primary btn-block"
-                    disabled={offline}
+                    class={`seg-btn ${line.status === "covered" ? "covered" : "open"} ${
+                      freshStampId === line.id ? "animate-fill" : ""
+                    }`}
+                    style={`flex: ${Math.max(1, line.amount_sen)};`}
+                    title={`${line.label}: ${formatRM(line.amount_sen, { showZeroDecimals: false })}`}
+                    aria-label={`${line.label}, ${formatRM(line.amount_sen, { showZeroDecimals: false })}, ${line.status}`}
+                    disabled={line.status === "covered" || !acceptPledge || offline}
                     onClick={() => {
                       setErrorMsg(null);
                       setSelectedLine(line);
                     }}
-                  >
-                    {t(lang, "coverLineBtn", {
-                      item: line.label.toLowerCase(),
-                      amount: formatRM(line.amount_sen, { showZeroDecimals: false }),
-                    })}
-                  </button>
-                ) : (
-                  <span class="appeal-id">{t(lang, statusLabelKey(appeal.status))}</span>
-                )}
+                  />
+                ))}
               </div>
-            ))}
-          </div>
+              <p class="seg-legend">
+                {t(lang, "coveredShort")} <span class="money-mono">{formatRM(appeal.covered_sen, { showZeroDecimals: false })}</span> /{" "}
+                <span class="money-mono">{formatRM(appeal.total_sen, { showZeroDecimals: false })}</span>
+                {acceptPledge ? ` · ${t(lang, "segBarHint")}` : ""}
+              </p>
 
-          {appeal.status === "fully_covered" && (
-            <div class="notice-box teal">{t(lang, "allCoveredNote")}</div>
-          )}
+              {errorMsg && <div class="notice-box amber" role="alert">{errorMsg}</div>}
 
-          <div class="stack-sm" style="margin-top:12px;">
-            <button
-              type="button"
-              class="btn-secondary btn-block"
-              onClick={() =>
-                copyShareText(`Help cover ${appeal.pet_name}'s itemised vet bill (simulated demo): ${appealUrl}`)
-              }
-            >
-              <ShareIcon /> {t(lang, "shareAppealBtn")}
-            </button>
-            {(appeal.status === "partly_covered" || appeal.status === "fully_covered") && (
-              <button type="button" class="btn-teal btn-block" onClick={onOpenProof}>
-                {t(lang, "postProofBtn")}
-              </button>
-            )}
-          </div>
-          {shareMsg && <div class="notice-box teal" role="status">{shareMsg}</div>}
-
-          {proofs.length > 0 && (
-            <div style="margin-top:18px; border-top:1px solid var(--border-hairline); padding-top:12px;">
-              <h2>{t(lang, "proofSectionHeading")}</h2>
-              {proofs.map((pr) => (
-                <div key={pr.id} style="margin-top:8px;">
-                  {pr.clinic_note && <p style="margin:0 0 6px; font-size:0.9rem;">{pr.clinic_note}</p>}
-                  <div class="proof-grid">
-                    {pr.receipt_thumbnail_url && (
-                      <div>
-                        <img src={pr.receipt_thumbnail_url} alt={t(lang, "receiptPhotoLabel")} />
-                        <div class="compare-caption">{t(lang, "receiptPhotoLabel")}</div>
+              <div class="ledger-table" aria-label={t(lang, "billHeading")}>
+                {lines.map((line) => (
+                  <div class="ledger-line" key={line.id}>
+                    <div class="leader-row">
+                      <span class="leader-label">{line.label}</span>
+                      <span class="leader-dots" aria-hidden="true" />
+                      <span class="money-mono">{formatRM(line.amount_sen)}</span>
+                    </div>
+                    {line.status === "covered" ? (
+                      <div class={`stamp-impression ${freshStampId === line.id ? "animate" : ""}`}>
+                        <strong>{t(lang, "coveredStampLabel")}</strong>
+                        <span>{t(lang, "coveredBy", { name: line.donor_display_name || "Anonymous" })}</span>
                       </div>
-                    )}
-                    {pr.after_care_thumbnail_url && (
-                      <div>
-                        <img src={pr.after_care_thumbnail_url} alt={t(lang, "afterCarePhotoLabel")} />
-                        <div class="compare-caption">{t(lang, "afterCarePhotoLabel")}</div>
+                    ) : acceptPledge ? (
+                      <div style="margin-top:6px;">
+                        <button
+                          type="button"
+                          class="btn-primary"
+                          disabled={offline}
+                          aria-label={t(lang, "coverItemAria", {
+                            item: line.label,
+                            amount: formatRM(line.amount_sen, { showZeroDecimals: false }),
+                          })}
+                          onClick={() => {
+                            setErrorMsg(null);
+                            setSelectedLine(line);
+                          }}
+                        >
+                          {t(lang, "coverShortBtn", {
+                            amount: formatRM(line.amount_sen, { showZeroDecimals: false }),
+                          })}
+                        </button>
                       </div>
+                    ) : (
+                      <span class="slip-id">{t(lang, statusLabelKey(appeal.status))}</span>
                     )}
                   </div>
-                </div>
-              ))}
-            </div>
-          )}
+                ))}
+              </div>
 
-          <div style="margin-top:18px; border-top:1px solid var(--border-hairline); padding-top:12px;">
-            <h2>{t(lang, "evidenceHeading")}</h2>
-            <ul class="timeline">
-              {events.map((ev) => (
-                <li key={ev.id}>
-                  <span class="timeline-date">
-                    {new Date(ev.created_at).toLocaleString("en-MY", {
-                      dateStyle: "medium",
-                      timeStyle: "short",
-                    })}
-                  </span>
-                  <strong>{ev.event_type.replaceAll("_", " ")}</strong> ({ev.actor})
-                </li>
-              ))}
-            </ul>
-            <p class="footer-note">{t(lang, "indexNoteDisclaimer")}</p>
+              {appeal.status === "fully_covered" && (
+                <div class="notice-box teal">{t(lang, "allCoveredNote")}</div>
+              )}
+
+              <div style="margin-top:12px;">
+                <button
+                  type="button"
+                  class="btn-secondary btn-block"
+                  onClick={() =>
+                    copyShareText(`Help cover ${appeal.pet_name}'s clinic bill (simulated demo): ${appealUrl}`)
+                  }
+                >
+                  <ShareIcon /> {t(lang, "shareAppealBtn")}
+                </button>
+              </div>
+              {shareMsg && <div class="notice-box teal" role="status">{shareMsg}</div>}
+
+              {proofs.length > 0 && (
+                <div style="margin-top:18px; border-top:2px solid var(--ink); padding-top:12px;">
+                  <h2>{t(lang, "proofSectionHeading")}</h2>
+                  {coveredLabels.length > 0 && (
+                    <p class="field-hint" style="margin:4px 0 6px; color:var(--ink);">
+                      <strong>{t(lang, "proofCoversLabel")}</strong> {coveredLabels.join(", ")}
+                    </p>
+                  )}
+                  {proofs.map((pr) => (
+                    <div key={pr.id} style="margin-top:8px;">
+                      {pr.clinic_note && <p style="margin:0 0 6px; font-size:0.9rem;">{pr.clinic_note}</p>}
+                      <div class="proof-grid">
+                        {pr.receipt_thumbnail_url && (
+                          <div>
+                            <img src={pr.receipt_thumbnail_url} alt={t(lang, "receiptPhotoLabel")} />
+                            <div class="compare-caption">{t(lang, "receiptPhotoLabel")}</div>
+                          </div>
+                        )}
+                        {pr.after_care_thumbnail_url && (
+                          <div>
+                            <img src={pr.after_care_thumbnail_url} alt={t(lang, "afterCarePhotoLabel")} />
+                            <div class="compare-caption">{t(lang, "afterCarePhotoLabel")}</div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div style="margin-top:18px; border-top:1px dashed var(--ink-rule-strong); padding-top:12px;">
+                <h2>{t(lang, "evidenceHeading")}</h2>
+                <ul class="timeline">
+                  {events.map((ev) => (
+                    <li key={ev.id}>
+                      <span class="timeline-date">
+                        {new Date(ev.created_at).toLocaleString("en-MY", {
+                          dateStyle: "medium",
+                          timeStyle: "short",
+                        })}
+                      </span>
+                      {formatTimelineEntry(lang, ev, lines)}
+                    </li>
+                  ))}
+                </ul>
+                <p class="field-hint" style="margin-top:10px;">{t(lang, "indexNoteDisclaimer")}</p>
+              </div>
+
+              {(appeal.status === "partly_covered" || appeal.status === "fully_covered") && (
+                <div class="rescuer-divider-box">
+                  <strong style="display:block; font-size:0.9rem;">{t(lang, "rescuerSectionTitle")}</strong>
+                  <p class="field-hint" style="color:var(--ink); margin:2px 0 8px;">
+                    {t(lang, "rescuerSectionHint")}
+                  </p>
+                  <button type="button" class="btn-teal btn-block" onClick={onOpenProof}>
+                    {t(lang, "postProofBtn")}
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-        <SerratedEdge />
-      </article>
+          <SerratedEdge fill="#FBFCF8" />
+        </article>
+      </div>
 
       {selectedLine && (
         <div class="modal-backdrop" role="dialog" aria-modal="true" aria-label={t(lang, "coverSheetTitle")}>
           <div class="modal-sheet">
-            <div class="row-between" style="margin-bottom:10px;">
+            <div class="row-between" style="margin-bottom:8px;">
               <h2>{t(lang, "coverSheetTitle")}</h2>
               <button
                 type="button"
@@ -328,11 +386,9 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
                 <CloseIcon />
               </button>
             </div>
-            <p style="margin:0 0 6px;">
-              <strong>{appeal.pet_name}</strong> — {selectedLine.label}
-            </p>
-            <div class="ledger-total-row" style="margin-bottom:12px;">
-              <span>{t(lang, "amountDue")}</span>
+            <div class="leader-row" style="border-bottom:1.5px solid var(--ink); padding-bottom:10px; margin-bottom:12px;">
+              <span class="leader-label">{appeal.pet_name}: {selectedLine.label}</span>
+              <span class="leader-dots" aria-hidden="true" />
               <span class="money-mono">{formatRM(selectedLine.amount_sen)}</span>
             </div>
             <div class="field">
@@ -374,8 +430,7 @@ export function AppealDetailView({ lang, offline, detail, onBack, onUpdated, onO
               disabled={submitting || offline}
               onClick={confirmCover}
             >
-              {t(lang, "coverLineBtn", {
-                item: selectedLine.label.toLowerCase(),
+              {t(lang, "coverShortBtn", {
                 amount: formatRM(selectedLine.amount_sen, { showZeroDecimals: false }),
               })}
             </button>

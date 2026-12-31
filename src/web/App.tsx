@@ -14,6 +14,7 @@ import { CreateAppealView, type TourSampleRequest } from "./components/CreateApp
 import { ProofUpdateView } from "./components/ProofUpdateView.tsx";
 import { ReviewQueueView } from "./components/ReviewQueueView.tsx";
 import { type Lang, t } from "./i18n.ts";
+import { ChevronIcon, InkStampFilterDefs, SerratedEdge, StaplePin } from "./icons.tsx";
 
 type RouteView = "list" | "detail" | "create" | "proof" | "review";
 
@@ -26,7 +27,8 @@ export function App() {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [offline, setOffline] = useState(!navigator.onLine);
-  const [showTour, setShowTour] = useState(true);
+  // Collapsed by default so the first clinic slip is visible above the fold at 390x844
+  const [tourOpen, setTourOpen] = useState(false);
   const [tourStep, setTourStep] = useState<1 | 2 | 3 | 4>(1);
   const [tourSample, setTourSample] = useState<TourSampleRequest | null>(null);
 
@@ -121,6 +123,7 @@ export function App() {
 
   return (
     <div class="app-shell">
+      <InkStampFilterDefs />
       <div class="disclaimer-strip" role="note">
         {t(lang, "disclaimerStrip")}
       </div>
@@ -147,31 +150,13 @@ export function App() {
 
           <div class="top-actions">
             <div class="lang-switch" role="group" aria-label="Language">
-              <button
-                type="button"
-                class="lang-btn"
-                aria-pressed={lang === "en"}
-                onClick={() => setLang("en")}
-              >
+              <button type="button" class="lang-btn" aria-pressed={lang === "en"} onClick={() => setLang("en")}>
                 EN
               </button>
-              <button
-                type="button"
-                class="lang-btn"
-                aria-pressed={lang === "ms"}
-                onClick={() => setLang("ms")}
-              >
+              <button type="button" class="lang-btn" aria-pressed={lang === "ms"} onClick={() => setLang("ms")}>
                 BM
               </button>
             </div>
-            <button
-              type="button"
-              class="btn-secondary"
-              style="padding:0 10px; font-size:0.85rem;"
-              onClick={() => setShowTour((v) => !v)}
-            >
-              {showTour ? t(lang, "navHideTour") : t(lang, "navTour")}
-            </button>
           </div>
         </div>
 
@@ -214,114 +199,128 @@ export function App() {
       </header>
 
       <main class="container">
-        {showTour && (
-          <aside class="tour-panel" aria-label={t(lang, "tourTitle")}>
-            <div class="tour-header">
-              <p class="tour-title">{t(lang, "tourTitle")}</p>
-              <button
-                type="button"
-                class="btn-secondary"
-                style="min-height:44px; padding:0 10px; font-size:0.82rem;"
-                onClick={handleResetDemo}
-              >
-                {t(lang, "tourReset")}
-              </button>
-            </div>
-            <div class="tour-steps">
-              {([1, 2, 3, 4] as const).map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  class={`tour-step-pill ${tourStep === s ? "active" : ""}`}
-                  onClick={() => runTourAction(s)}
-                >
-                  {s}. {t(lang, `tourStep${s}Title`)}
-                </button>
-              ))}
-            </div>
-            <p class="tour-body">{t(lang, `tourStep${tourStep}Desc`)}</p>
-            <div class="tour-actions">
-              <button
-                type="button"
-                class="btn-primary"
-                onClick={() => runTourAction(tourStep)}
-              >
+        <aside class="tour-bar" aria-label={t(lang, "tourBarLabel", { n: tourStep })}>
+          <div class="tour-bar-head">
+            <button
+              type="button"
+              class="tour-bar-toggle"
+              aria-expanded={tourOpen}
+              onClick={() => setTourOpen((v) => !v)}
+            >
+              <span>{t(lang, "tourBarLabel", { n: tourStep })}</span>
+              <ChevronIcon open={tourOpen} />
+            </button>
+            <button type="button" class="tour-reset-inline" onClick={handleResetDemo}>
+              {t(lang, "tourReset")}
+            </button>
+          </div>
+          {tourOpen && (
+            <div class="tour-drawer">
+              <div class="tour-steps">
+                {([1, 2, 3, 4] as const).map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    class={`tour-step-pill ${tourStep === s ? "active" : ""}`}
+                    onClick={() => runTourAction(s)}
+                  >
+                    {t(lang, `tourStep${s}Title`)}
+                  </button>
+                ))}
+              </div>
+              <p class="tour-body">{t(lang, `tourStep${tourStep}Desc`)}</p>
+              <button type="button" class="btn-primary btn-block" onClick={() => runTourAction(tourStep)}>
                 {t(lang, `tourStep${tourStep}Btn`)}
               </button>
-              <span class="tour-note" style="margin:0;">{t(lang, "tourFreshNote")}</span>
+              <p class="tour-note">{t(lang, "tourFreshNote")}</p>
             </div>
-          </aside>
-        )}
+          )}
+        </aside>
 
         {errorMsg && <div class="notice-box amber" role="alert">{errorMsg}</div>}
 
         {view === "list" && (
           <section>
-            <h1>{t(lang, "appealsHeading")}</h1>
-            <p class="lead">{t(lang, "appealsLead")}</p>
+            <h1 class="desk-heading">{t(lang, "appealsHeading")}</h1>
+            <p class="desk-lead">{t(lang, "appealsLead")}</p>
 
             {loading ? (
-              <div class="notice-box">Loading appeals...</div>
+              <div class="notice-box">Loading bills...</div>
             ) : appeals.length === 0 ? (
               <div class="notice-box">{t(lang, "emptyAppeals")}</div>
             ) : (
-              <div class="appeal-list">
+              <div class="appeal-grid">
                 {appeals.map((a) => {
-                  const pct = a.total_sen > 0 ? Math.min(100, Math.round((a.covered_sen / a.total_sen) * 100)) : 0;
+                  const remaining = Math.max(0, a.total_sen - a.covered_sen);
+                  const pctCovered = a.total_sen > 0 ? Math.min(100, Math.round((a.covered_sen / a.total_sen) * 100)) : 0;
                   return (
-                    <article class="appeal-row" key={a.id}>
-                      {a.pet_thumbnail_url ? (
-                        <img
-                          src={a.pet_thumbnail_url}
-                          alt={`${a.pet_name} rescue photo`}
-                          class="appeal-thumb"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div class="appeal-thumb" aria-hidden="true" />
-                      )}
-                      <div>
-                        <div class="appeal-meta-line">
-                          <span class="appeal-id">#{a.id}</span>
-                          <span
-                            class={`status-tag ${
-                              a.status === "proof_submitted"
-                                ? "proof"
-                                : a.status === "flagged" || a.status === "disputed"
-                                  ? "amber"
-                                  : "open"
-                            }`}
-                          >
-                            {t(lang, statusLabelKey(a.status))}
-                          </span>
+                    <article class="slip-wrap" key={a.id}>
+                      <div class="vetslip-sheet">
+                        {a.pet_thumbnail_url && (
+                          <div class="home-slip-photo-wrap">
+                            <StaplePin />
+                            <img
+                              src={a.pet_thumbnail_url}
+                              alt={`${a.pet_name} rescue photo`}
+                              class="home-slip-photo"
+                              loading="lazy"
+                            />
+                          </div>
+                        )}
+                        <div class="vetslip-sheet-inner">
+                          <div class="row-between">
+                            <span class="slip-id">#{a.id}</span>
+                            <span
+                              class={`status-tag ${
+                                a.status === "proof_submitted"
+                                  ? "proof"
+                                  : a.status === "flagged" || a.status === "disputed"
+                                    ? "amber"
+                                    : "open"
+                              }`}
+                            >
+                              {t(lang, statusLabelKey(a.status))}
+                            </span>
+                          </div>
+                          <div class="row-between" style="align-items:baseline; margin-top:4px;">
+                            <h2 style="font-size:1.65rem;">{a.pet_name}</h2>
+                            <span class="money-mono" style="font-size:1rem;">
+                              {t(lang, "remainingShort", {
+                                amount: formatRM(remaining, { showZeroDecimals: false }),
+                              })}
+                            </span>
+                          </div>
+                          <p class="field-hint" style="margin:0 0 8px;">
+                            {a.location_label} · {t(lang, "openLinesCount", { n: a.open_line_count })}
+                          </p>
+                          <div class="seg-bar" aria-hidden="true">
+                            {pctCovered > 0 && (
+                              <div class="seg-btn covered" style={`flex:${Math.max(1, pctCovered)}; cursor:default;`} />
+                            )}
+                            {100 - pctCovered > 0 && (
+                              <div class="seg-btn open" style={`flex:${Math.max(1, 100 - pctCovered)}; cursor:default;`} />
+                            )}
+                          </div>
+                          <div class="leader-row" style="margin-bottom:8px; font-size:0.86rem;">
+                            <span class="leader-label">{t(lang, "coveredShort")}</span>
+                            <span class="leader-dots" aria-hidden="true" />
+                            <span class="money-mono">
+                              {formatRM(a.covered_sen, { showZeroDecimals: false })} /{" "}
+                              {formatRM(a.total_sen, { showZeroDecimals: false })}
+                            </span>
+                          </div>
+                          <button type="button" class="btn-primary btn-block" onClick={() => openAppeal(a.id)}>
+                            {t(lang, "viewBillBtn", { name: a.pet_name })}
+                          </button>
                         </div>
-                        <h2 style="margin:4px 0 2px;">{a.pet_name}</h2>
-                        <p class="field-hint" style="margin:0;">
-                          {a.location_label} · {t(lang, "openLinesCount", { n: a.open_line_count })}
-                        </p>
-                        <div class="progress-track" aria-hidden="true">
-                          <div class="progress-fill" style={`width:${pct}%`} />
-                        </div>
-                        <div class="covered-summary">
-                          <span class="covered-summary-label">{t(lang, "coveredOf")}</span>
-                          <span class="money-mono">
-                            {formatRM(a.covered_sen)} / {formatRM(a.total_sen)}
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          class="btn-primary btn-block"
-                          onClick={() => openAppeal(a.id)}
-                        >
-                          {t(lang, "viewBillBtn", { name: a.pet_name })}
-                        </button>
                       </div>
+                      <SerratedEdge fill="#FBFCF8" />
                     </article>
                   );
                 })}
               </div>
             )}
-            <p class="footer-note">{t(lang, "indexNoteDisclaimer")}</p>
+            <p class="desk-footer-note">{t(lang, "indexNoteDisclaimer")}</p>
           </section>
         )}
 
