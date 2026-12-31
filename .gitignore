@@ -29,6 +29,7 @@ ml/checkpoints/
 # Generated public staging assets (source of truth lives in assets/demo/)
 public/demo-assets/
 public/models/
+public/ort/
 
 # Heavy intermediate ONNX exports from Kaggle (keep fp16 + metrics + parity JSON)
 ml/kaggle_output/*fp32*.onnx

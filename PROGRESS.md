@@ -4,7 +4,7 @@ Last updated: 2026-12-31
 
 ## Status
 
-- **Current phase:** Phase 9 complete — **Tailwind CSS v4 (`@tailwindcss/vite`, MIT)** migration + layered elevation shadows & navigation icons live on Cloudflare Workers + D1 APAC (`https://vetslip-ai-fur-good.vetslip.workers.dev`), verified at **`390×844` mobile** (EN & BM, `0` overflow) and **`1280×800` desktop**, initial donor transfer **`59.21 KB`** (`<= 60 KB`, `0 bytes` ML on donor view), **19/19 Vitest tests passed**, pushed to GitHub.
+- **Current phase:** Phase 10 complete — **Live in-browser Stage 2 ONNX Runtime Web (WASM)** (`vetslip_embedder_fp16.onnx`, `2.15 MB`) wired lazily in `src/web/imagePipeline.ts` + 128-d CC0 seed embeddings in Cloudflare D1 (`https://vetslip-ai-fur-good.vetslip.workers.dev`, Version `aa0f6a33-c7b5-4339-9411-f0cb78cf0b13`), **22/22 Vitest tests passed**, initial donor transfer **`59.24 KB`** (`0 bytes` ML on donor view), `docs/writeup.md` synced, pushed to GitHub.
 - **Gate status:** Only user-owned final submission actions remain: real phone pass, optional 3–5 friend usability sessions, record ≤2:45 YouTube walkthrough (`docs/video_script.md`), and submit Kaggle Writeup before **25 Feb 2027**.
 
 ## Verified Official Rules and Competition Facts
@@ -312,6 +312,19 @@ Rubric weights: DS & Modeling (30%), Impact & Viability (30%), Functionality & U
   - `npm run typecheck`: exit `0`; `npm test`: **5/5 files, 19/19 tests passed**.
   - Initial donor transfer: `0.38 KB` HTML + `6.80 KB` Tailwind CSS + `20.87 KB` entry JS + `31.16 KB` self-hosted fonts = **`59.21 KB`** (`<= 60 KB` target; `0 bytes` ML on donor view).
   - Live Cloudflare verification (`https://vetslip-ai-fur-good.vetslip.workers.dev`): `0` console errors, `0` failed requests (`39` checked), `0` horizontal overflow at `390×844` (EN & BM), desktop `1280×800` 2-column sticky layout verified, `Reset demo` verified cleanly.
+
+## Phase 10 Completed and Verified (2027-01-01)
+
+- **Live In-Browser Stage 2 ONNX Runtime Web (`onnxruntime-web/wasm`, MIT):**
+  - Added canonical ImageNet NCHW preprocessing (`src/shared/imagenetPreprocess.ts`) and wired lazy `onnxruntime-web/wasm` inference on `/models/vetslip_embedder_fp16.onnx` (`2.15 MB`) inside `src/web/imagePipeline.ts` with single-threaded self-hosted `/ort/ort-wasm-simd-threaded.wasm` and graceful fallback to Stage 1 hashes.
+  - Computed real 128-d FP16 embeddings for the 3 CC0 seeded demo pets (`ml/demo_seed_embeddings.json`, zero competition data) and seeded them into `image_fingerprints.embedding_int8_b64` in both `src/worker/index.ts` and `src/server/seedDemo.ts`.
+  - Added `tests/modelParity.test.ts` verifying canonical ImageNet NCHW normalization, L2 normalization, and Stage 2 `embedding_cosine` fallback catch when Stage 1 hashes miss.
+  - Synced `docs/writeup.md` donor transfer figure to `28.08 KB gzipped` HTML/CSS/JS (`59.24 KB` total with self-hosted fonts).
+- **Verified checks:**
+  - `npm run typecheck`: exit `0`; `npm test`: **6/6 files, 22/22 tests passed**.
+  - Live Cloudflare verification (`https://vetslip-ai-fur-good.vetslip.workers.dev`, Version `aa0f6a33-c7b5-4339-9411-f0cb78cf0b13`):
+    - Donor Home (`390×844`): **`0`** `.onnx`/`.wasm` network requests (`59.24 KB` initial transfer), `New appeal` nav button fits cleanly with zero truncation, `0` console errors.
+    - Rescuer upload (`ginger_cat_1_flipped.jpg`): `GET /ort/ort-wasm-simd-threaded.wasm` (`200`) + `GET /models/vetslip_embedder_fp16.onnx` (`200`), computed live browser **`cosine=0.87`** against `VS-2026-0104`, `0` console errors, `0` failed requests.
 
 ## Remaining User-Owned Actions
 

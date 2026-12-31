@@ -15,6 +15,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "onnxruntime-web": "^1.31.1",
     "preact": "^10.25.4"
   },
   "devDependencies": {

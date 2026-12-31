@@ -5,6 +5,7 @@
  */
 
 import parityData from "../../ml/demo_parity_vectors.json" with { type: "json" };
+import seedEmbeddings from "../../ml/demo_seed_embeddings.json" with { type: "json" };
 import { type ImageFingerprint, checkAgainstIndex } from "../shared/indexMatcher.ts";
 import { type AppealStatus, assertTransition, canAcceptPledge } from "../shared/lifecycle.ts";
 import { estimateGatewayFeeSen, sumBillLinesSen } from "../shared/money.ts";
@@ -88,6 +89,13 @@ async function seedDemoD1(db: D1Database): Promise<void> {
   }>;
   const ginger = items.find((i) => i.id === "pets/ginger_cat_1.jpg");
   const dog1 = items.find((i) => i.id === "pets/stray_dog_1.jpg");
+  const embItems = seedEmbeddings.items as Record<
+    string,
+    { sha256Hex: string; dhashFullHex: string; dhashCenterHex: string; phashHex: string; embedding: number[] }
+  >;
+  const oyenSeed = embItems["pets/ginger_cat_1.jpg"];
+  const kopiSeed = embItems["pets/stray_dog_1.jpg"];
+  const mochiSeed = embItems["pets/puppy_1.jpg"];
 
   const stmts: D1PreparedStatement[] = [
     db.prepare(`DELETE FROM audit_events`),
@@ -125,14 +133,15 @@ async function seedDemoD1(db: D1Database): Promise<void> {
       .bind(now),
     db
       .prepare(
-        `INSERT INTO image_fingerprints (id, appeal_id, role, sha256_hex, dhash_full_hex, dhash_center_hex, phash_hex, thumbnail_data_url, created_at)
-         VALUES ('FP-SEED-OYEN', 'VS-2026-0104', 'pet_photo', ?, ?, ?, ?, '/demo-assets/pets/ginger_cat_1.jpg', ?)`
+        `INSERT INTO image_fingerprints (id, appeal_id, role, sha256_hex, dhash_full_hex, dhash_center_hex, phash_hex, embedding_int8_b64, thumbnail_data_url, created_at)
+         VALUES ('FP-SEED-OYEN', 'VS-2026-0104', 'pet_photo', ?, ?, ?, ?, ?, '/demo-assets/pets/ginger_cat_1.jpg', ?)`
       )
       .bind(
-        ginger?.expected_raw_sha256 ?? "1".repeat(64),
-        ginger?.expected_dhash_full ?? "1111222233334444",
-        ginger?.expected_dhash_center ?? "1111222233334444",
-        ginger?.expected_phash ?? "1111222233334444",
+        ginger?.expected_raw_sha256 ?? oyenSeed?.sha256Hex ?? "1".repeat(64),
+        ginger?.expected_dhash_full ?? oyenSeed?.dhashFullHex ?? "1111222233334444",
+        ginger?.expected_dhash_center ?? oyenSeed?.dhashCenterHex ?? "1111222233334444",
+        ginger?.expected_phash ?? oyenSeed?.phashHex ?? "1111222233334444",
+        oyenSeed?.embedding ? JSON.stringify(oyenSeed.embedding) : null,
         now
       ),
     db
@@ -169,14 +178,15 @@ async function seedDemoD1(db: D1Database): Promise<void> {
     ),
     db
       .prepare(
-        `INSERT INTO image_fingerprints (id, appeal_id, role, sha256_hex, dhash_full_hex, dhash_center_hex, phash_hex, thumbnail_data_url, created_at)
-         VALUES ('FP-SEED-KOPI', 'VS-2026-0108', 'pet_photo', ?, ?, ?, ?, '/demo-assets/pets/stray_dog_1.jpg', ?)`
+        `INSERT INTO image_fingerprints (id, appeal_id, role, sha256_hex, dhash_full_hex, dhash_center_hex, phash_hex, embedding_int8_b64, thumbnail_data_url, created_at)
+         VALUES ('FP-SEED-KOPI', 'VS-2026-0108', 'pet_photo', ?, ?, ?, ?, ?, '/demo-assets/pets/stray_dog_1.jpg', ?)`
       )
       .bind(
-        dog1?.expected_raw_sha256 ?? "2".repeat(64),
-        dog1?.expected_dhash_full ?? "aaaabbbbccccdddd",
-        dog1?.expected_dhash_center ?? "aaaabbbbccccdddd",
-        dog1?.expected_phash ?? "aaaabbbbccccdddd",
+        dog1?.expected_raw_sha256 ?? kopiSeed?.sha256Hex ?? "2".repeat(64),
+        dog1?.expected_dhash_full ?? kopiSeed?.dhashFullHex ?? "aaaabbbbccccdddd",
+        dog1?.expected_dhash_center ?? kopiSeed?.dhashCenterHex ?? "aaaabbbbccccdddd",
+        dog1?.expected_phash ?? kopiSeed?.phashHex ?? "aaaabbbbccccdddd",
+        kopiSeed?.embedding ? JSON.stringify(kopiSeed.embedding) : null,
         now
       ),
     db
@@ -207,10 +217,17 @@ async function seedDemoD1(db: D1Database): Promise<void> {
     ),
     db
       .prepare(
-        `INSERT INTO image_fingerprints (id, appeal_id, role, sha256_hex, dhash_full_hex, dhash_center_hex, phash_hex, thumbnail_data_url, created_at)
-         VALUES ('FP-SEED-MOCHI', 'VS-2026-0112', 'pet_photo', ?, '0f0f1e1e2d2d3c3c', '0f0f1e1e2d2d3c3c', '5a5a696978788787', '/demo-assets/pets/puppy_1.jpg', ?)`
+        `INSERT INTO image_fingerprints (id, appeal_id, role, sha256_hex, dhash_full_hex, dhash_center_hex, phash_hex, embedding_int8_b64, thumbnail_data_url, created_at)
+         VALUES ('FP-SEED-MOCHI', 'VS-2026-0112', 'pet_photo', ?, ?, ?, ?, ?, '/demo-assets/pets/puppy_1.jpg', ?)`
       )
-      .bind("3".repeat(64), now),
+      .bind(
+        mochiSeed?.sha256Hex ?? "3".repeat(64),
+        mochiSeed?.dhashFullHex ?? "0f0f1e1e2d2d3c3c",
+        mochiSeed?.dhashCenterHex ?? "0f0f1e1e2d2d3c3c",
+        mochiSeed?.phashHex ?? "5a5a696978788787",
+        mochiSeed?.embedding ? JSON.stringify(mochiSeed.embedding) : null,
+        now
+      ),
     db
       .prepare(
         `INSERT INTO audit_events (appeal_id, actor, event_type, payload_json, created_at)

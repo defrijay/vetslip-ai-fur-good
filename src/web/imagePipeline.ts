@@ -1,11 +1,13 @@
 /**
- * Lazy-loaded client-side image safety & visual-trust pipeline.
+ * Lazy-loaded client-side image safety & 2-stage visual-trust pipeline.
  * NEVER imported by the Donor Public Appeal landing view so donor page loads 0 KB of ML code.
  *
  * Guarantees:
  * - Validates MIME type and caps file size (warns > 5 MB, hard rejects > 15 MB).
  * - Re-encodes via Canvas (max side 960 px) to strip all EXIF GPS/camera tags before upload.
- * - Computes canonical bit-identical SHA-256, dHash, center dHash, and pHash matching Python.
+ * - Stage 1: Canonical bit-identical SHA-256, dHash, center dHash, and pHash matching Python.
+ * - Stage 2: Lazy ONNX Runtime Web (WASM) inference on vetslip_embedder_fp16.onnx (2.15 MB, BSD-3)
+ *            yielding a 128-d L2-normalized embedding; degrades gracefully to Stage 1 if WASM unavailable.
  */
 
 import {
@@ -14,11 +16,14 @@ import {
   phash64FromRgb,
   sha256Bytes,
 } from "../shared/imageHash.ts";
+import { l2Normalize, rgbToImageNetNchw } from "../shared/imagenetPreprocess.ts";
 import type { FingerprintPayload } from "./apiClient.ts";
 
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const SOFT_MAX_BYTES = 5 * 1024 * 1024;
 const HARD_MAX_BYTES = 15 * 1024 * 1024;
+const MODEL_URL = "/models/vetslip_embedder_fp16.onnx";
+const ORT_WASM_PREFIX = "/ort/";
 
 export interface ProcessedImageResult {
   fingerprint: FingerprintPayload;
@@ -27,6 +32,32 @@ export interface ProcessedImageResult {
   originalBytes: number;
   width: number;
   height: number;
+  stage2Used: boolean;
+}
+
+type OrtModule = typeof import("onnxruntime-web/wasm");
+let ortPromise: Promise<{ ort: OrtModule; session: import("onnxruntime-web/wasm").InferenceSession }> | null = null;
+
+async function getStage2Session(): Promise<{
+  ort: OrtModule;
+  session: import("onnxruntime-web/wasm").InferenceSession;
+}> {
+  if (!ortPromise) {
+    ortPromise = (async () => {
+      const ort = await import("onnxruntime-web/wasm");
+      ort.env.wasm.wasmPaths = ORT_WASM_PREFIX;
+      // Single-threaded WASM works everywhere without Cross-Origin-Isolated headers
+      ort.env.wasm.numThreads = 1;
+      const session = await ort.InferenceSession.create(MODEL_URL, {
+        executionProviders: ["wasm"],
+      });
+      return { ort, session };
+    })().catch((err) => {
+      ortPromise = null;
+      throw err;
+    });
+  }
+  return ortPromise;
 }
 
 function rgbaToRgb(rgba: Uint8ClampedArray, pixels: number): Uint8Array {
@@ -37,6 +68,29 @@ function rgbaToRgb(rgba: Uint8ClampedArray, pixels: number): Uint8Array {
     rgb[i * 3 + 2] = rgba[i * 4 + 2];
   }
   return rgb;
+}
+
+async function computeStage2Embedding(canvas: HTMLCanvasElement): Promise<number[] | undefined> {
+  try {
+    const { ort, session } = await getStage2Session();
+    const mCanvas = document.createElement("canvas");
+    mCanvas.width = 224;
+    mCanvas.height = 224;
+    const mCtx = mCanvas.getContext("2d");
+    if (!mCtx) return undefined;
+    mCtx.drawImage(canvas, 0, 0, 224, 224);
+    const imgData = mCtx.getImageData(0, 0, 224, 224);
+    const rgb = rgbaToRgb(imgData.data, 224 * 224);
+    const nchw = rgbToImageNetNchw(rgb, 224);
+    const tensor = new ort.Tensor("float32", nchw, [1, 3, 224, 224]);
+    const outputs = await session.run({ input: tensor });
+    const raw = outputs.embedding?.data as Float32Array | undefined;
+    if (!raw || raw.length === 0) return undefined;
+    return l2Normalize(raw);
+  } catch {
+    // Graceful fallback to Stage 1 perceptual hashes if WASM or model fetch fails
+    return undefined;
+  }
 }
 
 async function decodeToCanvas(blob: Blob, maxSide = 960): Promise<{
@@ -91,10 +145,12 @@ async function decodeToCanvas(blob: Blob, maxSide = 960): Promise<{
   return { canvas, hashRgb, hashW: hw, hashH: hh, previewDataUrl, thumbnailDataUrl };
 }
 
-export async function processImageBlob(blob: Blob, opts?: { preserveThumbnailUrl?: string }): Promise<ProcessedImageResult> {
+export async function processImageBlob(
+  blob: Blob,
+  opts?: { preserveThumbnailUrl?: string }
+): Promise<ProcessedImageResult> {
   if (blob.size > HARD_MAX_BYTES) {
-    const err = new Error("FILE_TOO_LARGE");
-    throw err;
+    throw new Error("FILE_TOO_LARGE");
   }
   const rawBytes = new Uint8Array(await blob.arrayBuffer());
   const sha256Hex = await sha256Bytes(rawBytes);
@@ -106,12 +162,16 @@ export async function processImageBlob(blob: Blob, opts?: { preserveThumbnailUrl
   const dhashCenterHex = dhashCenter64FromRgb(rgbImg);
   const phashHex = phash64FromRgb(rgbImg);
 
+  // Stage 2: On-device FP16 MobileNetV3-Small 128-d embedding (catches flips & heavy crops)
+  const embedding = await computeStage2Embedding(decoded.canvas);
+
   return {
     fingerprint: {
       sha256Hex,
       dhashFullHex,
       dhashCenterHex,
       phashHex,
+      embedding,
       thumbnailDataUrl: opts?.preserveThumbnailUrl ?? decoded.thumbnailDataUrl,
     },
     previewDataUrl: decoded.previewDataUrl,
@@ -119,6 +179,7 @@ export async function processImageBlob(blob: Blob, opts?: { preserveThumbnailUrl
     originalBytes: blob.size,
     width: decoded.canvas.width,
     height: decoded.canvas.height,
+    stage2Used: Array.isArray(embedding) && embedding.length === 128,
   };
 }
 

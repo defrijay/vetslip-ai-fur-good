@@ -40,10 +40,33 @@ async function fileSha(rootDir: string, rel: string, fallback: string): Promise<
   }
 }
 
+interface SeedEmbeddingItem {
+  sha256Hex: string;
+  dhashFullHex: string;
+  dhashCenterHex: string;
+  phashHex: string;
+  embedding: number[];
+}
+
+function loadSeedEmbeddings(rootDir: string): Record<string, SeedEmbeddingItem> {
+  try {
+    const raw = JSON.parse(readFileSync(resolve(rootDir, "ml/demo_seed_embeddings.json"), "utf-8")) as {
+      items: Record<string, SeedEmbeddingItem>;
+    };
+    return raw.items ?? {};
+  } catch {
+    return {};
+  }
+}
+
 export async function seedDemoLedger(ledger: VetSlipLedger, rootDir = process.cwd()): Promise<void> {
   const pmap = loadParityMap(rootDir);
+  const emap = loadSeedEmbeddings(rootDir);
   const ginger = pmap.get("pets/ginger_cat_1.jpg");
   const dog1 = pmap.get("pets/stray_dog_1.jpg");
+  const oyenEmb = emap["pets/ginger_cat_1.jpg"];
+  const kopiEmb = emap["pets/stray_dog_1.jpg"];
+  const mochiEmb = emap["pets/puppy_1.jpg"];
 
   // 1. Oyen (ginger stray cat, partly covered — matches Judge Tour & altered-copy catch demo)
   const oyen = ledger.createAppeal({
@@ -60,9 +83,10 @@ export async function seedDemoLedger(ledger: VetSlipLedger, rootDir = process.cw
     ],
     fingerprint: {
       sha256Hex: ginger?.expected_raw_sha256 ?? (await fileSha(rootDir, "pets/ginger_cat_1.jpg", "1".repeat(64))),
-      dhashFullHex: ginger?.expected_dhash_full ?? "1111222233334444",
-      dhashCenterHex: ginger?.expected_dhash_center ?? "1111222233334444",
-      phashHex: ginger?.expected_phash ?? "1111222233334444",
+      dhashFullHex: ginger?.expected_dhash_full ?? oyenEmb?.dhashFullHex ?? "1111222233334444",
+      dhashCenterHex: ginger?.expected_dhash_center ?? oyenEmb?.dhashCenterHex ?? "1111222233334444",
+      phashHex: ginger?.expected_phash ?? oyenEmb?.phashHex ?? "1111222233334444",
+      embeddingInt8B64: oyenEmb?.embedding ? JSON.stringify(oyenEmb.embedding) : null,
       thumbnailDataUrl: "/demo-assets/pets/ginger_cat_1.jpg",
     },
   });
@@ -90,9 +114,10 @@ export async function seedDemoLedger(ledger: VetSlipLedger, rootDir = process.cw
     ],
     fingerprint: {
       sha256Hex: dog1?.expected_raw_sha256 ?? (await fileSha(rootDir, "pets/stray_dog_1.jpg", "2".repeat(64))),
-      dhashFullHex: dog1?.expected_dhash_full ?? "aaaabbbbccccdddd",
-      dhashCenterHex: dog1?.expected_dhash_center ?? "aaaabbbbccccdddd",
-      phashHex: dog1?.expected_phash ?? "aaaabbbbccccdddd",
+      dhashFullHex: dog1?.expected_dhash_full ?? kopiEmb?.dhashFullHex ?? "aaaabbbbccccdddd",
+      dhashCenterHex: dog1?.expected_dhash_center ?? kopiEmb?.dhashCenterHex ?? "aaaabbbbccccdddd",
+      phashHex: dog1?.expected_phash ?? kopiEmb?.phashHex ?? "aaaabbbbccccdddd",
+      embeddingInt8B64: kopiEmb?.embedding ? JSON.stringify(kopiEmb.embedding) : null,
       thumbnailDataUrl: "/demo-assets/pets/stray_dog_1.jpg",
     },
   });
@@ -111,10 +136,11 @@ export async function seedDemoLedger(ledger: VetSlipLedger, rootDir = process.cw
       { label: "Medical boarding (3 nights)", amountSen: 9000 },
     ],
     fingerprint: {
-      sha256Hex: await fileSha(rootDir, "pets/puppy_1.jpg", "3".repeat(64)),
-      dhashFullHex: "0f0f1e1e2d2d3c3c",
-      dhashCenterHex: "0f0f1e1e2d2d3c3c",
-      phashHex: "5a5a696978788787",
+      sha256Hex: mochiEmb?.sha256Hex ?? (await fileSha(rootDir, "pets/puppy_1.jpg", "3".repeat(64))),
+      dhashFullHex: mochiEmb?.dhashFullHex ?? "0f0f1e1e2d2d3c3c",
+      dhashCenterHex: mochiEmb?.dhashCenterHex ?? "0f0f1e1e2d2d3c3c",
+      phashHex: mochiEmb?.phashHex ?? "5a5a696978788787",
+      embeddingInt8B64: mochiEmb?.embedding ? JSON.stringify(mochiEmb.embedding) : null,
       thumbnailDataUrl: "/demo-assets/pets/puppy_1.jpg",
     },
   });
