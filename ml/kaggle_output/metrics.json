@@ -1,0 +1,308 @@
+{
+  "notebook": "defrizal/vetslip-visual-trust-ml",
+  "backbone": "torchvision.models.mobilenet_v3_small (IMAGENET1K_V1, BSD-3-Clause)",
+  "embedding_dim": 128,
+  "split_strategy": "RescuerID-grouped 70/15/15 (zero PetID and zero RescuerID overlap)",
+  "train_history": [
+    {
+      "epoch": 1,
+      "loss": 0.07193045285732849
+    },
+    {
+      "epoch": 2,
+      "loss": 0.029775581444087235
+    },
+    {
+      "epoch": 3,
+      "loss": 0.022636219535184944
+    },
+    {
+      "epoch": 4,
+      "loss": 0.01847240555545558
+    }
+  ],
+  "dataset_counts": {
+    "total_pets_with_images": 14652,
+    "total_images": 58311,
+    "unique_rescuers": 5385,
+    "dogs": 7938,
+    "cats": 6714,
+    "pets_multi_photo": 11577,
+    "split_sizes": {
+      "train": 10249,
+      "test": 2205,
+      "val": 2198
+    }
+  },
+  "models": {
+    "M0_sha256": {
+      "at_val_fpr_0.1pct": {
+        "threshold": Infinity,
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "fpr": 0.0,
+        "precision": 0.0,
+        "roc_auc": 0.5,
+        "pr_auc": 0.21739130434782608
+      },
+      "at_val_fpr_1.0pct": {
+        "threshold": Infinity,
+        "recall": 0.0,
+        "recall_ci95": [
+          0.0,
+          0.0
+        ],
+        "fpr": 0.0,
+        "precision": 0.0,
+        "roc_auc": 0.5,
+        "pr_auc": 0.21739130434782608
+      }
+    },
+    "M1_perceptual_hash": {
+      "at_val_fpr_0.1pct": {
+        "threshold": 0.765625,
+        "recall": 0.618,
+        "recall_ci95": [
+          0.573622957634605,
+          0.6595686274509803
+        ],
+        "fpr": 0.0016666666666666668,
+        "precision": 0.9903846153846154,
+        "roc_auc": 0.9028594444444444,
+        "pr_auc": 0.8555405933094977
+      },
+      "at_val_fpr_1.0pct": {
+        "threshold": 0.734375,
+        "recall": 0.664,
+        "recall_ci95": [
+          0.6200300153566941,
+          0.706930340684661
+        ],
+        "fpr": 0.0038888888888888888,
+        "precision": 0.9793510324483776,
+        "roc_auc": 0.9028594444444444,
+        "pr_auc": 0.8555405933094977
+      }
+    },
+    "M2_mobilenetv3_pretrained": {
+      "at_val_fpr_0.1pct": {
+        "threshold": 0.8350822329521179,
+        "recall": 0.98,
+        "recall_ci95": [
+          0.9658120253164557,
+          0.9908723712562848
+        ],
+        "fpr": 0.005,
+        "precision": 0.9819639278557114,
+        "roc_auc": 0.9975033333333333,
+        "pr_auc": 0.9959301196613795
+      },
+      "at_val_fpr_1.0pct": {
+        "threshold": 0.8155531287193298,
+        "recall": 0.988,
+        "recall_ci95": [
+          0.9770359389038634,
+          0.9960440734479196
+        ],
+        "fpr": 0.017777777777777778,
+        "precision": 0.9391634980988594,
+        "roc_auc": 0.9975033333333333,
+        "pr_auc": 0.9959301196613795
+      }
+    },
+    "M3_mobilenetv3_finetuned": {
+      "at_val_fpr_0.1pct": {
+        "threshold": 0.7101249694824219,
+        "recall": 0.992,
+        "recall_ci95": [
+          0.9847202143569292,
+          0.9981406912461551
+        ],
+        "fpr": 0.0,
+        "precision": 1.0,
+        "roc_auc": 0.9999033333333333,
+        "pr_auc": 0.9996974080196316
+      },
+      "at_val_fpr_1.0pct": {
+        "threshold": 0.7101249694824219,
+        "recall": 0.992,
+        "recall_ci95": [
+          0.9847202143569292,
+          0.9981406912461551
+        ],
+        "fpr": 0.0,
+        "precision": 1.0,
+        "roc_auc": 0.9999033333333333,
+        "pr_auc": 0.9996974080196316
+      }
+    },
+    "M4_cascade": {
+      "at_val_fpr_0.1pct": {
+        "threshold": 0.6584562301635742,
+        "recall": 0.994,
+        "recall_ci95": [
+          0.9877904955085482,
+          1.0
+        ],
+        "fpr": 0.0,
+        "precision": 1.0,
+        "roc_auc": 0.9998855555555556,
+        "pr_auc": 0.9996571295681063
+      },
+      "at_val_fpr_1.0pct": {
+        "threshold": 0.6584562301635742,
+        "recall": 0.994,
+        "recall_ci95": [
+          0.9877904955085482,
+          1.0
+        ],
+        "fpr": 0.0,
+        "precision": 1.0,
+        "roc_auc": 0.9998855555555556,
+        "pr_auc": 0.9996571295681063
+      }
+    }
+  },
+  "per_species_m4": {
+    "dog": {
+      "threshold": 0.6584562301635742,
+      "recall": 0.9963636363636363,
+      "recall_ci95": [
+        0.9885887517066224,
+        1.0
+      ],
+      "fpr": 0.0,
+      "precision": 1.0,
+      "roc_auc": 0.9997529042965149,
+      "pr_auc": 0.9992876129718234
+    },
+    "cat": {
+      "threshold": 0.6584562301635742,
+      "recall": 0.9911111111111112,
+      "recall_ci95": [
+        0.9768518518518519,
+        1.0
+      ],
+      "fpr": 0.0,
+      "precision": 1.0,
+      "roc_auc": 0.99999453999454,
+      "pr_auc": 0.9999803343166176
+    }
+  },
+  "per_transform_recall_m4": {
+    "crop": 1.0,
+    "resize_jpeg": 1.0,
+    "screenshot_frame": 1.0,
+    "flip": 1.0,
+    "color_shift": 1.0,
+    "text_overlay": 1.0,
+    "combined": 0.963855421686747
+  },
+  "failure_summary_m4": {
+    "false_negatives_by_transform": {
+      "combined": 3
+    },
+    "false_positives_hard_neg": 0
+  },
+  "same_pet_continuity": {
+    "n_pairs": 250,
+    "roc_auc": 0.865808,
+    "median_same_cosine": 0.36278966069221497,
+    "median_diff_cosine": 0.008941756561398506
+  },
+  "index_scaling_empirical": {
+    "1000": {
+      "actual_index_size": 1000,
+      "val_thr_0.1pct_fpr": 0.7101249694824219,
+      "empirical_any_false_alarm_rate_at_0.1pct_thr": 0.006,
+      "empirical_top1_recall_at_0.1pct_thr": 0.992,
+      "val_thr_1.0pct_fpr": 0.7101249694824219,
+      "empirical_any_false_alarm_rate_at_1.0pct_thr": 0.006,
+      "empirical_top1_recall_at_1.0pct_thr": 0.992,
+      "median_max_distractor_sim": 0.5327965021133423
+    },
+    "10000": {
+      "actual_index_size": 10000,
+      "val_thr_0.1pct_fpr": 0.7101249694824219,
+      "empirical_any_false_alarm_rate_at_0.1pct_thr": 0.074,
+      "empirical_top1_recall_at_0.1pct_thr": 0.986,
+      "val_thr_1.0pct_fpr": 0.7101249694824219,
+      "empirical_any_false_alarm_rate_at_1.0pct_thr": 0.074,
+      "empirical_top1_recall_at_1.0pct_thr": 0.986,
+      "median_max_distractor_sim": 0.6153935194015503
+    },
+    "50000": {
+      "actual_index_size": 50000,
+      "val_thr_0.1pct_fpr": 0.7101249694824219,
+      "empirical_any_false_alarm_rate_at_0.1pct_thr": 0.258,
+      "empirical_top1_recall_at_0.1pct_thr": 0.968,
+      "val_thr_1.0pct_fpr": 0.7101249694824219,
+      "empirical_any_false_alarm_rate_at_1.0pct_thr": 0.258,
+      "empirical_top1_recall_at_1.0pct_thr": 0.968,
+      "median_max_distractor_sim": 0.6677935719490051
+    }
+  },
+  "receipt_reuse_benchmark": {
+    "n_receipts": 400,
+    "n_clinic_templates": 12,
+    "hard_negative_type": "same_clinic_different_patient",
+    "disclaimer": "Measures reuse detection on synthetic slips; does NOT measure Photoshop forgery detection.",
+    "global_m3": {
+      "threshold": 0.9979751110076904,
+      "recall": 0.025,
+      "recall_ci95": [
+        0.010331326486443946,
+        0.04043238993710692
+      ],
+      "fpr": 0.01,
+      "precision": 0.7142857142857143,
+      "roc_auc": 0.7649874999999999,
+      "pr_auc": 0.7402955409743933
+    },
+    "multitile_m3": {
+      "threshold": 0.9976316690444946,
+      "recall": 0.0325,
+      "recall_ci95": [
+        0.016940115671941522,
+        0.05224235963041933
+      ],
+      "fpr": 0.01,
+      "precision": 0.7647058823529411,
+      "roc_auc": 0.71260625,
+      "pr_auc": 0.6781502492516963
+    }
+  },
+  "onnx_ablation": {
+    "selected": "fp16",
+    "pt_vs_ort_fp32_max_abs": 8.903443813323975e-07,
+    "fp32": {
+      "bytes": 4444917,
+      "mb": 4.239,
+      "cpu_latency_median_ms": 1.8580874999543084,
+      "cpu_latency_p95_ms": 2.9308042001048302,
+      "subset_roc_auc": 1.0,
+      "subset_recall_at_1pct_fpr": 1.0
+    },
+    "fp16": {
+      "bytes": 2251136,
+      "mb": 2.147,
+      "cpu_latency_median_ms": 1.8477839998922718,
+      "cpu_latency_p95_ms": 2.047503049880106,
+      "subset_roc_auc": 1.0,
+      "subset_recall_at_1pct_fpr": 1.0,
+      "max_cos_drop_vs_fp32": 0.00041621923446655273
+    },
+    "int8_dynamic_rejected": {
+      "bytes": 1282838,
+      "mb": 1.223,
+      "cpu_latency_median_ms": 14.085350500067761,
+      "cpu_latency_p95_ms": 15.307467249931504,
+      "subset_roc_auc": 0.9570858283433133,
+      "subset_recall_at_1pct_fpr": 0.5066666666666667,
+      "max_cos_drop_vs_fp32": 1.2674150466918945
+    }
+  }
+}

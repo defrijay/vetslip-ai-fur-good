@@ -1,0 +1,40 @@
+# Competition data (must never be committed or redistributed)
+data/
+*.zip
+*.tar.gz
+
+# Secrets and local environment
+.env
+.env.*
+kaggle.json
+
+# Node / Web build
+node_modules/
+dist/
+.wrangler/
+.vite/
+*.tsbuildinfo
+
+# Python / ML caches and checkpoints
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+ml/cache/
+ml/checkpoints/
+*.pt
+*.pth
+*.onnx.data
+
+# Generated public staging assets (source of truth lives in assets/demo/)
+public/demo-assets/
+public/models/
+
+# Heavy intermediate ONNX exports from Kaggle (keep fp16 + metrics + parity JSON)
+ml/kaggle_output/*fp32*.onnx
+ml/kaggle_output/*int8*.onnx
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
