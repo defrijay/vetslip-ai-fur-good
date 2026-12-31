@@ -1,6 +1,6 @@
 # Visual Design Plan — VetSlip ("Modern Editorial Vet Clinic")
 
-Date: 2026-12-31 (v3 Polish — Modern Editorial Vet Clinic)
+Date: 2026-12-31 (v4 Tailwind CSS v4 + Layered Shadows & Nav Icons)
 Owner: UX and visual designer
 
 ## Concept
@@ -28,12 +28,13 @@ A calm, airy Malaysian veterinary clinic billing surface designed for fast donor
 | `--carbon-parchment` | `#FCF8E8` | Rescuer forms & proof box (`--carbon-parchment-border: #E6D7A3`) |
 | `--amber-surface` | `#FFF6DE` | Review banners & close confirmation (`--amber-accent: #D97706`, `--amber-ink: #78350F`) |
 
-## Typography & Donor Payload (Self-Hosted SIL OFL 1.1 — **`55.22 KB`** Initial Transfer)
+## Typography & Donor Payload (Tailwind CSS v4 + Self-Hosted SIL OFL 1.1 — **`59.21 KB`** Initial Transfer)
 
 - `Bricolage Grotesque` (`700`, Latin `.woff2`, `22.38 KB`) — headings and pet names.
 - `IBM Plex Mono` (`600`, digits/RM/ASCII subset `.woff2`, `8.78 KB`) — RM amounts and slip IDs (`tabular-nums`).
-- Initial donor transfer: `0.39 KB` HTML + `4.42 KB` CSS + `19.25 KB` entry JS + `31.16 KB` woff2 fonts = **`55.22 KB`** (`4.78 KB` under the `60 KB` target; `0 bytes` ML on donor view).
-- Lazy-loaded on demand: `PhotoCompare` (`0.73 KB`), `ReviewQueueView` (`1.25 KB`), `receiptCard` (`1.49 KB`), `ProofUpdateView` (`1.61 KB`), `imagePipeline` (`2.07 KB`), `CreateAppealView` (`3.32 KB`).
+- Styling engine: **Tailwind CSS v4 (`@tailwindcss/vite`, MIT)** with `@theme` design tokens and automatic Vite purging (`6.80 KB` gzip CSS).
+- Initial donor transfer: `0.38 KB` HTML + `6.80 KB` Tailwind CSS + `20.87 KB` entry JS + `31.16 KB` woff2 fonts = **`59.21 KB`** (under the `60 KB` target; `0 bytes` ML on donor view).
+- Lazy-loaded on demand: `PhotoCompare` (`1.02 KB`), `ReviewQueueView` (`1.45 KB`), `receiptCard` (`1.48 KB`), `ProofUpdateView` (`1.93 KB`), `imagePipeline` (`2.07 KB`), `CreateAppealView` (`3.88 KB`).
 
 ## Bespoke Iconography & Micro-Illustrations (`src/web/icons.tsx`)
 

@@ -1,7 +1,7 @@
 import { useState } from "preact/hooks";
 import { type ReviewFlagDto, resolveFlagApi } from "../apiClient.ts";
 import { type Lang, formatStageLabel, t } from "../i18n.ts";
-import { EmptyReviewIllustration, SerratedEdge } from "../icons.tsx";
+import { CheckCircleIcon, EmptyReviewIllustration, SerratedEdge } from "../icons.tsx";
 import { PhotoCompare } from "./PhotoCompare.tsx";
 
 interface Props {
@@ -30,114 +30,132 @@ export function ReviewQueueView({ lang, flags, onRefresh }: Props) {
   }
 
   return (
-    <section style="max-width:640px; margin:0 auto;">
-      <div class="row-between" style="margin-bottom:4px; flex-wrap:wrap;">
-        <h1 class="desk-heading">{t(lang, "reviewHeading")}</h1>
-        <span class="status-tag amber">{flags.filter((f) => f.status === "open").length} open</span>
+    <section class="mx-auto max-w-[640px]">
+      <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+        <h1 class="text-2xl">{t(lang, "reviewHeading")}</h1>
+        <span class="inline-flex items-center rounded-full border border-amber-accent/35 bg-amber-bg px-3 py-0.5 text-xs font-bold text-amber-ink">
+          {flags.filter((f) => f.status === "open").length} open
+        </span>
       </div>
-      <p class="desk-lead">{t(lang, "reviewLead")}</p>
+      <p class="mb-4 text-sm text-muted">{t(lang, "reviewLead")}</p>
 
-      {errMsg && <div class="notice-box amber" role="alert">{errMsg}</div>}
+      {errMsg && (
+        <div
+          class="mb-3 rounded-xl border border-amber-accent/35 border-l-4 border-l-amber-accent bg-amber-bg px-3.5 py-2.5 text-sm text-amber-ink"
+          role="alert"
+        >
+          {errMsg}
+        </div>
+      )}
 
       {flags.length === 0 ? (
-        <div class="empty-state-card">
+        <div class="flex flex-col items-center gap-3 rounded-2xl border border-line bg-white px-5 py-10 text-center text-muted shadow-sm">
           <EmptyReviewIllustration />
-          <p style="margin:0; font-weight:600;">{t(lang, "reviewEmpty")}</p>
+          <p class="m-0 text-sm font-semibold text-ink">{t(lang, "reviewEmpty")}</p>
         </div>
       ) : (
-        <div class="stack-sm" style="gap:16px;">
+        <div class="flex flex-col gap-5">
           {flags.map((f) => (
-            <article class="slip-wrap" key={f.id}>
-              <div class="vetslip-sheet" style="border-top-color:var(--amber-accent);">
-                <div class="vetslip-sheet-inner">
-                  <div class="row-between" style="margin-bottom:6px;">
-                    <h2>{f.pet_name}</h2>
-                    <span class={`status-tag ${f.status === "open" ? "amber" : f.status === "cleared" ? "proof" : ""}`}>
-                      {f.status}
-                    </span>
-                  </div>
-                  <p class="slip-id" style="margin:0 0 10px;">
-                    {f.id} · {f.appeal_id} vs {f.matched_appeal_id ?? "-"}
-                  </p>
-
-                  <PhotoCompare
-                    lang={lang}
-                    leftUrl={f.appeal_thumbnail_url}
-                    rightUrl={f.matched_thumbnail_url}
-                    leftLabel={`New (${f.appeal_id})`}
-                    rightLabel={`Earlier (${f.matched_appeal_id ?? "-"})`}
-                  />
-
-                  <details class="tech-details">
-                    <summary>{t(lang, "techDetailsToggle")}</summary>
-                    <p style="margin:4px 0 0; font-family:var(--font-mono); font-size:0.76rem;">
-                      {formatStageLabel(lang, f.match_stage)}
-                      {f.distance_metric !== null ? ` · metric=${f.distance_metric}` : ""}
-                    </p>
-                  </details>
-
-                  {f.rescuer_note && (
-                    <div class="notice-box" style="background:var(--carbon-parchment); border-color:var(--carbon-parchment-border);">
-                      <strong>{t(lang, "rescuerNoteLabel")}</strong> {f.rescuer_note}
-                    </div>
-                  )}
-
-                  {f.status === "open" && (
-                    <div class="stack-sm" style="margin-top:10px;">
-                      <button
-                        type="button"
-                        class="btn-teal btn-block"
-                        disabled={busyId === f.id}
-                        onClick={() => decide(f.id, "cleared")}
-                      >
-                        {t(lang, "clearFlagBtn")}
-                      </button>
-
-                      {confirmCloseId === f.id ? (
-                        <div class="confirm-bar">
-                          <p style="margin:0 0 8px; font-weight:700;">{t(lang, "confirmClosePrompt")}</p>
-                          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                            <button
-                              type="button"
-                              class="btn-secondary"
-                              disabled={busyId === f.id}
-                              onClick={() => setConfirmCloseId(null)}
-                            >
-                              {t(lang, "cancelBtn")}
-                            </button>
-                            <button
-                              type="button"
-                              class="btn-amber"
-                              disabled={busyId === f.id}
-                              onClick={() => decide(f.id, "rejected")}
-                            >
-                              {t(lang, "confirmCloseYes")}
-                            </button>
-                          </div>
-                        </div>
-                      ) : (
-                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                          <button
-                            type="button"
-                            class="btn-secondary"
-                            disabled={busyId === f.id}
-                            onClick={() => decide(f.id, "held")}
-                          >
-                            {t(lang, "holdFlagBtn")}
-                          </button>
-                          <button
-                            type="button"
-                            class="btn-amber"
-                            disabled={busyId === f.id}
-                            onClick={() => setConfirmCloseId(f.id)}
-                          >
-                            {t(lang, "closeAppealBtn")}
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  )}
+            <article class="slip-shadow" key={f.id}>
+              <div class="rounded-t-2xl border border-b-0 border-line border-t-4 border-t-amber-accent bg-white p-5">
+                <div class="mb-1 flex items-center justify-between gap-2">
+                  <h2 class="text-xl">{f.pet_name}</h2>
+                  <span
+                    class={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold ${
+                      f.status === "open"
+                        ? "border-amber-accent/35 bg-amber-bg text-amber-ink"
+                        : f.status === "cleared"
+                          ? "border-teal/30 bg-teal-tint text-teal-ink"
+                          : "border-line bg-canvas text-muted"
+                    }`}
+                  >
+                    {f.status}
+                  </span>
                 </div>
+                <p class="mb-3 font-mono text-xs text-muted">
+                  {f.id} · {f.appeal_id} vs {f.matched_appeal_id ?? "-"}
+                </p>
+
+                <PhotoCompare
+                  lang={lang}
+                  leftUrl={f.appeal_thumbnail_url}
+                  rightUrl={f.matched_thumbnail_url}
+                  leftLabel={`New (${f.appeal_id})`}
+                  rightLabel={`Earlier (${f.matched_appeal_id ?? "-"})`}
+                />
+
+                <details class="mt-3 rounded-xl border border-line bg-[#FAFBF9] px-3 py-1.5 text-xs text-ink">
+                  <summary class="flex min-h-[36px] cursor-pointer items-center font-bold">
+                    {t(lang, "techDetailsToggle")}
+                  </summary>
+                  <p class="mt-1 mb-1.5 font-mono text-[11px] text-ink">
+                    {formatStageLabel(lang, f.match_stage)}
+                    {f.distance_metric !== null ? ` · metric=${f.distance_metric}` : ""}
+                  </p>
+                </details>
+
+                {f.rescuer_note && (
+                  <div class="mt-3 rounded-xl border border-parchment-line bg-parchment px-3.5 py-2.5 text-sm text-ink">
+                    <strong>{t(lang, "rescuerNoteLabel")}</strong> {f.rescuer_note}
+                  </div>
+                )}
+
+                {f.status === "open" && (
+                  <div class="mt-4 flex flex-col gap-2">
+                    <button
+                      type="button"
+                      class="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-teal px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:brightness-95 disabled:opacity-55"
+                      disabled={busyId === f.id}
+                      onClick={() => decide(f.id, "cleared")}
+                    >
+                      <CheckCircleIcon />
+                      <span>{t(lang, "clearFlagBtn")}</span>
+                    </button>
+
+                    {confirmCloseId === f.id ? (
+                      <div class="mt-1 rounded-xl border border-amber-accent/35 border-l-4 border-l-amber-accent bg-amber-bg p-3 text-amber-ink">
+                        <p class="mb-2 text-sm font-bold">{t(lang, "confirmClosePrompt")}</p>
+                        <div class="grid grid-cols-2 gap-2">
+                          <button
+                            type="button"
+                            class="min-h-[44px] cursor-pointer rounded-xl border border-line-strong bg-white px-3 text-sm font-bold text-ink shadow-xs"
+                            disabled={busyId === f.id}
+                            onClick={() => setConfirmCloseId(null)}
+                          >
+                            {t(lang, "cancelBtn")}
+                          </button>
+                          <button
+                            type="button"
+                            class="min-h-[44px] cursor-pointer rounded-xl bg-amber-accent px-3 text-sm font-bold text-white shadow-xs"
+                            disabled={busyId === f.id}
+                            onClick={() => decide(f.id, "rejected")}
+                          >
+                            {t(lang, "confirmCloseYes")}
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <div class="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          class="min-h-[44px] cursor-pointer rounded-xl border border-line-strong bg-white px-3 text-sm font-bold text-ink shadow-xs hover:bg-canvas"
+                          disabled={busyId === f.id}
+                          onClick={() => decide(f.id, "held")}
+                        >
+                          {t(lang, "holdFlagBtn")}
+                        </button>
+                        <button
+                          type="button"
+                          class="min-h-[44px] cursor-pointer rounded-xl bg-amber-accent px-3 text-sm font-bold text-white shadow-xs hover:brightness-95"
+                          disabled={busyId === f.id}
+                          onClick={() => setConfirmCloseId(f.id)}
+                        >
+                          {t(lang, "closeAppealBtn")}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
               <SerratedEdge fill="#FFFFFF" />
             </article>

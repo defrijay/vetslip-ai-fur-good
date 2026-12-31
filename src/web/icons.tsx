@@ -1,6 +1,6 @@
 export function InkStampFilterDefs() {
   return (
-    <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <svg width="0" height="0" class="pointer-events-none absolute" aria-hidden="true">
       <defs>
         <filter id="ink-stamp-grain" x="-10%" y="-10%" width="120%" height="120%">
           <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="noise" seed="7" />
@@ -27,26 +27,88 @@ export function SerratedEdge({ fill = "#FFFFFF" }: { fill?: string }) {
   );
 }
 
+export function BillsNavIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 3h14v18l-3-2-4 2-4-2-3 2V3Z" />
+      <path d="M9 8h6M9 12h6M9 16h3" />
+    </svg>
+  );
+}
+
+export function PlusBillNavIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v8M8 12h8" />
+    </svg>
+  );
+}
+
+export function ShieldQueueNavIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3l7 3v5.5c0 4.5-3 8.2-7 9.5-4-1.3-7-5-7-9.5V6l7-3Z" />
+      <path d="M12 8.5v4M12 15.5h.01" />
+    </svg>
+  );
+}
+
+export function ResetIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+      <path d="M3 3v5h5" />
+    </svg>
+  );
+}
+
+export function MapPinIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 21s-6.5-5.3-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.7 12 21 12 21Z" />
+      <circle cx="12" cy="10.5" r="2.2" />
+    </svg>
+  );
+}
+
+export function DownloadIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 20h16" />
+    </svg>
+  );
+}
+
+export function CheckCircleIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8.5 12.2l2.3 2.3 4.7-5" />
+    </svg>
+  );
+}
+
+export function ArrowRightIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
 export function CameraIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M4 8h3l2-2.5h6L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9.5A1.5 1.5 0 0 1 4 8Z" />
       <circle cx="12" cy="13.5" r="3.25" />
     </svg>
   );
 }
 
-export function UploadIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />
-    </svg>
-  );
-}
-
 export function ArrowLeftIcon() {
   return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M19 12H5M11 6l-6 6 6 6" />
     </svg>
   );
@@ -54,7 +116,7 @@ export function ArrowLeftIcon() {
 
 export function ShareIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="18" cy="5" r="2.75" />
       <circle cx="6" cy="12" r="2.75" />
       <circle cx="18" cy="19" r="2.75" />
@@ -65,7 +127,7 @@ export function ShareIcon() {
 
 export function CloseIcon() {
   return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M6 6l12 12M18 6L6 18" />
     </svg>
   );
@@ -79,10 +141,10 @@ export function ChevronIcon({ open }: { open: boolean }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      stroke-width="1.75"
+      stroke-width="1.8"
       stroke-linecap="round"
       stroke-linejoin="round"
-      style={`transform: rotate(${open ? 180 : 0}deg); transition: transform 150ms ease;`}
+      class={`transition-transform duration-150 ${open ? "rotate-180" : ""}`}
       aria-hidden="true"
     >
       <path d="M6 9l6 6 6-6" />
@@ -92,7 +154,7 @@ export function ChevronIcon({ open }: { open: boolean }) {
 
 export function ShieldCheckIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M12 3l7 3v5.5c0 4.5-3 8.2-7 9.5-4-1.3-7-5-7-9.5V6l7-3Z" />
       <path d="M9 12.2l2 2 4-4.2" />
     </svg>
@@ -101,7 +163,7 @@ export function ShieldCheckIcon() {
 
 export function CompassIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="9" />
       <polygon points="15.5,8.5 13.4,13.4 8.5,15.5 10.6,10.6" />
     </svg>
@@ -110,7 +172,7 @@ export function CompassIcon() {
 
 export function ReceiptDocIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" />
       <path d="M9 8h6M9 12h6M9 16h3" />
     </svg>
@@ -119,7 +181,7 @@ export function ReceiptDocIcon() {
 
 export function DuitNowQrIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="3" y="3" width="7" height="7" rx="1.2" />
       <rect x="14" y="3" width="7" height="7" rx="1.2" />
       <rect x="3" y="14" width="7" height="7" rx="1.2" />
@@ -130,7 +192,7 @@ export function DuitNowQrIcon() {
 
 export function FpxBankIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M3 10l9-6 9 6H3Z" />
       <path d="M6 10v8M10 10v8M14 10v8M18 10v8M3 19h18" />
     </svg>
@@ -195,8 +257,15 @@ export function BillCategoryIcon({ label, covered }: { label: string; covered?: 
     );
   }
   return (
-    <span class={covered ? "line-icon covered" : "line-icon"} aria-hidden="true">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <span
+      class={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg shadow-xs ${
+        covered
+          ? "bg-teal-tint text-teal ring-1 ring-teal/20"
+          : "bg-cobalt-tint text-cobalt ring-1 ring-cobalt/15"
+      }`}
+      aria-hidden="true"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         {body}
       </svg>
     </span>
@@ -205,19 +274,19 @@ export function BillCategoryIcon({ label, covered }: { label: string; covered?: 
 
 export function HeaderClinicBadge() {
   return (
-    <svg class="clinic-header-badge" width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <rect width="40" height="40" rx="10" fill="#EAF7F4" stroke="#B9C7BF" stroke-width="1" />
-      <path d="M12 10h16v20l-2.7-1.8L22.7 30 20 28.2 17.3 30l-2.6-1.8L12 30V10Z" fill="#FFFFFF" stroke="#123731" stroke-width="1.6" stroke-linejoin="round" />
-      <path d="M17 17h6M20 14v6M16 23h8" stroke="#0D7A6D" stroke-width="1.75" stroke-linecap="round" />
+    <svg class="hidden shrink-0 sm:block" width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+      <rect width="42" height="42" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1" />
+      <path d="M13 10h16v21l-2.7-1.8L23.7 31 21 29.2 18.3 31l-2.6-1.8L13 31V10Z" fill="#FFFFFF" stroke="#0F352E" stroke-width="1.6" stroke-linejoin="round" />
+      <path d="M18 17.5h6M21 14.5v6M17 24h8" stroke="#0D7A6D" stroke-width="1.8" stroke-linecap="round" />
     </svg>
   );
 }
 
 export function EmptyReviewIllustration() {
   return (
-    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-      <rect x="11" y="9" width="34" height="40" rx="6" fill="#EAF7F4" stroke="#11221E" stroke-width="1.75" />
-      <rect x="20" y="6" width="16" height="7" rx="2.5" fill="#FFFFFF" stroke="#11221E" stroke-width="1.75" />
+    <svg width="60" height="60" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+      <rect x="11" y="9" width="34" height="40" rx="7" fill="#ECFDF5" stroke="#0F352E" stroke-width="1.75" />
+      <rect x="20" y="6" width="16" height="7" rx="2.5" fill="#FFFFFF" stroke="#0F352E" stroke-width="1.75" />
       <path d="M19 23h18M19 30h12" stroke="#526660" stroke-width="1.75" stroke-linecap="round" />
       <circle cx="37" cy="39" r="9" fill="#0D7A6D" stroke="#FFFFFF" stroke-width="2" />
       <path d="M33.5 39.2l2.3 2.3 4.8-5" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />

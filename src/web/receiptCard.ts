@@ -1,7 +1,7 @@
 /**
  * Renders a shareable 720x940 PNG blush-rose donor copy receipt card.
- * Modern Editorial Vet Clinic palette:
- *   Canvas #F3F5F2 | Forest #123731 | Blush Rose #FDF1F3 | Cobalt #1A4FD6 | Amber #FFF6DE/#D97706
+ * Tailwind v4 Modern Editorial Vet Clinic palette:
+ *   Canvas #F4F6F3 | Forest #0F352E | Blush Rose #FFF1F2 | Cobalt #1D4ED8 | Amber #FFFBEB/#D97706
  */
 
 import { formatRM } from "../shared/money.ts";
@@ -27,7 +27,7 @@ export function renderReceiptCardPng(input: ReceiptCardInput): string {
   if (!ctx) throw new Error("Canvas unavailable.");
 
   // Cool editorial off-white backdrop
-  ctx.fillStyle = "#F3F5F2";
+  ctx.fillStyle = "#F4F6F3";
   ctx.fillRect(0, 0, w, h);
 
   // Blush-rose donor copy slip with rounded top & serrated bottom
@@ -35,13 +35,13 @@ export function renderReceiptCardPng(input: ReceiptCardInput): string {
   const sy = 44;
   const sw = w - 88;
   const sh = h - 108;
-  const r = 18;
+  const r = 20;
 
   ctx.save();
-  ctx.shadowColor = "rgba(18, 55, 49, 0.10)";
-  ctx.shadowBlur = 24;
-  ctx.shadowOffsetY = 8;
-  ctx.fillStyle = "#FDF1F3";
+  ctx.shadowColor = "rgba(15, 53, 46, 0.12)";
+  ctx.shadowBlur = 28;
+  ctx.shadowOffsetY = 10;
+  ctx.fillStyle = "#FFF1F2";
   ctx.beginPath();
   ctx.moveTo(sx + r, sy);
   ctx.lineTo(sx + sw - r, sy);
@@ -61,7 +61,7 @@ export function renderReceiptCardPng(input: ReceiptCardInput): string {
   ctx.restore();
 
   // Subtle hairline border
-  ctx.strokeStyle = "#E9B8C2";
+  ctx.strokeStyle = "#FECDD3";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(sx + r, sy);
@@ -74,7 +74,7 @@ export function renderReceiptCardPng(input: ReceiptCardInput): string {
   ctx.stroke();
 
   // Deep forest top clinic band
-  ctx.fillStyle = "#123731";
+  ctx.fillStyle = "#0F352E";
   ctx.beginPath();
   ctx.moveTo(sx + r, sy);
   ctx.lineTo(sx + sw - r, sy);
@@ -89,7 +89,7 @@ export function renderReceiptCardPng(input: ReceiptCardInput): string {
   // Header brand badge + title
   ctx.fillStyle = "#FFFFFF";
   ctx.fillRect(sx + 34, sy + 28, 44, 44);
-  ctx.fillStyle = "#1A4FD6";
+  ctx.fillStyle = "#1D4ED8";
   ctx.font = "700 18px ui-monospace, Menlo, monospace";
   ctx.fillText("VS", sx + 44, sy + 56);
 
@@ -102,7 +102,7 @@ export function renderReceiptCardPng(input: ReceiptCardInput): string {
   ctx.fillText(`#${input.receiptId}`, sx + 94, sy + 82);
 
   // High-contrast amber simulation warning bar
-  ctx.fillStyle = "#FFF6DE";
+  ctx.fillStyle = "#FFFBEB";
   ctx.fillRect(sx + 36, sy + 132, sw - 72, 54);
   ctx.strokeStyle = "#D97706";
   ctx.lineWidth = 2.5;
@@ -126,7 +126,7 @@ export function renderReceiptCardPng(input: ReceiptCardInput): string {
       : "700 21px system-ui, -apple-system, sans-serif";
     const valW = ctx.measureText(val).width;
 
-    ctx.strokeStyle = "#C9A5AE";
+    ctx.strokeStyle = "#E2A8B3";
     ctx.lineWidth = 1.5;
     ctx.setLineDash([2, 5]);
     ctx.beginPath();
@@ -146,7 +146,7 @@ export function renderReceiptCardPng(input: ReceiptCardInput): string {
   drawLeaderRow("Method", input.paymentMethod === "duitnow_qr_sim" ? "DuitNow QR (sim)" : "FPX bank (sim)", sy + 402);
 
   // Total divider
-  ctx.strokeStyle = "#D69FAD";
+  ctx.strokeStyle = "#FDA4AF";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(sx + 38, sy + 436);
@@ -165,17 +165,17 @@ export function renderReceiptCardPng(input: ReceiptCardInput): string {
   ctx.save();
   ctx.translate(sx + sw / 2, sy + 620);
   ctx.rotate((-3 * Math.PI) / 180);
-  ctx.fillStyle = "rgba(26, 79, 214, 0.06)";
+  ctx.fillStyle = "rgba(29, 78, 216, 0.06)";
   ctx.fillRect(-200, -58, 400, 116);
-  ctx.strokeStyle = "#1A4FD6";
+  ctx.strokeStyle = "#1D4ED8";
   ctx.lineWidth = 4;
   ctx.strokeRect(-200, -58, 400, 116);
-  ctx.strokeStyle = "rgba(26,79,214,0.45)";
+  ctx.strokeStyle = "rgba(29,78,216,0.45)";
   ctx.lineWidth = 1.5;
   ctx.strokeRect(-190, -48, 380, 96);
 
   ctx.textAlign = "center";
-  ctx.fillStyle = "#1A4FD6";
+  ctx.fillStyle = "#1D4ED8";
   ctx.font = "700 27px ui-monospace, Menlo, monospace";
   ctx.fillText("COVERED (SIMULATED)", 0, -14);
   ctx.font = "700 21px system-ui, -apple-system, sans-serif";

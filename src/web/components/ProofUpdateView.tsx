@@ -113,117 +113,151 @@ export function ProofUpdateView({ lang, offline, detail, onCancel, onSubmitted }
   }
 
   return (
-    <div style="max-width:600px; margin:0 auto;">
-      <button type="button" class="btn-canvas-back" style="margin-bottom:12px;" onClick={onCancel}>
-        <ArrowLeftIcon /> {t(lang, "backToBillBtn", { name: appeal.pet_name })}
+    <div class="mx-auto max-w-[600px]">
+      <button
+        type="button"
+        class="mb-3 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-line bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-xs transition hover:border-line-strong"
+        onClick={onCancel}
+      >
+        <ArrowLeftIcon />
+        <span>{t(lang, "backToBillBtn", { name: appeal.pet_name })}</span>
       </button>
 
-      <section class="slip-wrap" aria-label={t(lang, "proofHeading")}>
-        <div class="vetslip-sheet yellow-copy">
-          <div class="vetslip-sheet-inner">
-            <div class="row-between">
-              <h1>{t(lang, "proofHeading")}</h1>
-              <span class="slip-id" style="color:var(--ink);">{t(lang, "proofCopyTag")}</span>
-            </div>
-            <p class="field-hint" style="color:var(--ink); margin:4px 0 12px;">
-              {appeal.pet_name} · #{appeal.id}
-            </p>
-
-            {errorMsg && <div class="notice-box amber" role="alert">{errorMsg}</div>}
-
-            <div class="field">
-              <label for="receipt-upload" class="upload-zone" style="min-height:96px;">
-                <CameraFrameIcon />
-                <strong>{t(lang, "proofReceiptField")}</strong>
-                <span>{t(lang, "proofReceiptSub")}</span>
-              </label>
-              <input
-                id="receipt-upload"
-                class="sr-only-input"
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                disabled={busy}
-                onChange={(e) => handleFile(e, "receipt")}
-              />
-              <div class="preset-row" style="margin-top:8px;">
-                <button
-                  type="button"
-                  class="preset-chip"
-                  disabled={busy}
-                  onClick={() => processReceiptFromUrl("/demo-assets/receipts/receipt_01_sentosa.jpg")}
-                >
-                  <CameraIcon /> Demo receipt slip
-                </button>
-              </div>
-              {receiptPreview && (
-                <img
-                  src={receiptPreview}
-                  alt="Receipt preview"
-                  class="receipt-preview-img"
-                  style="max-height:220px; object-fit:contain; background:var(--paper-white);"
-                />
-              )}
-              {receiptCheck && (
-                <div class={`notice-box ${receiptCheck.status === "similar_found" ? "amber" : "teal"}`}>
-                  {receiptCheck.status === "similar_found"
-                    ? t(lang, "proofReceiptMatchWarn", { id: receiptCheck.bestMatchAppealId ?? "-" })
-                    : t(lang, "proofReceiptClear")}
-                </div>
-              )}
-            </div>
-
-            <div class="field">
-              <label for="aftercare-upload" class="upload-zone" style="min-height:96px;">
-                <CameraFrameIcon />
-                <strong>{t(lang, "proofAfterCareField")}</strong>
-                <span>{t(lang, "proofAfterCareSub")}</span>
-              </label>
-              <input
-                id="aftercare-upload"
-                class="sr-only-input"
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                disabled={busy}
-                onChange={(e) => handleFile(e, "after")}
-              />
-              <div class="preset-row" style="margin-top:8px;">
-                <button
-                  type="button"
-                  class="preset-chip"
-                  disabled={busy}
-                  onClick={() => processAfterFromUrl("/demo-assets/pets/ginger_cat_2.jpg")}
-                >
-                  <CameraIcon /> Demo after-care photo (Oyen angle 2)
-                </button>
-              </div>
-              {afterPreview && (
-                <img src={afterPreview} alt="After-care preview" class="receipt-preview-img" style="max-height:220px; object-fit:cover;" />
-              )}
-            </div>
-
-            <div class="field">
-              <label for="clinic-note">{t(lang, "proofClinicNoteField")}</label>
-              <textarea
-                id="clinic-note"
-                rows={2}
-                maxLength={300}
-                value={clinicNote}
-                placeholder="Treated at Klinik Haiwan Sentosa (DEMO)."
-                onInput={(e) => setClinicNote((e.currentTarget as HTMLTextAreaElement).value)}
-              />
-            </div>
-
-            <button
-              type="button"
-              class="btn-teal btn-block"
-              disabled={busy || offline || !receiptFp}
-              onClick={handleSubmit}
-            >
-              {t(lang, "proofPublishBtn")}
-            </button>
+      <section class="slip-shadow" aria-label={t(lang, "proofHeading")}>
+        <div class="rounded-t-2xl border border-b-0 border-parchment-line border-t-4 border-t-forest bg-parchment p-5">
+          <div class="flex items-center justify-between gap-2">
+            <h1 class="text-2xl">{t(lang, "proofHeading")}</h1>
+            <span class="font-mono text-xs text-ink">{t(lang, "proofCopyTag")}</span>
           </div>
+          <p class="mt-1 mb-3.5 text-xs text-ink">
+            {appeal.pet_name} · #{appeal.id}
+          </p>
+
+          {errorMsg && (
+            <div
+              class="my-3 rounded-xl border border-amber-accent/35 border-l-4 border-l-amber-accent bg-amber-bg px-3.5 py-2.5 text-sm text-amber-ink"
+              role="alert"
+            >
+              {errorMsg}
+            </div>
+          )}
+
+          <div class="mb-4">
+            <label
+              for="receipt-upload"
+              class="flex min-h-[104px] w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border-[1.5px] border-dashed border-line-strong bg-white p-3.5 text-center text-ink shadow-xs transition hover:border-cobalt hover:bg-cobalt-tint/60"
+            >
+              <span class="text-cobalt">
+                <CameraFrameIcon />
+              </span>
+              <strong class="text-sm">{t(lang, "proofReceiptField")}</strong>
+              <span class="text-xs text-muted">{t(lang, "proofReceiptSub")}</span>
+            </label>
+            <input
+              id="receipt-upload"
+              class="sr-only"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              disabled={busy}
+              onChange={(e) => handleFile(e, "receipt")}
+            />
+            <div class="mt-2 flex flex-wrap gap-2">
+              <button
+                type="button"
+                class="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-line-strong bg-white px-3.5 text-xs font-semibold text-ink shadow-xs hover:border-cobalt/50"
+                disabled={busy}
+                onClick={() => processReceiptFromUrl("/demo-assets/receipts/receipt_01_sentosa.jpg")}
+              >
+                <CameraIcon />
+                <span>Demo receipt slip</span>
+              </button>
+            </div>
+            {receiptPreview && (
+              <img
+                src={receiptPreview}
+                alt="Receipt preview"
+                class="my-2.5 block max-h-[220px] w-full rounded-xl border border-line bg-white object-contain shadow-xs"
+              />
+            )}
+            {receiptCheck && (
+              <div
+                class={`mt-2.5 rounded-xl border border-l-4 px-3.5 py-2.5 text-sm ${
+                  receiptCheck.status === "similar_found"
+                    ? "border-amber-accent/35 border-l-amber-accent bg-amber-bg text-amber-ink"
+                    : "border-teal/30 border-l-teal bg-teal-tint text-teal-ink"
+                }`}
+              >
+                {receiptCheck.status === "similar_found"
+                  ? t(lang, "proofReceiptMatchWarn", { id: receiptCheck.bestMatchAppealId ?? "-" })
+                  : t(lang, "proofReceiptClear")}
+              </div>
+            )}
+          </div>
+
+          <div class="mb-4">
+            <label
+              for="aftercare-upload"
+              class="flex min-h-[104px] w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border-[1.5px] border-dashed border-line-strong bg-white p-3.5 text-center text-ink shadow-xs transition hover:border-cobalt hover:bg-cobalt-tint/60"
+            >
+              <span class="text-cobalt">
+                <CameraFrameIcon />
+              </span>
+              <strong class="text-sm">{t(lang, "proofAfterCareField")}</strong>
+              <span class="text-xs text-muted">{t(lang, "proofAfterCareSub")}</span>
+            </label>
+            <input
+              id="aftercare-upload"
+              class="sr-only"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              disabled={busy}
+              onChange={(e) => handleFile(e, "after")}
+            />
+            <div class="mt-2 flex flex-wrap gap-2">
+              <button
+                type="button"
+                class="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-line-strong bg-white px-3.5 text-xs font-semibold text-ink shadow-xs hover:border-cobalt/50"
+                disabled={busy}
+                onClick={() => processAfterFromUrl("/demo-assets/pets/ginger_cat_2.jpg")}
+              >
+                <CameraIcon />
+                <span>Demo after-care photo (Oyen angle 2)</span>
+              </button>
+            </div>
+            {afterPreview && (
+              <img
+                src={afterPreview}
+                alt="After-care preview"
+                class="my-2.5 block max-h-[220px] w-full rounded-xl border border-line object-cover shadow-xs"
+              />
+            )}
+          </div>
+
+          <div class="mb-4">
+            <label for="clinic-note" class="mb-1 block text-xs font-bold text-ink">
+              {t(lang, "proofClinicNoteField")}
+            </label>
+            <textarea
+              id="clinic-note"
+              rows={2}
+              maxLength={300}
+              value={clinicNote}
+              placeholder="Treated at Klinik Haiwan Sentosa (DEMO)."
+              class="min-h-[44px] w-full rounded-xl border border-line-strong bg-white px-3 py-2 text-sm text-ink shadow-xs"
+              onInput={(e) => setClinicNote((e.currentTarget as HTMLTextAreaElement).value)}
+            />
+          </div>
+
+          <button
+            type="button"
+            class="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl bg-teal px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-55"
+            disabled={busy || offline || !receiptFp}
+            onClick={handleSubmit}
+          >
+            {t(lang, "proofPublishBtn")}
+          </button>
         </div>
-        <SerratedEdge fill="#FCF8E8" />
+        <SerratedEdge fill="#FEFCE8" />
       </section>
     </div>
   );

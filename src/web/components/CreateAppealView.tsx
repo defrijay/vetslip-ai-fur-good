@@ -208,279 +208,366 @@ export function CreateAppealView({ lang, offline, tourSample, onCreated }: Props
   }
 
   return (
-    <section class="slip-wrap" style="max-width:640px; margin:0 auto;" aria-label={t(lang, "createHeading")}>
-      <div class="vetslip-sheet yellow-copy">
-        <div class="vetslip-sheet-inner">
-          <div class="row-between" style="flex-wrap:wrap;">
-            <h1>{t(lang, "createHeading")}</h1>
-            <span class="slip-id" style="color:var(--ink);">{t(lang, "createCopyTag")}</span>
-          </div>
-          <p class="field-hint" style="color:var(--ink); margin:4px 0 12px;">{t(lang, "modelStageStatus")}</p>
+    <section class="slip-shadow mx-auto max-w-[640px]" aria-label={t(lang, "createHeading")}>
+      <div class="rounded-t-2xl border border-b-0 border-parchment-line border-t-4 border-t-forest bg-parchment p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h1 class="text-2xl">{t(lang, "createHeading")}</h1>
+          <span class="font-mono text-xs text-ink">{t(lang, "createCopyTag")}</span>
+        </div>
+        <p class="mt-1 mb-3.5 text-xs text-ink">{t(lang, "modelStageStatus")}</p>
 
-          <div class="field">
-            <label for="pet-photo-input" class="upload-zone">
+        <div class="mb-3">
+          <label
+            for="pet-photo-input"
+            class="flex min-h-[124px] w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border-[1.5px] border-dashed border-line-strong bg-white p-4 text-center text-ink shadow-xs transition hover:border-cobalt hover:bg-cobalt-tint/60"
+          >
+            <span class="text-cobalt">
               <CameraFrameIcon />
-              <strong>{previewUrl ? t(lang, "uploadReplaceBtn") : t(lang, "uploadZoneTitle")}</strong>
-              <span>{t(lang, "uploadZoneSub")}</span>
+            </span>
+            <strong class="text-sm">{previewUrl ? t(lang, "uploadReplaceBtn") : t(lang, "uploadZoneTitle")}</strong>
+            <span class="text-xs text-muted">{t(lang, "uploadZoneSub")}</span>
+          </label>
+          <input
+            id="pet-photo-input"
+            class="sr-only"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={handleFileSelect}
+            disabled={busy}
+          />
+        </div>
+
+        <div class="mb-3 flex flex-wrap gap-2">
+          <button
+            type="button"
+            class="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-line-strong bg-white px-3.5 text-xs font-semibold text-ink shadow-xs transition hover:border-cobalt/50 hover:bg-cobalt-tint/40 disabled:opacity-55"
+            disabled={busy}
+            onClick={() => runCheckFromDemo("/demo-assets/pets/camaguey_dog.jpg", { species: "dog" })}
+          >
+            <CameraIcon />
+            <span>Demo fresh dog</span>
+          </button>
+          <button
+            type="button"
+            class="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-line-strong bg-white px-3.5 text-xs font-semibold text-ink shadow-xs transition hover:border-cobalt/50 hover:bg-cobalt-tint/40 disabled:opacity-55"
+            disabled={busy}
+            onClick={() => runCheckFromDemo("/demo-assets/pets/ginger_cat_1_whatsapp_crop.jpg", { species: "cat" })}
+          >
+            <CameraIcon />
+            <span>Demo reused photo</span>
+          </button>
+        </div>
+
+        {statusMsg && (
+          <div class="my-3 rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink shadow-xs">
+            {statusMsg}
+          </div>
+        )}
+        {errorMsg && (
+          <div
+            class="my-3 rounded-xl border border-amber-accent/35 border-l-4 border-l-amber-accent bg-amber-bg px-3.5 py-2.5 text-sm text-amber-ink"
+            role="alert"
+          >
+            {errorMsg}
+          </div>
+        )}
+
+        {checkResult && checkResult.status === "no_match" && (
+          <div
+            class="my-3 rounded-xl border border-teal/30 border-l-4 border-l-teal bg-teal-tint px-3.5 py-3 text-sm text-teal-ink shadow-xs"
+            role="status"
+          >
+            <div class="flex items-center gap-2 font-bold">
+              <ShieldCheckIcon />
+              <span>{t(lang, "checkClearTitle")}</span>
+            </div>
+            <p class="mt-1 mb-1.5 text-sm">{t(lang, "checkClearBody", { n: checkResult.indexedCount })}</p>
+            <p class="m-0 text-xs">{checkResult.disclaimer}</p>
+          </div>
+        )}
+
+        {checkResult && checkResult.status === "similar_found" && (
+          <div
+            class="my-3 rounded-2xl border border-amber-accent/35 border-l-4 border-l-amber-accent bg-amber-bg p-3.5 text-sm text-amber-ink shadow-sm"
+            role="alert"
+          >
+            <strong class="block text-sm">{t(lang, "checkMatchTitle")}</strong>
+            <p class="mt-1 mb-2.5 text-sm">
+              {t(lang, "checkMatchPlain", { id: checkResult.bestMatchAppealId ?? "-" })}
+            </p>
+
+            <PhotoCompare
+              lang={lang}
+              leftUrl={previewUrl}
+              rightUrl={checkResult.matchedThumbnailUrl}
+              leftLabel={t(lang, "checkMatchYourUpload")}
+              rightLabel={t(lang, "checkMatchIndexed", { id: checkResult.bestMatchAppealId ?? "-" })}
+            />
+
+            <details class="mt-2.5 rounded-xl border border-line bg-white px-3 py-1.5 text-xs text-ink shadow-xs">
+              <summary class="flex min-h-[36px] cursor-pointer items-center font-bold">
+                {t(lang, "techDetailsToggle")}
+              </summary>
+              <p class="mt-1 mb-1.5 font-mono text-[11px] leading-relaxed text-ink">
+                {formatStageLabel(lang, checkResult.stage)}
+                <br />
+                dHash={checkResult.dhashDistance ?? "-"} · center={checkResult.centerDhashDistance ?? "-"} · pHash=
+                {checkResult.phashDistance ?? "-"}
+                {checkResult.cosineSimilarity !== null ? ` · cosine=${checkResult.cosineSimilarity.toFixed(2)}` : ""}
+              </p>
+            </details>
+
+            <div class="mt-3 mb-2.5">
+              <label for="rescuer-note" class="mb-1 block text-xs font-bold text-ink">
+                {t(lang, "checkMatchNoteLabel")}
+              </label>
+              <textarea
+                id="rescuer-note"
+                rows={2}
+                maxLength={400}
+                placeholder={t(lang, "checkMatchNotePlaceholder")}
+                value={rescuerNote}
+                class="min-h-[44px] w-full rounded-xl border border-line-strong bg-white px-3 py-2 text-sm text-ink shadow-xs"
+                onInput={(e) => setRescuerNote((e.currentTarget as HTMLTextAreaElement).value)}
+              />
+            </div>
+
+            <button
+              type="button"
+              class="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl border border-line-strong bg-white px-4 py-2 text-sm font-bold text-ink shadow-xs hover:bg-canvas"
+              onClick={() => {
+                setPreviewUrl(null);
+                setFingerprint(null);
+                setCheckResult(null);
+              }}
+            >
+              {t(lang, "replacePhotoBtn")}
+            </button>
+          </div>
+        )}
+
+        {previewUrl && !checkResult && (
+          <img
+            src={previewUrl}
+            alt="Pet preview"
+            class="my-2.5 block max-h-[200px] w-full rounded-xl border border-line object-cover shadow-xs"
+          />
+        )}
+
+        <div class="mb-3">
+          <label for="pet-name" class="mb-1 block text-xs font-bold text-ink">
+            {t(lang, "petNameLabel")}
+          </label>
+          <input
+            id="pet-name"
+            type="text"
+            maxLength={60}
+            value={draft.petName}
+            class="min-h-[44px] w-full rounded-xl border border-line-strong bg-white px-3 py-2 text-sm text-ink shadow-xs"
+            onInput={(e) => setDraft({ ...draft, petName: (e.currentTarget as HTMLInputElement).value })}
+            placeholder="Oyen"
+          />
+        </div>
+
+        <div class="mb-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label for="pet-species" class="mb-1 block text-xs font-bold text-ink">
+              {t(lang, "speciesLabel")}
+            </label>
+            <select
+              id="pet-species"
+              value={draft.species}
+              class="min-h-[44px] w-full rounded-xl border border-line-strong bg-white px-3 py-2 text-sm text-ink shadow-xs"
+              onChange={(e) =>
+                setDraft({ ...draft, species: (e.currentTarget as HTMLSelectElement).value as DraftState["species"] })
+              }
+            >
+              <option value="cat">{t(lang, "speciesCat")}</option>
+              <option value="dog">{t(lang, "speciesDog")}</option>
+              <option value="other">{t(lang, "speciesOther")}</option>
+            </select>
+          </div>
+          <div>
+            <label for="pet-location" class="mb-1 block text-xs font-bold text-ink">
+              {t(lang, "locationLabel")}
             </label>
             <input
-              id="pet-photo-input"
-              class="sr-only-input"
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              onChange={handleFileSelect}
-              disabled={busy}
-            />
-          </div>
-
-          <div class="preset-row">
-            <button
-              type="button"
-              class="preset-chip"
-              disabled={busy}
-              onClick={() => runCheckFromDemo("/demo-assets/pets/camaguey_dog.jpg", { species: "dog" })}
-            >
-              <CameraIcon /> Demo fresh dog
-            </button>
-            <button
-              type="button"
-              class="preset-chip"
-              disabled={busy}
-              onClick={() => runCheckFromDemo("/demo-assets/pets/ginger_cat_1_whatsapp_crop.jpg", { species: "cat" })}
-            >
-              <CameraIcon /> Demo reused photo
-            </button>
-          </div>
-
-          {statusMsg && <div class="notice-box">{statusMsg}</div>}
-          {errorMsg && <div class="notice-box amber" role="alert">{errorMsg}</div>}
-
-          {checkResult && checkResult.status === "no_match" && (
-            <div class="notice-box teal" role="status">
-              <div style="display:flex; align-items:center; gap:7px;">
-                <ShieldCheckIcon />
-                <strong>{t(lang, "checkClearTitle")}</strong>
-              </div>
-              <p style="margin:4px 0 6px;">{t(lang, "checkClearBody", { n: checkResult.indexedCount })}</p>
-              <p style="margin:0; font-size:0.8rem;">{checkResult.disclaimer}</p>
-            </div>
-          )}
-
-          {checkResult && checkResult.status === "similar_found" && (
-            <div class="notice-box amber" role="alert">
-              <strong>{t(lang, "checkMatchTitle")}</strong>
-              <p style="margin:4px 0 10px;">
-                {t(lang, "checkMatchPlain", { id: checkResult.bestMatchAppealId ?? "-" })}
-              </p>
-
-              <PhotoCompare
-                lang={lang}
-                leftUrl={previewUrl}
-                rightUrl={checkResult.matchedThumbnailUrl}
-                leftLabel={t(lang, "checkMatchYourUpload")}
-                rightLabel={t(lang, "checkMatchIndexed", { id: checkResult.bestMatchAppealId ?? "-" })}
-              />
-
-              <details class="tech-details">
-                <summary>{t(lang, "techDetailsToggle")}</summary>
-                <p style="margin:4px 0 0; font-family:var(--font-mono); font-size:0.76rem;">
-                  {formatStageLabel(lang, checkResult.stage)}
-                  <br />
-                  dHash={checkResult.dhashDistance ?? "-"} · center={checkResult.centerDhashDistance ?? "-"} · pHash={checkResult.phashDistance ?? "-"}
-                  {checkResult.cosineSimilarity !== null ? ` · cosine=${checkResult.cosineSimilarity.toFixed(2)}` : ""}
-                </p>
-              </details>
-
-              <div class="field" style="margin:10px 0 8px;">
-                <label for="rescuer-note">{t(lang, "checkMatchNoteLabel")}</label>
-                <textarea
-                  id="rescuer-note"
-                  rows={2}
-                  maxLength={400}
-                  placeholder={t(lang, "checkMatchNotePlaceholder")}
-                  value={rescuerNote}
-                  onInput={(e) => setRescuerNote((e.currentTarget as HTMLTextAreaElement).value)}
-                />
-              </div>
-              <button
-                type="button"
-                class="btn-secondary"
-                onClick={() => {
-                  setPreviewUrl(null);
-                  setFingerprint(null);
-                  setCheckResult(null);
-                }}
-              >
-                {t(lang, "replacePhotoBtn")}
-              </button>
-            </div>
-          )}
-
-          {previewUrl && !checkResult && (
-            <img src={previewUrl} alt="Pet preview" class="receipt-preview-img" style="max-height:200px; object-fit:cover;" />
-          )}
-
-          <div class="field">
-            <label for="pet-name">{t(lang, "petNameLabel")}</label>
-            <input
-              id="pet-name"
+              id="pet-location"
               type="text"
               maxLength={60}
-              value={draft.petName}
-              onInput={(e) => setDraft({ ...draft, petName: (e.currentTarget as HTMLInputElement).value })}
-              placeholder="Oyen"
+              value={draft.locationLabel}
+              class="min-h-[44px] w-full rounded-xl border border-line-strong bg-white px-3 py-2 text-sm text-ink shadow-xs"
+              onInput={(e) => setDraft({ ...draft, locationLabel: (e.currentTarget as HTMLInputElement).value })}
             />
           </div>
+        </div>
 
-          <div class="two-col-mobile-stack">
-            <div class="field">
-              <label for="pet-species">{t(lang, "speciesLabel")}</label>
-              <select
-                id="pet-species"
-                value={draft.species}
-                onChange={(e) =>
-                  setDraft({ ...draft, species: (e.currentTarget as HTMLSelectElement).value as DraftState["species"] })
-                }
-              >
-                <option value="cat">{t(lang, "speciesCat")}</option>
-                <option value="dog">{t(lang, "speciesDog")}</option>
-                <option value="other">{t(lang, "speciesOther")}</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="pet-location">{t(lang, "locationLabel")}</label>
-              <input
-                id="pet-location"
-                type="text"
-                maxLength={60}
-                value={draft.locationLabel}
-                onInput={(e) => setDraft({ ...draft, locationLabel: (e.currentTarget as HTMLInputElement).value })}
-              />
-            </div>
-          </div>
-
-          <div class="field">
-            <label>{t(lang, "billLinesLabel")}</label>
-            <div class="preset-row">
-              <button type="button" class="preset-chip" onClick={() => addPreset("Deworming tablet", "25.00")}>
-                {t(lang, "presetDeworm")}
-              </button>
-              <button type="button" class="preset-chip" onClick={() => addPreset("FVRCP vaccine", "45.00")}>
-                {t(lang, "presetVaccine")}
-              </button>
-              <button type="button" class="preset-chip" onClick={() => addPreset("Neutering (clinic est.)", "150.00")}>
-                {t(lang, "presetNeuter")}
-              </button>
-              <button type="button" class="preset-chip" onClick={() => addPreset("Wound dressing", "60.00")}>
-                {t(lang, "presetWound")}
-              </button>
-            </div>
-
-            {draft.lines.map((line, idx) => (
-              <div class="bill-editor-row" key={idx}>
-                <input
-                  type="text"
-                  aria-label={`Bill item ${idx + 1}`}
-                  value={line.label}
-                  maxLength={80}
-                  onInput={(e) => {
-                    const next = [...draft.lines];
-                    next[idx] = { ...next[idx], label: (e.currentTarget as HTMLInputElement).value };
-                    setDraft({ ...draft, lines: next });
-                  }}
-                />
-                <input
-                  type="text"
-                  aria-label={`Amount RM ${idx + 1}`}
-                  value={line.rm}
-                  inputMode="decimal"
-                  class="money-mono"
-                  onInput={(e) => {
-                    const next = [...draft.lines];
-                    next[idx] = { ...next[idx], rm: (e.currentTarget as HTMLInputElement).value };
-                    setDraft({ ...draft, lines: next });
-                  }}
-                />
-                <button
-                  type="button"
-                  class="btn-secondary"
-                  aria-label="Remove line"
-                  style="padding:0;"
-                  disabled={draft.lines.length === 1}
-                  onClick={() => setDraft({ ...draft, lines: draft.lines.filter((_, i) => i !== idx) })}
-                >
-                  <CloseIcon />
-                </button>
-              </div>
-            ))}
-            <button type="button" class="btn-secondary" style="margin-top:4px;" onClick={() => addPreset("", "")}>
-              {t(lang, "addCustomLine")}
-            </button>
-          </div>
-
-          <div class="live-preview-box" aria-label={t(lang, "livePreviewTitle")}>
-            <div class="row-between" style="margin-bottom:4px;">
-              <strong style="font-size:0.86rem;">{t(lang, "livePreviewTitle")}</strong>
-              <span class="slip-id">{draft.petName.trim() || "New pet"}</span>
-            </div>
-            {parsedLines.length === 0 ? (
-              <p class="field-hint">{t(lang, "livePreviewEmpty")}</p>
-            ) : (
-              parsedLines.map((pl, idx) => (
-                <div class="leader-row" key={idx} style="font-size:0.88rem; padding:3px 0;">
-                  <span class="leader-label">{pl.label || "..."}</span>
-                  <span class="leader-dots" aria-hidden="true" />
-                  <span class="money-mono">{formatRM(pl.amountSen)}</span>
-                </div>
-              ))
-            )}
-            <div class="row-between" style="border-top:2px solid var(--ink); margin-top:6px; padding-top:6px;">
-              <strong>{t(lang, "totalRequested")}</strong>
-              <span class="money-mono" style="font-size:1.1rem;">{validLines ? formatRM(totalSen) : "RM 0.00"}</span>
-            </div>
-          </div>
-
-          <div class="field">
-            <label>{t(lang, "payoutTargetLabel")}</label>
-            <label class="radio-row">
-              <input
-                type="radio"
-                name="payout"
-                checked={draft.payoutMode === "clinic_direct"}
-                onChange={() => setDraft({ ...draft, payoutMode: "clinic_direct" })}
-              />
-              <span>{t(lang, "payoutClinic")}</span>
-            </label>
-            <label class="radio-row">
-              <input
-                type="radio"
-                name="payout"
-                checked={draft.payoutMode === "shelter_registered"}
-                onChange={() => setDraft({ ...draft, payoutMode: "shelter_registered" })}
-              />
-              <span>{t(lang, "payoutShelter")}</span>
-            </label>
-          </div>
-
-          {checkResult?.status === "similar_found" ? (
-            <button type="button" class="btn-amber btn-block" disabled={busy || offline} onClick={handlePublish}>
-              {t(lang, "submitForReviewBtn")}
-            </button>
-          ) : (
+        <div class="mb-3">
+          <span class="mb-1.5 block text-xs font-bold text-ink">{t(lang, "billLinesLabel")}</span>
+          <div class="mb-2.5 flex flex-wrap gap-1.5">
             <button
               type="button"
-              class="btn-primary btn-block"
-              disabled={busy || offline || !fingerprint || !validLines || !draft.petName.trim()}
-              onClick={handlePublish}
+              class="min-h-[44px] cursor-pointer rounded-full border border-line-strong bg-white px-3 text-xs font-semibold text-ink shadow-xs hover:border-cobalt/50"
+              onClick={() => addPreset("Deworming tablet", "25.00")}
             >
-              {validLines && totalSen > 0 && fingerprint
-                ? t(lang, "publishAppealBtn", { amount: formatRM(totalSen, { showZeroDecimals: false }) })
-                : t(lang, "checkPhotoBtn")}
+              {t(lang, "presetDeworm")}
             </button>
-          )}
+            <button
+              type="button"
+              class="min-h-[44px] cursor-pointer rounded-full border border-line-strong bg-white px-3 text-xs font-semibold text-ink shadow-xs hover:border-cobalt/50"
+              onClick={() => addPreset("FVRCP vaccine", "45.00")}
+            >
+              {t(lang, "presetVaccine")}
+            </button>
+            <button
+              type="button"
+              class="min-h-[44px] cursor-pointer rounded-full border border-line-strong bg-white px-3 text-xs font-semibold text-ink shadow-xs hover:border-cobalt/50"
+              onClick={() => addPreset("Neutering (clinic est.)", "150.00")}
+            >
+              {t(lang, "presetNeuter")}
+            </button>
+            <button
+              type="button"
+              class="min-h-[44px] cursor-pointer rounded-full border border-line-strong bg-white px-3 text-xs font-semibold text-ink shadow-xs hover:border-cobalt/50"
+              onClick={() => addPreset("Wound dressing", "60.00")}
+            >
+              {t(lang, "presetWound")}
+            </button>
+          </div>
+
+          {draft.lines.map((line, idx) => (
+            <div class="mb-2 grid grid-cols-[1fr_44px] items-center gap-1.5 sm:grid-cols-[1fr_112px_44px]" key={idx}>
+              <input
+                type="text"
+                aria-label={`Bill item ${idx + 1}`}
+                value={line.label}
+                maxLength={80}
+                class="col-span-full min-h-[44px] w-full rounded-xl border border-line-strong bg-white px-3 py-2 text-sm text-ink shadow-xs sm:col-span-1"
+                onInput={(e) => {
+                  const next = [...draft.lines];
+                  next[idx] = { ...next[idx], label: (e.currentTarget as HTMLInputElement).value };
+                  setDraft({ ...draft, lines: next });
+                }}
+              />
+              <input
+                type="text"
+                aria-label={`Amount RM ${idx + 1}`}
+                value={line.rm}
+                inputMode="decimal"
+                class="min-h-[44px] w-full rounded-xl border border-line-strong bg-white px-3 py-2 font-mono text-sm font-semibold text-ink shadow-xs tabular-nums"
+                onInput={(e) => {
+                  const next = [...draft.lines];
+                  next[idx] = { ...next[idx], rm: (e.currentTarget as HTMLInputElement).value };
+                  setDraft({ ...draft, lines: next });
+                }}
+              />
+              <button
+                type="button"
+                class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-line-strong bg-white text-ink shadow-xs hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-45"
+                aria-label="Remove line"
+                disabled={draft.lines.length === 1}
+                onClick={() => setDraft({ ...draft, lines: draft.lines.filter((_, i) => i !== idx) })}
+              >
+                <CloseIcon />
+              </button>
+            </div>
+          ))}
+
+          <button
+            type="button"
+            class="mt-1 inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl border border-line-strong bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-xs hover:bg-canvas"
+            onClick={() => addPreset("", "")}
+          >
+            {t(lang, "addCustomLine")}
+          </button>
         </div>
+
+        <div
+          class="my-4 rounded-2xl border border-line border-t-[3px] border-t-cobalt bg-white p-3.5 shadow-sm"
+          aria-label={t(lang, "livePreviewTitle")}
+        >
+          <div class="mb-1.5 flex items-center justify-between gap-2">
+            <strong class="text-xs font-bold text-ink">{t(lang, "livePreviewTitle")}</strong>
+            <span class="font-mono text-xs text-muted">{draft.petName.trim() || "New pet"}</span>
+          </div>
+          {parsedLines.length === 0 ? (
+            <p class="text-xs text-muted">{t(lang, "livePreviewEmpty")}</p>
+          ) : (
+            parsedLines.map((pl, idx) => (
+              <div class="flex items-center gap-2 py-1 text-sm" key={idx}>
+                <span class="font-semibold text-ink">{pl.label || "..."}</span>
+                <span class="leader-dots" aria-hidden="true" />
+                <span class="font-mono font-semibold whitespace-nowrap text-ink tabular-nums">
+                  {formatRM(pl.amountSen)}
+                </span>
+              </div>
+            ))
+          )}
+          <div class="mt-2 flex items-center justify-between border-t border-line pt-2">
+            <strong class="text-sm text-ink">{t(lang, "totalRequested")}</strong>
+            <span class="font-mono text-lg font-semibold text-ink tabular-nums">
+              {validLines ? formatRM(totalSen) : "RM 0.00"}
+            </span>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <span class="mb-1.5 block text-xs font-bold text-ink">{t(lang, "payoutTargetLabel")}</span>
+          <label
+            class={`mb-2 flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2 text-sm font-medium ${
+              draft.payoutMode === "clinic_direct"
+                ? "border-cobalt bg-white shadow-xs"
+                : "border-line bg-white/80"
+            }`}
+          >
+            <input
+              type="radio"
+              name="payout"
+              checked={draft.payoutMode === "clinic_direct"}
+              onChange={() => setDraft({ ...draft, payoutMode: "clinic_direct" })}
+            />
+            <span>{t(lang, "payoutClinic")}</span>
+          </label>
+          <label
+            class={`flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2 text-sm font-medium ${
+              draft.payoutMode === "shelter_registered"
+                ? "border-cobalt bg-white shadow-xs"
+                : "border-line bg-white/80"
+            }`}
+          >
+            <input
+              type="radio"
+              name="payout"
+              checked={draft.payoutMode === "shelter_registered"}
+              onChange={() => setDraft({ ...draft, payoutMode: "shelter_registered" })}
+            />
+            <span>{t(lang, "payoutShelter")}</span>
+          </label>
+        </div>
+
+        {checkResult?.status === "similar_found" ? (
+          <button
+            type="button"
+            class="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl bg-amber-accent px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-55"
+            disabled={busy || offline}
+            onClick={handlePublish}
+          >
+            {t(lang, "submitForReviewBtn")}
+          </button>
+        ) : (
+          <button
+            type="button"
+            class="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl bg-cobalt px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-cobalt/20 transition hover:bg-cobalt-dark disabled:cursor-not-allowed disabled:opacity-55"
+            disabled={busy || offline || !fingerprint || !validLines || !draft.petName.trim()}
+            onClick={handlePublish}
+          >
+            {validLines && totalSen > 0 && fingerprint
+              ? t(lang, "publishAppealBtn", { amount: formatRM(totalSen, { showZeroDecimals: false }) })
+              : t(lang, "checkPhotoBtn")}
+          </button>
+        )}
       </div>
-      <SerratedEdge fill="#FCF8E8" />
+      <SerratedEdge fill="#FEFCE8" />
     </section>
   );
 }

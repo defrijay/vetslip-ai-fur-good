@@ -4,7 +4,7 @@ Last updated: 2026-12-31
 
 ## Status
 
-- **Current phase:** Phase 8 complete — **v3 "Modern Editorial Vet Clinic"** UI polish live on Cloudflare Workers + D1 APAC (`https://vetslip-ai-fur-good.vetslip.workers.dev`, Version `e25a5cef-3e98-4943-b3a5-5245cd5fee4d`), verified at both **`390×844` mobile** (EN & BM, `0` overflow) and **`1280×800` desktop**, initial donor transfer **`55.22 KB`** (including self-hosted fonts; lazy-split secondary views + `receiptCard` + `imagePipeline`), **19/19 Vitest tests passed**, pushed to GitHub.
+- **Current phase:** Phase 9 complete — **Tailwind CSS v4 (`@tailwindcss/vite`, MIT)** migration + layered elevation shadows & navigation icons live on Cloudflare Workers + D1 APAC (`https://vetslip-ai-fur-good.vetslip.workers.dev`), verified at **`390×844` mobile** (EN & BM, `0` overflow) and **`1280×800` desktop**, initial donor transfer **`59.21 KB`** (`<= 60 KB`, `0 bytes` ML on donor view), **19/19 Vitest tests passed**, pushed to GitHub.
 - **Gate status:** Only user-owned final submission actions remain: real phone pass, optional 3–5 friend usability sessions, record ≤2:45 YouTube walkthrough (`docs/video_script.md`), and submit Kaggle Writeup before **25 Feb 2027**.
 
 ## Verified Official Rules and Competition Facts
@@ -300,6 +300,18 @@ Rubric weights: DS & Modeling (30%), Impact & Viability (30%), Functionality & U
     - **`1280×800` desktop:** 2-column sticky photo card (left) + white clinic slip (right) confirmed.
     - **`Reset demo`:** verified cleanly restoring seeded 3-appeal state (`Mochi`, `Kopi`, `Oyen` at `RM 25 / RM 220`, `0` open review flags).
   - Updated `docs/design_plan.md` synced to v3 tokens, icons, and lazy-split donor transfer sizes.
+
+## Phase 9 Completed and Verified (2026-12-31)
+
+- **Tailwind CSS v4 Migration & Modern Elevation Upgrade:**
+  - Installed `tailwindcss` and `@tailwindcss/vite` (MIT license) in `package.json` and registered `tailwindcss()` in `vite.config.ts`.
+  - Refactored `src/web/styles.css` to `@import "tailwindcss";` + `@theme` tokens (`#F4F6F3` canvas, `#0F352E` sticky forest header, `#1D4ED8` cobalt, `#0D7A6D` emerald teal, `#FFF1F2` blush-rose receipt, `#FEFCE8` parchment rescuer surfaces, `#FFFBEB`/`#D97706` amber alerts) while keeping signature custom primitives (`.slip-shadow`, `-3 deg` SVG-grain stamp, `240 ms` receipt print-out, dotted leaders, `prefers-reduced-motion`).
+  - Added navigation & action icons in `src/web/icons.tsx`: `BillsNavIcon`, `PlusBillNavIcon`, `ShieldQueueNavIcon`, `ResetIcon`, `MapPinIcon`, `DownloadIcon`, `CheckCircleIcon`, `ArrowRightIcon`.
+  - Added layered paper shadows, elevated `Remaining RM` summary box, sticky header, subtle desktop hover lift, and responsive mobile nav sizing (`text-xs sm:text-sm` so `New appeal` never truncates at 390 px).
+- **Verified checks:**
+  - `npm run typecheck`: exit `0`; `npm test`: **5/5 files, 19/19 tests passed**.
+  - Initial donor transfer: `0.38 KB` HTML + `6.80 KB` Tailwind CSS + `20.87 KB` entry JS + `31.16 KB` self-hosted fonts = **`59.21 KB`** (`<= 60 KB` target; `0 bytes` ML on donor view).
+  - Live Cloudflare verification (`https://vetslip-ai-fur-good.vetslip.workers.dev`): `0` console errors, `0` failed requests (`39` checked), `0` horizontal overflow at `390×844` (EN & BM), desktop `1280×800` 2-column sticky layout verified, `Reset demo` verified cleanly.
 
 ## Remaining User-Owned Actions
 
