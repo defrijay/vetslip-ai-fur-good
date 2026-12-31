@@ -4,8 +4,8 @@ Last updated: 2026-12-31
 
 ## Status
 
-- **Current phase:** Phase 5B complete (Kaggle GPU `COMPLETE`, real `metrics.json` + `vetslip_embedder_fp16.onnx` + `parity_vectors.json` pulled & verified, `docs/writeup.md` finalized at **1,309 words**, **19/19 tests passing** including 0-bit Kaggle parity, `build:deploy` clean, git audit & commit complete).
-- **Gate status:** Ready for user-owned final delivery: create/push GitHub repo `defrijay/vetslip-ai-fur-good`, deploy live Cloudflare Workers + D1 URL, record ≤2:45 video, optional 3–5 friend usability sessions, and submit Kaggle Writeup before **25 Feb 2027**.
+- **Current phase:** Phase 6 complete — **LIVE ON CLOUDFLARE WORKERS + APAC D1** (`https://vetslip-ai-fur-good.vetslip.workers.dev`), verified end-to-end at **390×844** (**0 console errors**, **0 HTTP 4xx/5xx**), Phase 4 mobile UX fixes confirmed visually, GitHub repo live (`https://github.com/defrijay/vetslip-ai-fur-good`), Kaggle GPU `COMPLETE` (`metrics.json` integrated into `docs/writeup.md`, 1,309 words).
+- **Gate status:** Only user-owned final submission items remain: (optional) 3–5 friend usability sessions, record ≤2:45 YouTube walkthrough (`docs/video_script.md`), paste YouTube URL + cover image + screenshots into Kaggle Writeup, and click **Submit** before **25 Feb 2027**.
 
 ## Verified Official Rules and Competition Facts
 
@@ -254,9 +254,24 @@ Rubric weights: DS & Modeling (30%), Impact & Viability (30%), Functionality & U
 | Operating Cost & Margin | 10% | **4 / 4** | `$0/mo` free tier Cloudflare Workers/D1 + client-side inference + `23 KB` gzip donor load. |
 | Writeup & Video | 10% | **3 / 4** | Writeup complete (`1,309` words, every number matched to `metrics.json`) and script ready; waiting on user's YouTube recording + final cover/screenshots. |
 
+## Phase 6 Completed and Verified (2026-12-31)
+
+- **Cloudflare Workers + D1 Live Deployment:**
+  - Live URL: `https://vetslip-ai-fur-good.vetslip.workers.dev`
+  - D1 Database: `vetslip-db` (`38fd8480-66c6-40a6-b79d-c0430b6dd9a4`, region **APAC**); `migrations/0001_init.sql` applied remotely (`12` commands in `0.99 ms`).
+  - Worker upload: `946.06 KiB` (`89.22 KiB` gzip), startup **`8 ms`**, `observability` + `traces` enabled, `run_worker_first = ["/api/*"]`, `21` static assets uploaded including `vetslip_embedder_fp16.onnx` and CC0 demo media.
+- **Live 390×844 Mobile Verification (`https://vetslip-ai-fur-good.vetslip.workers.dev`):**
+  - Initial load: HTTP `200 OK`, 3 auto-seeded CC0 appeals (`Mochi`, `Kopi`, `Oyen`) rendered cleanly.
+  - Phase 4 mobile UX fixes confirmed: **2×2 Judge Tour grid** (`157.8×44.8 px` pills) and single-line `RM 0.00 / RM 180.00` amounts (`19.95 px` height, zero wrapping).
+  - Tour Step 2 (`Catch altered copy`): amber side-by-side comparison caught Oyen (`dHash=11, center=14, pHash=22`).
+  - Tour Step 3 (`Cover one bill line` + D1 write): stamped `FVRCP vaccine (dose 1), RM 45` as `LiveTest`, rendered PNG receipt card `#PL-1934D80F`, persisted `RM 70.00 / RM 220.00` in remote D1.
+  - `Reset demo`: cleanly restored 3 seeded appeals (`Oyen` back to `RM 25.00 / RM 220.00`).
+  - Console errors: **0** · HTTP 4xx/5xx responses: **0 / 25**.
+- **GitHub & Docs:** Live URL recorded in `docs/writeup.md` (`1,309` words) and `README.md`; pushed to `https://github.com/defrijay/vetslip-ai-fur-good`.
+
 ## Remaining User-Owned Actions
 
-1. Create/push GitHub repo `https://github.com/defrijay/vetslip-ai-fur-good`.
-2. Deploy live demo on Cloudflare free tier (`docs/deployment.md`) and test on a real phone.
-3. Optional: run 3–5 friend usability sessions (`docs/usability_testing.md`) and update Writeup with real feedback.
-4. Record ≤2:45 video (`docs/video_script.md`), upload to YouTube, paste live/GitHub/YouTube links into `docs/writeup.md`, and submit on Kaggle before **25 Feb 2027**.
+1. Verify live link once on a real phone and in an incognito window.
+2. Optional: run 3–5 friend usability sessions (`docs/usability_testing.md`) and note any real changes in `docs/writeup.md`.
+3. Record ≤2:45 YouTube walkthrough (`docs/video_script.md`) in your own voice, take cover image + mobile screenshots.
+4. Submit Kaggle Writeup (**Submitted** state, not Draft) attaching `https://www.kaggle.com/code/defrizal/vetslip-visual-trust-ml-pipeline`, GitHub repo, live demo URL, and YouTube URL before **25 Feb 2027**.

@@ -1,21 +1,26 @@
 name = "vetslip-ai-fur-good"
 main = "src/worker/index.ts"
-compatibility_date = "2026-12-01"
+compatibility_date = "2026-12-31"
 
 [assets]
 directory = "./dist"
 binding = "ASSETS"
 html_handling = "auto-trailing-slash"
 not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
 
-# Create your free D1 database with:
-#   npx wrangler d1 create vetslip-db
-# Then paste the returned database_id below (never commit secrets).
 [[d1_databases]]
 binding = "DB"
 database_name = "vetslip-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "38fd8480-66c6-40a6-b79d-c0430b6dd9a4"
 migrations_dir = "migrations"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 1
 
 [vars]
 DAILY_APPEAL_QUOTA = "200"

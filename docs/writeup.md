@@ -87,4 +87,5 @@ Reference Malaysian fees (checked December 2026):
 
 - Kaggle Notebook: `https://www.kaggle.com/code/defrizal/vetslip-visual-trust-ml-pipeline`
 - Public Repository: `https://github.com/defrijay/vetslip-ai-fur-good`
-- Live Demo & Video: `[INSERT_CLOUDFLARE_URL]` · `[INSERT_YOUTUBE_URL]`
+- Live Demo: `https://vetslip-ai-fur-good.vetslip.workers.dev`
+- Video Walkthrough: `[INSERT_YOUTUBE_URL]`

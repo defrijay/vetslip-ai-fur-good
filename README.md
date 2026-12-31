@@ -4,6 +4,10 @@ Itemised veterinary bills donors can check and cover line by line. Built for the
 
 **Prototype notice:** All payments, clinic receipts, and sample appeals in this demo are simulated. This is a contest entry and not an official PetFinder.my service.
 
+- Live demo: `https://vetslip-ai-fur-good.vetslip.workers.dev`
+- Kaggle Notebook: `https://www.kaggle.com/code/defrizal/vetslip-visual-trust-ml-pipeline`
+- Source repository: `https://github.com/defrijay/vetslip-ai-fur-good`
+
 ## What It Solves
 
 In January 2024, scammers cloned genuine animal welfare appeals in Malaysia and caused legitimate shelter bank accounts to be frozen. Rescuers need a fast mobile flow to ask for treatment funds, and cautious donors arriving from WhatsApp need to see exactly what they are paying for and whether an uploaded photo already appeared in an earlier appeal.
